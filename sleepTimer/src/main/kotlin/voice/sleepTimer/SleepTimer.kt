@@ -137,21 +137,22 @@ class SleepTimer
 
   private suspend fun startSleepEocCountdown(bookId: BookId) {
     var book = bookRepo.get(bookId) ?: return
-    val chapter = book.content.currentChapterIndex
+    // a chapter is a mark: a single file can hold a whole book
+    val chapter = book.content.currentChapterIndex to book.currentMark
 
     while (true) {
       suspendUntilPlaying()
 
       book = bookRepo.get(bookId) ?: return
-      if (chapter != book.content.currentChapterIndex) {
+      if (chapter != book.content.currentChapterIndex to book.currentMark) {
         break
       }
 
-      val timeLeft = ((book.currentChapter.duration - book.content.positionInChapter) * book.content.playbackSpeed).toLong() / 2
+      val timeLeft = ((book.currentMark.endMs - book.content.positionInChapter) / book.content.playbackSpeed).toLong() / 2
 
       delay(timeLeft.coerceAtLeast(125).coerceAtMost(5000).milliseconds)
     }
-    playerController.playPause()
+    playerController.pause()
   }
 
   private fun updateVolumeForSleepTime() {
