@@ -8,7 +8,6 @@
   <string name="pref_grid_view">ग्रिड हेर्नुहोस्</string>
   <string name="pref_layout_list">सूची लेआउट</string>
   <string name="pref_layout_grid">ग्रिड लेआउट</string>
-  <string name="pref_mini_player_floating_button">बटन</string>
   <string name="pref_mini_player_mini_player_floating">फ्लोटिंग प्लेयर</string>
   <string name="pref_player_background_title">खेलाडी पृष्ठभूमि</string>
   <string name="pref_player_background_theme">अनुप्रयोग पृष्ठभूमि</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">वर्ग</string>
   <string name="pref_show_mini_player_title">मिनी प्लेयर शैली</string>
   <string name = "pref_show_slider_volume_title"> भोल्युम नियन्त्रण</string>
-  <string name="pref_use_transparent_navigation">पारदर्शी नेभिगेसन पट्टी प्रयोग गर्नुहोस्</string>
   <string name = "pref_use_chapter_cover"> अध्याय आवरण प्रयोग गर्नुहोस्</string>
 
   <!-- विषयवस्तुहरू -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">पूर्वनिर्धारित सेट गर्नुहोस्</string>
 
   <!--BookPlay-->
-  <string name="custom">अनुकूलन</string>
   <string name="end_of_current_chapter">हालको अध्यायको अन्त्य</string>
   <string name="left">%s बाँकी</string>
-  <string name="left_in_audiobook"> अडियोबुकमा %s बाँकी</string>
   <string name = "hours_letter">h</string>
   <string name = "minutes_letter">m</string>
-  <string name="seconds_letter">s</string>
   <string name = "show_chapter_numbers"> अध्याय नम्बरहरू देखाउनुहोस्</string>
   <string name = "sleep_timer_note"> पुन: सुरु गर्न, समाप्त भएपछि 30 सेकेन्ड भित्र यन्त्र हल्लाउनुहोस्</string>
   <string name="repeat">दोहोर्याउनुहोस्</string>
@@ -74,32 +69,15 @@
   <string name="pref_rate_title">अनुप्रयोग दर गर्नुहोस्</string>
   <string name="pref_other_app_title">अन्य एपहरू</string>
   <string name="pref_privacy_title">गोपनीयता नीति</string>
-  <string name="pref_share_title">साझेदारी</string>
 
   <!--खरीद-->
-  <string name="tipping_jar_title">टिप जार</string>
   <string name = "tip_kind"> प्रकारको टिप</string>
-  <string name="tip_excellent">को उत्कृष्ट टिप</string>
   <string name = "tip_incredible">को अविश्वसनीय टिप</string>
   <string name = "action_support_project"> समर्थन परियोजना</string>
   <string name = "action_support_project_summary"> भविष्यका विकासहरूलाई समर्थन गर्न र अतिरिक्त सुविधाहरू प्राप्त गर्न सशुल्क एप प्राप्त गर्नुहोस्</string>
-  <string name="learn_more">थप जान्नुहोस्</string>
   <string name = "theme_summary"> अँध्यारो थिमले AMOLED डिस्प्लेमा कम पावर प्रयोग गर्छ</string>
-  <string name="color_title">रङहरू</string>
-  <string name="color_summary">तपाईँको मनपर्ने पुस्तकहरूसँग मेल खाने रङ योजनाहरू सावधानीपूर्वक छानिएका छन्</string>
-  <string name="plus_title">हामीलाई समर्थन गर्नुहोस्</string>
-  <string name="plus_summary">हाम्रा सबै एपहरू विज्ञापन-रहित, खुला स्रोत हुन् र यो सधैं यस्तै रहनेछ। तपाईंको मद्दतले हामी थप सुविधाहरू लागू गर्न र तिनीहरूलाई अझ राम्रो बनाउन सक्षम छौं।</string>
-  <string name="lifebuoy_title">हामी तपाईंलाई समर्थन गर्नेछौं</string>
-  <string name="lifebuoy_summary">यदि कुनै कारणले तपाइँ हाम्रो एप खर्च गर्न सक्नुहुन्न, तर वास्तवमा सबै सुविधाहरू प्रयोग गर्न चाहनुहुन्छ भने, हामीलाई इमेल गर्नुहोस्</string>
-  <string name="participants_title">सहभागीहरू</string>
-  <string name="special_thanks_to">विशेष धन्यवाद</string>
 
   <!--बिलिङ-->
-  <string name="tipping_jar_dialog_success_title">एक गुच्छा धन्यवाद!</string>
-  <string name="tipping_jar_dialog_success_message">PlayBook को विकासमा सहयोग गर्नुभएकोमा धेरै धेरै धन्यवाद। तपाईं महान हुनुहुन्छ र विकासकर्ताले तपाईंलाई कहिल्यै बिर्सने छैन!</string>
-  <string name="tipping_jar_dialog_success_button_title">तपाईंलाई स्वागत छ</string>
-  <string name="tipping_jar_dialog_error_title">टिप गर्न असफल भयो</string>
-  <string name="tipping_jar_dialog_error_message">दुर्भाग्यवश टिपिङ कारोबार प्रदर्शन गर्दा केही नराम्रो भयो। दुखी नहुनुहोस्, फेरि प्रयास गर्नुहोस् र PlayBook को मजा लिनुहोस्</string>
     <string name="pref_use_haptic_feedback">ह्याप्टिक प्रतिक्रिया प्रयोग गर्नुहोस्</string>
   <string name="pref_widget">विजेट</string>
   <string name="pref_scan_chapter_covers">अध्याय आवरण स्क्यान गर्नुहोस्</string>
@@ -119,14 +97,10 @@
   <string name="onboarding_show_player">खेलाडी देखाउनुहोस्</string>
   <string name="onboarding_show_list_chapters">अध्यायहरूको सूची देखाउनुहोस्</string>
   <string name="onboarding_double_tap">प्ले गर्न वा पज गर्न डबल ट्याप गर्नुहोस्</string>
-  <string name="per_month">%s/महिना</string>
-  <string name="per_year">%s/वर्ष</string>
-  <string name="restore_purchase">खरिद पुनर्स्थापित गर्नुहोस्</string>
     <string name="pref_animated_marquee">एनिमेटेड पुस्तक शीर्षक, अध्याय र लेखक प्रभाव</string>
   <string name="length">अवधि</string>
   <string name="last_played_at">अन्तिम पटक सुनिएको</string>
   <string name="remaining_time">बाँकी समय</string>
-  <string name="any_support_unlock_all">तपाईंको लागि उपलब्ध परियोजना समर्थनको स्तर छनौट गर्नुहोस् (एक पटक, मासिक वा वार्षिक)। कुनै पनि समर्थनले अनुप्रयोगका सबै सुविधाहरू अनलक गर्दछ। तपाईं कुनै पनि समयमा आफ्नो सदस्यता रद्द गर्न सक्नुहुन्छ।</string>
   <string name="auto_sleep_timer_end">अन्त्य समय</string>
   <string name="onboarding_welcome_title_g">PlayBook मा स्वागत छ!</string>
   <string name="auto_sleep_timer">समयतालिकामा स्नुज टाइमर सुरु गर्नुहोस्</string>

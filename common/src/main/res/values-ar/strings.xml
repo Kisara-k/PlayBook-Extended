@@ -8,7 +8,6 @@
   <string name="pref_grid_view">عرض الشبكة</string>
   <string name="pref_layout_list">تخطيط القائمة</string>
   <string name="pref_layout_grid">تخطيط الشبكة</string>
-  <string name="pref_mini_player_floating_button">زر</string>
   <string name="pref_mini_player_mini_player_floating">مشغل عائم</string>
   <string name="pref_player_background_title">خلفية المشغل</string>
   <string name="pref_player_background_theme">خلفية التطبيق</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">مربع</string>
   <string name="pref_show_mini_player_title">أسلوب المشغل الصغير</string>
   <string name="pref_show_slider_volume_title">التحكم في مستوى الصوت</string>
-  <string name="pref_use_transparent_navigation">استخدم شريط التنقل الشفاف</string>
   <string name="pref_use_chapter_cover">استخدم غلاف الفصل</string>
 
   <!--المظاهر-->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">تعيين افتراضي</string>
 
   <!--BookPlay-->
-  <string name="custom">مخصص</string>
   <string name="end_of_current_chapter">نهاية الفصل الحالي</string>
   <string name="left">٪ s يسار</string>
-  <string name="left_in_audiobook">٪ s متبقية في الكتاب المسموع</string>
   <string name="hours_letter">h </string>
   <string name="minutes_letter">m </string>
-  <string name="seconds_letter">s </string>
   <string name="show_chapter_numbers">إظهار أرقام الفصول</string>
   <string name="sleep_timer_note">لإعادة التشغيل ، هز الجهاز في غضون 30 ثانية بعد الانتهاء</string>
   <string name="repeat">كرر</string>
@@ -71,32 +66,10 @@
   <string name="pref_rate_title">تقييم التطبيق</string>
   <string name="pref_other_app_title">تطبيقات أخرى</string>
   <string name="pref_privacy_title">سياسة الخصوصية</string>
-  <string name="pref_share_title">مشاركة</string>
 
   <!--شراء-->
-  <string name="tipping_jar_title">صندوق الإرشاد</string>
-  <string name="tip_kind">نصيحة جيدة من</string>
-  <string name="tip_excellent">نصيحة ممتازة لـ</string>
-  <string name="tip_incredible">نصيحة رائعة من</string>
-  <string name="action_support_project">مشروع الدعم</string>
-  <string name="action_support_project_summary">احصل على التطبيق المدفوع لدعم التطورات المستقبلية والحصول على ميزات إضافية</string>
-  <string name="learn_more">اعرف المزيد</string>
-  <string name="theme_summary">يستخدم المظهر الداكن طاقة أقل على شاشات AMOLED</string>
-  <string name="color_title">الألوان</string>
-  <string name="color_summary">أنظمة ألوان منتقاة بعناية لتلائم كتبك المفضلة</string>
-  <string name="plus_title">ادعمنا</string>
-  <string name="plus_summary">جميع تطبيقاتنا خالية من الإعلانات ومفتوحة المصدر وستظل دائمًا على هذا النحو. بمساعدتك ، يمكننا تنفيذ المزيد من الميزات وتحسينها</string>
-  <string name="lifebuoy_title">سندعمك</string>
-  <string name="lifebuoy_summary">إذا كنت لسبب ما لا تستطيع تحمل تكاليف تطبيقنا ، ولكنك تريد حقًا استخدام جميع الميزات ، فما عليك سوى مراسلتنا عبر البريد الإلكتروني</string>
-  <string name="participants_title">المشاركون</string>
-  <string name="special_thanks_to">شكر خاص لـ</string>
 
   <!--الفواتير-->
-  <string name="tipping_jar_dialog_success_title">شكرًا جزيلاً!</string>
-  <string name="tipping_jar_dialog_success_message">شكراً جزيلاً لدعم تطوير PlayBook. أنت رائع ولن ينساك المطور أبدًا!</string>
-  <string name="tipping_jar_dialog_success_button_title">مرحبًا بك</string>
-  <string name="tipping_jar_dialog_error_title">فشل تقديم التلميح</string>
-  <string name="tipping_jar_dialog_error_message">لسوء الحظ حدث شيء سيء أثناء إجراء معاملة البقشيش. لا تحزن ، فقط حاول مرة أخرى في وقت آخر واستمتع بـ PlayBook </string>
     <string name="pref_use_haptic_feedback">استخدم ردود الفعل اللمسية</string>
   <string name="pref_widget">القطعه</string>
   <string name="pref_scan_chapter_covers">مسح أغلفة الفصول ضوئيا</string>
@@ -116,14 +89,10 @@
   <string name="onboarding_show_player">عرض اللاعب</string>
   <string name="onboarding_show_list_chapters">عرض قائمة الفصول</string>
   <string name="onboarding_double_tap">النقر المزدوج للتشغيل أو الإيقاف المؤقت</string>
-  <string name="per_month">شهر/%s</string>
-  <string name="per_year">سنة/%s</string>
-  <string name="restore_purchase">استعادة الشراء</string>
     <string name="pref_animated_marquee">عنوان الكتاب المتحرك والفصل وتأثير المؤلف</string>
   <string name="length">مدة</string>
   <string name="last_played_at">آخر اختبار</string>
   <string name="remaining_time">الوقت المتبقي</string>
-  <string name="any_support_unlock_all">اختر مستوى دعم المشروع المتاح لك (لمرة واحدة أو شهريا أو سنويا). أي دعم يفتح جميع ميزات التطبيق. يمكنك إلغاء اشتراكك في أي وقت.</string>
   <string name="auto_sleep_timer_end">وقت الانتهاء</string>
   <string name="onboarding_welcome_title_g">مرحبا بكم في PlayBook!</string>
   <string name="auto_sleep_timer">بدء مؤقت الغفوة في الموعد المحدد</string>

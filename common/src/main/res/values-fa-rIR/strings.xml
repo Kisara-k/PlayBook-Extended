@@ -8,7 +8,6 @@
   <string name="pref_grid_view">مشاهده شبکه</string>
   <string name="pref_layout_list">طرح بندی فهرست</string>
   <string name="pref_layout_grid">طرح شبکه</string>
-  <string name="pref_mini_player_floating_button">دکمه</string>
   <string name="pref_mini_player_mini_player_floating">پخش کننده شناور</string>
   <string name="pref_player_background_title">پس‌زمینه پخش کننده</string>
   <string name="pref_player_background_theme">پس‌زمینه برنامه</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">مربع</string>
   <string name="pref_show_mini_player_title">سبک پخش کوتاه</string>
   <string name="pref_show_slider_volume_title">کنترل میزان صدا</string>
-  <string name="pref_use_transparent_navigation">استفاده از نوار پیمایش شفاف</string>
   <string name="pref_use_chapter_cover">از جلد فصل استفاده کنید</string>
 
   <!-- تم -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">تنظیم پیش‌فرض</string>
 
   <!--BookPlay-->
-  <string name="custom">سفارشی</string>
   <string name="end_of_current_chapter">پایان فصل جاری</string>
   <string name="left">%s باقی مانده</string>
-  <string name="left_in_audiobook">%s در کتاب صوتی باقی مانده است</string>
   <string name="hours_letter">h</string>
   <string name="minutes_letter">m</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">نمایش شماره فصل</string>
   <string name="sleep_timer_note">برای راه اندازی مجدد، دستگاه را ظرف 30 ثانیه پس از اتمام تکان دهید</string>
   <string name="repeat">تکرار</string>
@@ -74,32 +69,10 @@
   <string name="pref_rate_title">به برنامه امتیاز دهید</string>
   <string name="pref_other_app_title">برنامه های دیگر</string>
   <string name="pref_privacy_title">خط مشی رازداری</string>
-  <string name="pref_share_title">اشتراک گذاری</string>
 
   <!--خرید-->
-  <string name="tipping_jar_title">شیشه نوک</string>
-  <string name="tip_kind">نکات بسیار خوب</string>
-  <string name="tip_excellent">نکات عالی</string>
-  <string name="tip_incredible">نوک باورنکردنی</string>
-  <string name="action_support_project">پروژه پشتیبانی</string>
-  <string name="action_support_project_summary">برنامه پولی را برای پشتیبانی از پیشرفت‌های آینده و دریافت ویژگی‌های اضافی دریافت کنید</string>
-  <string name="learn_more">بیشتر بیاموزید</string>
-  <string name="theme_summary">طرح زمینه تیره انرژی کمتری در نمایشگرهای AMOLED مصرف می‌کند</string>
-  <string name="color_title">رنگ‌ها</string>
-  <string name="color_summary">طرح‌های رنگی را با دقت انتخاب کرده‌اید تا با کتاب‌های مورد علاقه شما مطابقت داشته باشد</string>
-  <string name="plus_title">از ما حمایت کنید</string>
-  <string name="plus_summary">همه برنامه‌های ما بدون آگهی و منبع باز هستند و همیشه همینطور باقی می‌مانند. با کمک شما می توانیم ویژگی های بیشتری را پیاده سازی کنیم و آنها را حتی بهتر کنیم</string>
-  <string name="lifebuoy_title">ما از شما حمایت خواهیم کرد</string>
-  <string name="lifebuoy_summary">اگر به دلایلی نمی‌توانید برنامه ما را بپردازید، اما واقعاً می‌خواهید از همه ویژگی‌ها استفاده کنید، فقط به ما ایمیل بزنید</string>
-  <string name="participants_title">شرکت کنندگان</string>
-  <string name="special_thanks_to">با تشکر ویژه از</string>
 
   <!--صورتحساب-->
-  <string name="tipping_jar_dialog_success_title">خیلی ممنون!</string>
-  <string name="tipping_jar_dialog_success_message">با تشکر فراوان برای حمایت از توسعه PlayBook. شما عالی هستید و توسعه دهنده هرگز شما را فراموش نخواهد کرد!</string>
-  <string name="tipping_jar_dialog_success_button_title">خوش آمدید</string>
-  <string name="tipping_jar_dialog_error_title">انعام داده نشد</string>
-  <string name="tipping_jar_dialog_error_message">متاسفانه هنگام انجام تراکنش انعام اتفاق بدی افتاد. ناراحت نباشید، فقط یک بار دیگر امتحان کنید و از PlayBook</string>
     <string name="pref_use_haptic_feedback">استفاده از بازخورد لمسی</string>
   <string name="pref_widget">ویدجت</string>
   <string name="pref_scan_chapter_covers">اسکن فصل را پوشش می دهد</string>
@@ -119,14 +92,10 @@
   <string name="onboarding_show_player">نمایش بازیکن</string>
   <string name="onboarding_show_list_chapters">نمایش فهرست فصلها</string>
   <string name="onboarding_double_tap">برای پخش یا مکث دوبار ضربه بزنید</string>
-  <string name="per_month">٪s/ماه</string>
-  <string name="per_year">٪s/سال</string>
-  <string name="restore_purchase">بازگرداندن خرید</string>
     <string name="pref_animated_marquee">عنوان کتاب انیمیشن، فصل و اثر نویسنده</string>
   <string name="length">مدت زمان</string>
   <string name="last_played_at">آخرین تست</string>
   <string name="remaining_time">زمان باقیمانده</string>
-  <string name="any_support_unlock_all">سطح پشتیبانی پروژه در دسترس خود را انتخاب کنید (یک بار مصرف، ماهانه یا سالانه). هر گونه پشتیبانی تمام ویژگی های برنامه را باز می کند. هرزمان خواستید می توانید اشتراکتان را لغو کنید.</string>
   <string name="auto_sleep_timer_end">زمان پایان</string>
   <string name="onboarding_welcome_title_g">به پلی بوک خوش آمدید!</string>
   <string name="auto_sleep_timer">تایمر تعویق را طبق برنامه شروع کنید</string>

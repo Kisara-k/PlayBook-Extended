@@ -8,7 +8,6 @@
   <string name="pref_grid_view">查看网格</string>
   <string name="pref_layout_list">列表视图</string>
   <string name="pref_layout_grid">网格视图</string>
-  <string name="pref_mini_player_floating_button">按钮</string>
   <string name="pref_mini_player_mini_player_floating">悬浮条</string>
   <string name="pref_player_background_title">播放器背景</string>
   <string name="pref_player_background_theme">默认背景</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">正方形</string>
   <string name="pref_show_mini_player_title">迷你播放器样式</string>
   <string name="pref_show_slider_volume_title">音量控制条</string>
-  <string name="pref_use_transparent_navigation">使用透明导航栏</string>
   <string name="pref_use_chapter_cover">使用章节封面</string>
 
   <!-- 主题 -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">设置默认主题</string>
 
   <!--图书播放-->
-  <string name="custom">自定义</string>
   <string name="end_of_current_chapter">本章末尾</string>
   <string name="left">剩余 %s</string>
-  <string name="left_in_audiobook">在有声书中剩余 %s</string>
   <string name="hours_letter">小时</string>
   <string name="minutes_letter">分钟</string>
-  <string name="seconds_letter">秒</string>
   <string name="show_chapter_numbers">显示章节编号</string>
   <string name="sleep_timer_note">在定时结束后30秒内摇动设备以重新开始定时</string>
   <string name="repeat">重复</string>
@@ -74,32 +69,10 @@
   <string name="pref_rate_title">评价应用</string>
   <string name="pref_other_app_title">其他应用程序</string>
   <string name="pref_privacy_title">隐私政策</string>
-  <string name="pref_share_title">分享</string>
 
   <!--购买-->
-  <string name="tipping_jar_title">小费罐</string>
-  <string name="tip_kind">小费</string>
-  <string name="tip_excellent">优秀提示</string>
-  <string name="tip_incredible">难以置信的提示</string>
-  <string name="action_support_project">支持本项目</string>
-  <string name="action_support_project_summary">获取付费应用以支持未来的开发并获得额外的功能</string>
-  <string name="learn_more">了解更多</string>
-  <string name="theme_summary">深色主题在 AMOLED 显示器上使用更少的电量</string>
-  <string name="color_title">颜色</string>
-  <string name="color_summary">精心挑选的配色方案以匹配您最喜爱的书籍</string>
-  <string name="plus_title">支持我们</string>
-  <string name="plus_summary">我们所有的应用程序都是无广告的、开源的，而且它将永远保持这种状态。在您的帮助下，我们能够实现更多功能并使它们变得更好</string>
-  <string name="lifebuoy_title">我们会支持你</string>
-  <string name="lifebuoy_summary">如果你确实喜欢PlayBook但无法负担费用,请发电子邮件给我.</string>
-  <string name="participants_title">参与者</string>
-  <string name="special_thanks_to">特别感谢</string>
 
   <!--计费-->
-  <string name="tipping_jar_dialog_success_title">非常感谢！</string>
-  <string name="tipping_jar_dialog_success_message">非常感谢您支持 PlayBook 的开发。你很棒，开发者永远不会忘记你！</string>
-  <string name="tipping_jar_dialog_success_button_title">不客气</string>
-  <string name="tipping_jar_dialog_error_title">打赏失败</string>
-  <string name="tipping_jar_dialog_error_message">不幸的是，在执行小费交易时发生了一些不好的事情。不要难过，下次再试一次，享受PlayBook</string>
     <string name="pref_use_haptic_feedback">使用觸覺反饋</string>
   <string name="pref_widget">控件</string>
   <string name="pref_scan_chapter_covers">掃描章節封面</string>
@@ -119,14 +92,10 @@
   <string name="onboarding_show_player">顯示播放機</string>
   <string name="onboarding_show_list_chapters">顯示章節清單</string>
   <string name="onboarding_double_tap">按兩下播放或暫停</string>
-  <string name="per_month">%s/月</string>
-  <string name="per_year">%s/年</string>
-  <string name="restore_purchase">恢復購買</string>
     <string name="pref_animated_marquee">動畫書名、章節和作者效果</string>
   <string name="length">期間</string>
   <string name="last_played_at">上次試鏡</string>
   <string name="remaining_time">剩餘時間</string>
-  <string name="any_support_unlock_all">選擇可用的項目支援級別（一次性、每月或每年）。任何支援都會解鎖應用程式的所有功能。您可以隨時取消訂閱。</string>
   <string name="auto_sleep_timer_end">結束時間</string>
   <string name="onboarding_welcome_title_g">歡迎來到 PlayBook！</string>
   <string name="auto_sleep_timer">按計劃啟動貪睡計時器</string>

@@ -40,17 +40,10 @@
     <string name="storage_bug_button">Conceder le permission</string>
     <string name="select_folder_type_file">File</string>
     <string name="select_folder_type_folder">Dossier</string>
-    <string name="onboarding_welcome_title">Benvenite a Voice!</string>
     <string name="onboarding.button_next">Sequente</string>
-    <string name="onboarding.completion.title">Jam es toto preste!</string>
-    <string name="review.request.button.no">Non, gratias</string>
-    <string name="review.feedback.button.yes">Invia tu commentos</string>
-    <string name="review.feedback.button.no">Cancellar</string>
     <string name="action_settings">Preferentias</string>
     <string name="pref_theme_dark">Thema obscur</string>
     <string name="pref_report_issue">Signalar un defecto</string>
-    <string name="pref_help_translating">Adjuta in traducer Voice</string>
-    <string name="pref_get_support">Obtener assistentia</string>
     <string name="pref_app_version">Version del application</string>
     <string name="popup_edit">Modificar</string>
     <string name="remove">Remover</string>
@@ -71,7 +64,6 @@
     <string name="audiobook_folders_title">Dossieres de audiolibros</string>
     <string name="pref_seek_time">Saltar quantitate</string>
     <string name="pref_auto_rewind_title">Auto rebobinar</string>
-    <string name="pref_suggest_idea">Suggerer un idea</string>
     <string name="play_current">Reproducer le actual</string>
     <string name="folder_type_no_books">Voice non poteva deteger necun libro? Il ha alcun files de audio?</string>
     <string name="media_session_root">Tote le audiolibros</string>
@@ -99,7 +91,6 @@
     <string name="mark_as_completed">Marcar como completate</string>
     <string name="mark_as_current">Marcar como actual</string>
     <string name="mark_as_not_started">Marcar como non comenciate</string>
-    <string name="pref_use_grid">Usar le disposition in grillia</string>
     <string name="folder_mode_root">Modo libro de nivello superior: Le subdossieres es libros</string>
     <string name="folder_mode_single">Modo de libro single: Un dossier es equal a un libro.</string>
     <string name="folder_mode_author">Modo Libro-Autor: Subdossieres es autores, lor subdossieres es libros.</string>
@@ -112,11 +103,7 @@
     <string name="select_folder_subtitle">Desira tu adder un sol file como libro o dossier?</string>
     <string name="onboarding_welcome_subtitle">Tu reproductor personal de audiolibros de tasca. Que nos comencia.</string>
     <string name="onboarding.explanation.title">Tu bibliotheca, tu maniera</string>
-    <string name="onboarding.completion.subtitle">Tu prime audiolibro es preste pro reproducer. Gaude tu viage con Voice!</string>
     <string name="onboarding.completion.next_button">Comenciar a ascoltar</string>
-    <string name="review.request.title">Gaude tu de Voice?</string>
-    <string name="review.feedback.title">Nos regretta ascoltar illo!</string>
-    <string name="sleep_timer.title">Suave sonios! 🌙</string>
     <string name="sleep_timer.button.increment">Plus longe</string>
     <string name="sleep_timer.button.decrement">Plus curte</string>
     <string name="migration_hint_title">Accesante al positiones ancian del libro</string>
@@ -126,8 +113,5 @@
 \nClicca in le icone in alto pro vider le positiones ancian del libro.</string>
     <string name="search_hint">Que cerca tu?</string>
     <string name="storage_bug_subtitle">In certe apparatos, un application de systema manca le permissiones necessari pro acceder al immagazinage externe. Iste accesso es essential pro que Voice pote leger tu audiolibros.</string>
-    <string name="review.request.content">Tu commentos nos importa! Si tu habe un momento, evaluta nos e comparti tu experientia. Illo nos adjuta a facer melioramentos e offerer un melior experientia de ascoltamento.</string>
-    <string name="review.request.button.yes">Evalutar ora</string>
-    <string name="review.feedback.content">Pote tu dicer nos que vadeva errate? Nos apprecia tu commentos e illo nos adjuta a meliorar tu experientia.</string>
     <string name="migration_delete_dialog_content">Un vice tu dele le positiones ancian tu non potera recuperar los.</string>
 </resources>

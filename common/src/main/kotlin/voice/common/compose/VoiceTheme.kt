@@ -115,7 +115,7 @@ fun useTransparentNavigation(): Boolean {
 private fun rememberColorScheme(color: Color): ColorScheme {
   val isDarkTheme = isDarkTheme()
   val colorArgb = color.toArgb()
-  return remember(color) {
+  return remember(color, isDarkTheme) {
     if (isDarkTheme) {
       Scheme.darkContent(colorArgb).toDarkThemeColorScheme()
     } else {

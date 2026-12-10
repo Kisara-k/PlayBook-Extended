@@ -6,6 +6,7 @@ import java.util.UUID
 
 fun book(
   name: String = UUID.randomUUID().toString(),
+  author: String = UUID.randomUUID().toString(),
   chapters: List<Chapter> = listOf(chapter(), chapter()),
   time: Long = 42,
   currentChapter: ChapterId = chapters.first().id,
@@ -14,7 +15,7 @@ fun book(
 ): Book {
   return Book(
     content = BookContent(
-      author = UUID.randomUUID().toString(),
+      author = author,
       name = name,
       positionInChapter = time,
       playbackSpeed = 1F,

@@ -40,12 +40,9 @@
     </plurals>
     <string name="migration_detail_content_name">Ainm</string>
     <string name="migration_detail_title">Seasamh leabhar sean</string>
-    <string name="review.feedback.button.yes">Seol Aiseolas</string>
     <string name="storage_bug_title">Cead ag teastáil</string>
     <string name="select_folder_subtitle">Ar mhaith leat comhad amháin a chur leis mar leabhar nó mar fhillteán?</string>
-    <string name="onboarding.completion.title">Tá tú Socraithe go léir!</string>
     <string name="onboarding.completion.next_button">Tosaigh Éisteacht</string>
-    <string name="sleep_timer.title">Codladh sámh! 🌙</string>
     <string name="sleep_timer.button.increment">Níos faide</string>
     <string name="cover_search_template_no_author">%s clúdach fuaime</string>
     <string name="pref_seek_time">Scipeáil méid</string>
@@ -69,17 +66,13 @@
         <item quantity="many">%d soicindí</item>
         <item quantity="other">%d soicindí</item>
     </plurals>
-    <string name="pref_use_grid">Bain úsáid as leagan amach na greille</string>
     <string name="select_folder_type_file">Comhad</string>
     <string name="migration_delete_dialog_action_keep">Coinnigh</string>
     <string name="onboarding.button_next">Ar aghaidh</string>
     <string name="onboarding.explanation.title">Do Leabharlann, Do Bhealach Féin</string>
     <string name="onboarding.explanation.subtitle">Le Guth, is féidir leat leabhair a chur leis mar chomhaid aonair nó iad a eagrú i bhfillteáin. Roghnaíonn tú!</string>
     <string name="cover_search_template_with_author">%1$s le %2$s clúdach fuaime</string>
-    <string name="pref_get_support">Faigh tacaíocht</string>
     <string name="mark_as_completed">Marcáil mar Críochnaithe</string>
-    <string name="pref_suggest_idea">Mol smaoineamh</string>
-    <string name="pref_help_translating">Cabhrú le Guth a aistriú</string>
     <string name="pref_app_version">Leagan aip</string>
     <string name="play_current">Seinn reatha</string>
     <string name="migration_delete_dialog_content">Nuair a scriosann tú na seanphoist ní bheidh tú in ann do sheansuímh athsheinm a ghnóthú.</string>
@@ -118,7 +111,6 @@
     <string name="migration_delete_dialog_action_delete">Scrios</string>
     <string name="delete_book_bottom_sheet_title">Scrios Leabhar</string>
     <string name="storage_bug_subtitle">I gcás feistí áirithe, tá an cead riachtanach chun rochtain a fháil ar an stóras seachtrach in easnamh ar aip córais. Tá an rochtain seo riachtanach do Voice chun do chlosleabhair a léamh.</string>
-    <string name="onboarding_welcome_title">Fáilte go Guth!</string>
     <string name="delete_book_dialog_title">Scrios Leabhar</string>
     <string name="delete_book_dialog_content">Scriosfaidh sé seo na comhaid ar do ghléas.</string>
     <string name="battery_optimization_action">Nuashonrú</string>
@@ -130,13 +122,5 @@
     <string name="select_folder_title_onboarding">Cuir Do Chéad Leabhar Closleabhar leis</string>
     <string name="select_folder_title_default">Cuir do Closleabhair leis</string>
     <string name="select_folder_type_folder">Fillteán</string>
-    <string name="onboarding.completion.subtitle">Tá do chéad chlosleabhar réidh le himirt. Bain sult as do thuras le Voice!</string>
-    <string name="review.request.title">Taitneamh a bhaint as Guth?</string>
-    <string name="review.request.content">Tá d\'aiseolas tábhachtach dúinn! Má tá nóiméad agat, déan rátáil orainn agus roinn do thaithí. Cuidíonn sé linn feabhsúcháin a dhéanamh agus eispéireas éisteachta níos fearr a thairiscint.</string>
-    <string name="review.request.button.yes">Ráta Anois</string>
-    <string name="review.request.button.no">Níl sé uaim go raibh maith agat</string>
-    <string name="review.feedback.title">Tá brón orainn é sin a chloisteáil!</string>
-    <string name="review.feedback.button.no">Cealaigh</string>
-    <string name="review.feedback.content">An bhféadfá a insint dúinn cad a chuaigh mícheart? Is mór againn d’aiseolas agus cabhraíonn sé linn d’eispéireas a fheabhsú.</string>
     <string name="sleep_timer.button.decrement">Níos giorra</string>
 </resources>

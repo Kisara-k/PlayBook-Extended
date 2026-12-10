@@ -3,8 +3,9 @@ package voice.app.injection
 import android.app.Application
 import androidx.annotation.VisibleForTesting
 import androidx.appcompat.app.AppCompatDelegate
-import coil.Coil
-import coil.ImageLoader
+import coil3.ImageLoader
+import coil3.SingletonImageLoader
+import coil3.request.addLastModifiedToFileCacheKey
 import com.google.android.material.color.DynamicColors
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -36,11 +37,11 @@ class App : Application() {
   override fun onCreate() {
     super.onCreate()
 
-    Coil.setImageLoader(
-      ImageLoader.Builder(this)
+    SingletonImageLoader.setSafe {
+      ImageLoader.Builder(it)
         .addLastModifiedToFileCacheKey(false)
-        .build(),
-    )
+        .build()
+    }
 
     DynamicColors.applyToActivitiesIfAvailable(this)
 

@@ -16,10 +16,13 @@ import android.graphics.RectF
 import android.os.Bundle
 import android.view.View
 import android.widget.RemoteViews
-import androidx.core.graphics.drawable.toBitmap
 import androidx.datastore.core.DataStore
-import coil.imageLoader
-import coil.request.ImageRequest
+import coil3.imageLoader
+import coil3.request.ImageRequest
+import coil3.request.allowHardware
+import coil3.request.error
+import coil3.request.fallback
+import coil3.toBitmap
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
@@ -194,7 +197,7 @@ class WidgetUpdater
             .allowHardware(false)
             .build(),
         )
-        .drawable!!.toBitmap()
+        .image!!.toBitmap()
       remoteViews.setImageViewBitmap(R.id.imageView, getRoundedCornerBitmap(bitmap, 24))
     } else {
       remoteViews.setImageViewResource(R.id.imageView, CommonR.drawable.album_art)

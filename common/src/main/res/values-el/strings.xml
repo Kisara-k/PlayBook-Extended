@@ -8,7 +8,6 @@
   <string name="pref_grid_view">Προβολή πλέγματος</string>
   <string name="pref_layout_list">Διάταξη λίστας</string>
   <string name="pref_layout_grid">Διάταξη πλέγματος</string>
-  <string name="pref_mini_player_floating_button">Κουμπί</string>
   <string name="pref_mini_player_mini_player_floating">Πλωτή συσκευή αναπαραγωγής</string>
   <string name="pref_player_background_title">Φόντο προγράμματος αναπαραγωγής</string>
   <string name="pref_player_background_theme">Φόντο εφαρμογής</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">Τετράγωνο</string>
   <string name="pref_show_mini_player_title">Στιλ mini player</string>
   <string name="pref_show_slider_volume_title">Έλεγχος έντασης ήχου</string>
-  <string name="pref_use_transparent_navigation">Χρήση διαφανούς γραμμής πλοήγησης</string>
   <string name="pref_use_chapter_cover">Χρησιμοποιήστε το εξώφυλλο κεφαλαίου</string>
 
   <!-- Θέματα -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">Ορισμός προεπιλογής</string>
 
   <!--BookPlay-->
-  <string name="custom">Προσαρμοσμένο</string>
   <string name="end_of_current_chapter">Τέλος τρέχοντος κεφαλαίου</string>
   <string name="left">Απομένει %s</string>
-  <string name="left_in_audiobook">Απομένει %s στο ηχητικό βιβλίο</string>
   <string name="hours_letter">ω</string>
   <string name="minutes_letter">μ</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">Εμφάνιση αριθμών κεφαλαίων</string>
   <string name="sleep_timer_note">Για επανεκκίνηση, ανακινήστε τη συσκευή εντός 30 δευτερολέπτων μετά την ολοκλήρωση</string>
   <string name="repeat">Επανάληψη</string>
@@ -74,32 +69,10 @@
   <string name="pref_rate_title">Αξιολόγηση εφαρμογής</string>
   <string name="pref_other_app_title">Άλλες εφαρμογές</string>
   <string name="pref_privacy_title">Πολιτική απορρήτου</string>
-  <string name="pref_share_title">Κοινή χρήση</string>
 
   <!--Αγορά-->
-  <string name="tipping_jar_title">Βάζο συμβουλών</string>
-  <string name="tip_kind">Ευγενική συμβουλή για</string>
-  <string name="tip_excellent">Εξαιρετική συμβουλή του</string>
-  <string name="tip_incredible">Απίστευτη συμβουλή του</string>
-  <string name="action_support_project">Υποστήριξη έργου</string>
-  <string name="action_support_project_summary">Αποκτήστε την εφαρμογή επί πληρωμή για να υποστηρίξετε μελλοντικές εξελίξεις και να αποκτήσετε επιπλέον λειτουργίες</string>
-  <string name="learn_more">Μάθετε περισσότερα</string>
-  <string name="theme_summary">Το σκοτεινό θέμα καταναλώνει λιγότερη ενέργεια στις οθόνες AMOLED</string>
-  <string name="color_title">Χρώματα</string>
-  <string name="color_summary">Προεκτικά επιλεγμένοι χρωματικοί συνδυασμοί για να ταιριάζουν με τα αγαπημένα σας βιβλία</string>
-  <string name="plus_title">Υποστηρίξτε μας</string>
-  <string name="plus_summary">Όλες οι εφαρμογές μας είναι χωρίς διαφημίσεις, ανοιχτού κώδικα και θα παραμείνει πάντα έτσι. Με τη βοήθειά σας είμαστε σε θέση να εφαρμόσουμε περισσότερες δυνατότητες και να τις κάνουμε ακόμα καλύτερες</string>
-  <string name="lifebuoy_title">Θα σας υποστηρίξουμε</string>
-  <string name="lifebuoy_summary">Εάν για κάποιο λόγο δεν μπορείτε να αντέξετε οικονομικά την εφαρμογή μας, αλλά θέλετε πραγματικά να χρησιμοποιήσετε όλες τις δυνατότητες, απλώς στείλτε μας email</string>
-  <string name="participants_title">Συμμετέχοντες</string>
-  <string name="special_thanks_to">Ευχαριστώ ιδιαίτερα τον</string>
 
   <!--Χρέωση-->
-  <string name="tipping_jar_dialog_success_title">Ευχαριστώ πολύ!</string>
-  <string name="tipping_jar_dialog_success_message">Ευχαριστούμε πολύ για την υποστήριξη της ανάπτυξης του PlayBook. Είστε υπέροχοι και ο προγραμματιστής δεν θα σας ξεχάσει ποτέ!</string>
-  <string name="tipping_jar_dialog_success_button_title">Είστε ευπρόσδεκτοι</string>
-  <string name="tipping_jar_dialog_error_title">Απέτυχε συμβουλή</string>
-  <string name="tipping_jar_dialog_error_message">Δυστυχώς κάτι κακό συνέβη κατά την εκτέλεση της συναλλαγής φιλοδωρήματος. Μην λυπάστε, απλώς δοκιμάστε ξανά άλλη φορά και απολαύστε το PlayBook</string>
     <string name="pref_use_haptic_feedback">Χρήση απτικής ανάδρασης</string>
   <string name="pref_widget">Γραφικό στοιχείο</string>
   <string name="pref_scan_chapter_covers">Σάρωση των καλυμμάτων κεφαλαίων</string>
@@ -119,14 +92,10 @@
   <string name="onboarding_show_player">Εμφάνιση παίκτη</string>
   <string name="onboarding_show_list_chapters">Εμφάνιση λίστας κεφαλαίων</string>
   <string name="onboarding_double_tap">Διπλό πάτημα για αναπαραγωγή ή παύση</string>
-  <string name="per_month">%s/μήνα</string>
-  <string name="per_year">%s/έτος</string>
-  <string name="restore_purchase">Επαναφορά αγοράς</string>
     <string name="pref_animated_marquee">Κινούμενος τίτλος βιβλίου, κεφάλαιο και εφέ συγγραφέα</string>
   <string name="length">Διάρκεια</string>
   <string name="last_played_at">Τελευταία οντισιόν</string>
   <string name="remaining_time">Υπολειπόμενος χρόνος</string>
-  <string name="any_support_unlock_all">Επιλέξτε το επίπεδο υποστήριξης έργου που έχετε στη διάθεσή σας (εφάπαξ, μηνιαία ή ετήσια). Οποιαδήποτε υποστήριξη ξεκλειδώνει όλες τις δυνατότητες της εφαρμογής. Μπορείτε να ακυρώσετε τη συνδρομή σας ανά πάσα στιγμή.</string>
   <string name="auto_sleep_timer_end">Ώρα λήξης</string>
   <string name="onboarding_welcome_title_g">Καλώς ήρθατε στο PlayBook!</string>
   <string name="auto_sleep_timer">Ξεκινήστε το χρονόμετρο αναβολής σύμφωνα με το χρονοδιάγραμμα</string>

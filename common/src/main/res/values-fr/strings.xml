@@ -8,7 +8,6 @@
   <string name="pref_grid_view">Afficher la grille</string>
   <string name="pref_layout_list">Disposition de la liste</string>
   <string name="pref_layout_grid">Disposition de la grille</string>
-  <string name="pref_mini_player_floating_button">Bouton</string>
   <string name="pref_mini_player_mini_player_floating">Joueur flottant</string>
   <string name="pref_player_background_title">Arrière-plan du joueur</string>
   <string name="pref_player_background_theme">Arrière-plan de l\'application</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">Carré</string>
   <string name="pref_show_mini_player_title">Style de mini-lecteur</string>
   <string name="pref_show_slider_volume_title">Contrôle du volume</string>
-  <string name="pref_use_transparent_navigation">Utiliser la barre de navigation transparente</string>
   <string name="pref_use_chapter_cover">Utiliser la couverture du chapitre</string>
 
   <!-- Thèmes -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">Définir par défaut</string>
 
   <!--BookPlay-->
-  <string name="custom">Personnalisé</string>
   <string name="end_of_current_chapter">Fin du chapitre en cours</string>
   <string name="left">%s restant</string>
-  <string name="left_in_audiobook">%s restant dans le livre audio</string>
   <string name="hours_letter">h</string>
   <string name="minutes_letter">m</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">Afficher les numéros de chapitre</string>
   <string name="sleep_timer_note">Pour redémarrer, secouez l\'appareil dans les 30 secondes suivant la fin</string>
   <string name="repeat">Répéter</string>
@@ -74,32 +69,10 @@ Je vous serais très reconnaissant de laisser un avis ou une note sur l\'applica
   <string name="pref_rate_title">Évaluer l\'application</string>
   <string name="pref_other_app_title">Autres applications</string>
   <string name="pref_privacy_title">Politique de confidentialité</string>
-  <string name="pref_share_title">Partager</string>
 
   <!--Achat-->
-  <string name="tipping_jar_title">Bocal à pourboires</string>
-  <string name="tip_kind">Genre conseil de</string>
-  <string name="tip_excellent">Excellent conseil de</string>
-  <string name="tip_incredible">Astuce incroyable de</string>
-  <string name="action_support_project">Soutenir le projet</string>
-  <string name="action_support_project_summary">Obtenez l\'application payante pour prendre en charge les développements futurs et obtenir des fonctionnalités supplémentaires</string>
-  <string name="learn_more">En savoir plus</string>
-  <string name="theme_summary">Le thème sombre utilise moins d\'énergie sur les écrans AMOLED</string>
-  <string name="color_title">Couleurs</string>
-  <string name="color_summary">Jeux de couleurs soigneusement choisis pour correspondre à vos livres préférés</string>
-  <string name="plus_title">Soutenez-nous</string>
-  <string name="plus_summary">Toutes nos applications sont sans publicité, Open Source et cela le restera toujours. Avec votre aide, nous sommes en mesure d\'implémenter plus de fonctionnalités et de les rendre encore meilleures</string>
-  <string name="lifebuoy_title">Nous vous soutiendrons</string>
-  <string name="lifebuoy_summary">Si pour une raison quelconque vous ne pouvez pas vous permettre notre application, mais que vous voulez vraiment utiliser toutes les fonctionnalités, envoyez-nous simplement un e-mail</string>
-  <string name="participants_title">Participants</string>
-  <string name="special_thanks_to">Remerciements particuliers à</string>
 
   <!--Facturation-->
-  <string name="tipping_jar_dialog_success_title">Merci beaucoup !</string>
-  <string name="tipping_jar_dialog_success_message">Un grand merci pour votre soutien au développement de PlayBook. Vous êtes formidable et le développeur ne vous oubliera jamais !</string>
-  <string name="tipping_jar_dialog_success_button_title">De rien</string>
-  <string name="tipping_jar_dialog_error_title">Échec du pourboire</string>
-  <string name="tipping_jar_dialog_error_message">Malheureusement, quelque chose de grave s\'est produit lors de l\'exécution de la transaction de pourboire. Ne soyez pas triste, réessayez une autre fois et profitez de PlayBook</string>
     <string name="pref_use_haptic_feedback">Utiliser le retour haptique</string>
   <string name="pref_widget">Widget</string>
   <string name="pref_scan_chapter_covers">Scanner les couvertures de chapitre</string>
@@ -119,23 +92,10 @@ Je vous serais très reconnaissant de laisser un avis ou une note sur l\'applica
   <string name="onboarding_show_player">Afficher le lecteur</string>
   <string name="onboarding_show_list_chapters">Afficher la liste des chapitres</string>
   <string name="onboarding_double_tap">Appuyez deux fois pour lire ou mettre en pause</string>
-  <string name="per_month">%s/mois</string>
-  <string name="per_year">%s/an</string>
-  <string name="restore_purchase">Restaurer l’achat</string>
-  <string name="donate_text_no_gp">
-        <![CDATA[
-            En raison de problèmes, nous sommes temporairement dans l\'incapacité d\'effectuer des paiements via Google Play,
-            Pour cette période, nous donnons à tous les utilisateurs la possibilité de déverrouiller manuellement toutes les fonctionnalités de l\'application. <br>
-            Si vous aimez nos applications qui sont hors ligne, non intrusives et sans publicité, pensez à nous soutenir d\'une manière ou d\'une autre.
-            Nous vous en serions très reconnaissants.<br><br>
-            Merci de votre attention !
-        ]]>
-    </string>
     <string name="pref_animated_marquee">Titre de livre animé, chapitre et effet d’auteur</string>
   <string name="length">Durée</string>
   <string name="last_played_at">Dernière audition</string>
   <string name="remaining_time">Temps restant</string>
-  <string name="any_support_unlock_all">Choisissez le niveau de soutien au projet qui vous est offert (ponctuel, mensuel ou annuel). Tout support débloque toutes les fonctionnalités de l’application. Vous pouvez résilier votre abonnement à tout moment.</string>
   <string name="auto_sleep_timer_end">Heure de fin</string>
   <string name="onboarding_welcome_title_g">Bienvenue sur PlayBook !</string>
   <string name="auto_sleep_timer">Démarrez la minuterie de répétition à l’heure prévue</string>

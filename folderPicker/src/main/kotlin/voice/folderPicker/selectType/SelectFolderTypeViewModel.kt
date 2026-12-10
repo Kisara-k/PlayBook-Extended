@@ -12,7 +12,6 @@ import androidx.documentfile.provider.DocumentFile
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
-import dev.olshevski.navigation.reimagined.popUpTo
 import kotlinx.coroutines.withContext
 import voice.common.DispatcherProvider
 import voice.common.navigation.Destination
@@ -84,7 +83,10 @@ class SelectFolderTypeViewModel
     when (mode) {
       Mode.Default -> {
         navigator.execute {
-          popUpTo { it is Destination.FolderPicker }
+          val folderPicker = lastIndexOf(Destination.FolderPicker)
+          if (folderPicker != -1) {
+            subList(folderPicker + 1, size).clear()
+          }
         }
       }
       Mode.Onboarding -> {

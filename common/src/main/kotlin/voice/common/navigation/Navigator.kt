@@ -1,6 +1,5 @@
 package voice.common.navigation
 
-import dev.olshevski.navigation.reimagined.NavController
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -33,7 +32,7 @@ class Navigator
     }
   }
 
-  fun execute(action: NavController<Destination.Compose>.() -> Unit) {
+  fun execute(action: MutableList<Destination.Compose>.() -> Unit) {
     scope.launch {
       _navigationCommands.emit(NavigationCommand.Execute(action))
     }

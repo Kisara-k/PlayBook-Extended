@@ -8,7 +8,6 @@
   <string name="pref_grid_view">Zobraziť mriežku</string>
   <string name="pref_layout_list">Rozloženie zoznamu</string>
   <string name="pref_layout_grid">Rozloženie mriežky</string>
-  <string name="pref_mini_player_floating_button">Tlačidlo</string>
   <string name="pref_mini_player_mini_player_floating">Plávajúci prehrávač</string>
   <string name="pref_player_background_title">Pozadie prehrávača</string>
   <string name="pref_player_background_theme">Pozadie aplikácie</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">Štvorec</string>
   <string name="pref_show_mini_player_title">Štýl miniprehrávača</string>
   <string name="pref_show_slider_volume_title">Ovládanie hlasitosti</string>
-  <string name="pref_use_transparent_navigation">Použiť priehľadný navigačný panel</string>
   <string name="pref_use_chapter_cover">Použiť obal kapitoly</string>
 
   <!-- Témy -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">Nastaviť predvolené</string>
 
   <!--BookPlay-->
-  <string name="custom">Vlastné</string>
   <string name="end_of_current_chapter">Koniec aktuálnej kapitoly</string>
   <string name="left">zostáva %s</string>
-  <string name="left_in_audiobook">Zostáva %s v audioknihe</string>
   <string name="hours_letter">h</string>
   <string name="minutes_letter">m</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">Zobraziť čísla kapitol</string>
   <string name="sleep_timer_note">Ak chcete reštartovať, zatraste zariadením do 30 sekúnd po dokončení</string>
   <string name="repeat">Opakovať</string>
@@ -74,32 +69,10 @@ Bol by som veľmi vďačný, keby ste na Google Play zanechali recenziu alebo ho
   <string name="pref_rate_title">Ohodnoťte aplikáciu</string>
   <string name="pref_other_app_title">Iné aplikácie</string>
   <string name="pref_privacy_title">Zásady ochrany osobných údajov</string>
-  <string name="pref_share_title">Zdieľať</string>
 
   <!--Kúpa-->
-  <string name="tipping_jar_title">Pohár s tipom</string>
-  <string name="tip_kind">Dobrý tip</string>
-  <string name="tip_excellent">Výborný tip</string>
-  <string name="tip_incredible">Neuveriteľný tip</string>
-  <string name="action_support_project">Projekt podpory</string>
-  <string name="action_support_project_summary">Získajte platenú aplikáciu na podporu budúceho vývoja a získajte ďalšie funkcie</string>
-  <string name="learn_more">Viac informácií</string>
-  <string name="theme_summary">Tmavý motív spotrebuje menej energie na displejoch AMOLED</string>
-  <string name="color_title">Farby</string>
-  <string name="color_summary">Starostlivo vybrané farebné schémy, ktoré zodpovedajú vašim obľúbeným knihám</string>
-  <string name="plus_title">Podporte nás</string>
-  <string name="plus_summary">Všetky naše aplikácie sú bez reklám, s otvoreným zdrojom a tak to vždy zostane. S vašou pomocou sme schopní implementovať viac funkcií a urobiť ich ešte lepšími</string>
-  <string name="lifebuoy_title">Budeme vás podporovať</string>
-  <string name="lifebuoy_summary">Ak si z nejakého dôvodu nemôžete dovoliť našu aplikáciu, ale naozaj chcete využívať všetky funkcie, napíšte nám</string>
-  <string name="participants_title">Účastníci</string>
-  <string name="special_thanks_to">Špeciálne poďakovanie</string>
 
   <!--Fakturácia-->
-  <string name="tipping_jar_dialog_success_title">Ďakujeme!</string>
-  <string name="tipping_jar_dialog_success_message">Veľká vďaka za podporu vývoja PlayBook. Ste skvelí a vývojár na vás nikdy nezabudne!</string>
-  <string name="tipping_jar_dialog_success_button_title">Ste vítaní</string>
-  <string name="tipping_jar_dialog_error_title">Nepodarilo sa podať tip</string>
-  <string name="tipping_jar_dialog_error_message">Bohužiaľ, počas transakcie s tipovaním sa stalo niečo zlé. Nebuďte smutní, skúste to znova inokedy a užite si PlayBook</string>
     <string name="pref_use_haptic_feedback">Používanie haptickej odozvy</string>
   <string name="pref_widget">Miniaplikácia</string>
   <string name="pref_scan_chapter_covers">Skenovanie obalov kapitol</string>
@@ -119,23 +92,10 @@ Bol by som veľmi vďačný, keby ste na Google Play zanechali recenziu alebo ho
   <string name="onboarding_show_player">Zobraziť prehrávač</string>
   <string name="onboarding_show_list_chapters">Zobraziť zoznam kapitol</string>
   <string name="onboarding_double_tap">Dvojitým klepnutím prehráte alebo pozastavíte prehrávanie</string>
-  <string name="per_month">%s/mesiac</string>
-  <string name="per_year">%s/rok</string>
-  <string name="restore_purchase">Obnoviť nákup</string>
-  <string name="donate_text_no_gp">
-        <![CDATA[
-            Z dôvodu problémov dočasne nemôžeme vykonávať platby prostredníctvom služby Google Play,
-            preto v tomto období poskytujeme všetkým používateľom možnosť manuálneho odomknutia všetkých funkcií aplikácie. <br>
-            Ak sa vám páčia naše aplikácie, ktoré sú offline, nie sú rušivé a neobsahujú reklamy, zvážte, či nás nejakým spôsobom nepodporíte.
-            Budeme vám veľmi vďační.<br><br>
-            Ďakujeme!
-        ]]>
-    </string>
     <string name="pref_animated_marquee">Animovaný názov, kapitola a efekt autora</string>
   <string name="length">Trvanie</string>
   <string name="last_played_at">Posledný konkurz</string>
   <string name="remaining_time">Zostávajúci čas</string>
-  <string name="any_support_unlock_all">Vyberte si úroveň projektovej podpory, ktorú máte k dispozícii (jednorazovou, mesačnú alebo ročnú). Akákoľvek podpora odomkne všetky funkcie aplikácie. Predplatné môžete kedykoľvek zrušiť.</string>
   <string name="auto_sleep_timer_end">Čas ukončenia</string>
   <string name="onboarding_welcome_title_g">Vitajte v PlayBooku!</string>
   <string name="auto_sleep_timer">Spustenie časovača odloženia podľa plánu</string>

@@ -1,7 +1,6 @@
 package voice.onboarding.completion
 
 import androidx.datastore.core.DataStore
-import dev.olshevski.navigation.reimagined.replaceAll
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import voice.common.navigation.Destination
@@ -23,7 +22,8 @@ class OnboardingCompletionViewModel
       onboardingCompleted.updateData { true }
     }
     navigator.execute {
-      replaceAll(Destination.BookOverview)
+      clear()
+      add(Destination.BookOverview)
     }
   }
 

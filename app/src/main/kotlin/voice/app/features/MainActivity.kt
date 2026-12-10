@@ -1,7 +1,6 @@
 package voice.app.features
 
 import android.annotation.SuppressLint
-import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.os.Build
@@ -10,38 +9,37 @@ import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
 import android.util.Log
+import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.net.toUri
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.Modifier
+import androidx.core.view.WindowCompat
 import androidx.datastore.core.DataStore
-import androidx.lifecycle.lifecycleScope
-import com.bluelinelabs.conductor.ChangeHandlerFrameLayout
-import com.bluelinelabs.conductor.Conductor
-import com.bluelinelabs.conductor.Router
-import com.bluelinelabs.conductor.RouterTransaction
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
-import voice.app.AppController
+import voice.app.AppNavigation
 import voice.app.R
-import voice.app.features.bookOverview.EditCoverDialogController
+import voice.app.StartDestinationProvider
 import voice.app.injection.appComponent
-import voice.app.misc.conductor.asVerticalChangeHandlerTransaction
 import voice.app.uitools.SettingsContentObserver
 import voice.app.uitools.setWindowTransparency
-import voice.bookmark.BookmarkController
-import voice.common.AppInfoProvider
 import voice.common.BookId
+import voice.common.compose.VoiceTheme
+import voice.common.compose.isDarkTheme
 import voice.common.convertPixelsToDp
 import voice.common.navigation.Destination
-import voice.common.navigation.NavigationCommand
 import voice.common.navigation.Navigator
 import voice.common.pref.CurrentBook
 import voice.common.pref.PrefKeys
 import voice.playback.PlayerController
 import voice.playback.session.search.BookSearchHandler
 import voice.playback.session.search.BookSearchParser
-import voice.playbackScreen.BookPlayController
 import voice.pref.Pref
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.Named
@@ -73,11 +71,9 @@ class MainActivity : AppCompatActivity() {
   lateinit var navigator: Navigator
 
   @Inject
-  lateinit var appInfoProvider: AppInfoProvider
+  lateinit var startDestinationProvider: StartDestinationProvider
 
   private lateinit var mSettingsContentObserver: SettingsContentObserver
-
-  private lateinit var router: Router
 
   override fun onCreate(savedInstanceState: Bundle?) {
     appComponent.inject(this)
@@ -85,9 +81,6 @@ class MainActivity : AppCompatActivity() {
     super.onCreate(savedInstanceState)
 
     enableEdgeToEdge()
-
-    val root = ChangeHandlerFrameLayout(this)
-    setContentView(root)
 
     // Edge to edge
     if (useTransparentNavigationPref.value) {
@@ -109,55 +102,26 @@ class MainActivity : AppCompatActivity() {
     mSettingsContentObserver = SettingsContentObserver(this, Handler(Looper.getMainLooper()))
     applicationContext.contentResolver.registerContentObserver(Settings.System.CONTENT_URI, true, mSettingsContentObserver)
 
-    router = Conductor.attachRouter(this, root, savedInstanceState)
-      .setOnBackPressedDispatcherEnabled(true)
-      .setPopRootControllerMode(Router.PopRootControllerMode.NEVER)
-    if (!router.hasRootController()) {
-      setupRouter()
-    }
+    // the saved state restores its own back stack
+    val startBackStack = if (savedInstanceState == null) startBackStack() else listOf(Destination.BookOverview)
 
-    lifecycleScope.launch {
-      navigator.navigationCommands.collect { command ->
-        when (command) {
-          NavigationCommand.GoBack -> {
-            if (router.backstack.lastOrNull()?.controller is AppController) {
-              // AppController handles it's own navigation commands
-            } else {
-              router.popCurrentController()
-            }
-          }
-          is NavigationCommand.GoTo -> {
-            when (val destination = command.destination) {
-              is Destination.Compose -> {
-                // no-op
-              }
-              is Destination.Bookmarks -> {
-                router.pushController(BookmarkController(destination.bookId).asVerticalChangeHandlerTransaction())
-              }
-              is Destination.Playback -> {
-                lifecycleScope.launch {
-                  currentBook.updateData { destination.bookId }
-                  router.pushController(BookPlayController(destination.bookId).asVerticalChangeHandlerTransaction())
-                }
-              }
-              is Destination.Website -> {
-                try {
-                  startActivity(Intent(Intent.ACTION_VIEW, destination.url.toUri()))
-                } catch (exception: ActivityNotFoundException) {
-                }
-              }
-              is Destination.EditCover -> {
-                val args = EditCoverDialogController.Arguments(destination.cover, destination.bookId)
-                EditCoverDialogController(args).showDialog(router)
-              }
-              is Destination.Activity -> {
-                startActivity(destination.intent)
-              }
-            }
-          }
-          is NavigationCommand.Execute -> {
-            // handled in AppController
-          }
+    setContent {
+      VoiceTheme {
+        SystemBarIcons(darkIcons = !isDarkTheme())
+        Box(
+          modifier = if (useTransparentNavigationPref.value) {
+            Modifier
+          } else {
+            Modifier
+              .background(MaterialTheme.colorScheme.background)
+              .systemBarsPadding()
+          },
+        ) {
+          AppNavigation(
+            navigator = navigator,
+            startBackStack = startBackStack,
+            onOpenBook = { bookId -> currentBook.updateData { bookId } },
+          )
         }
       }
     }
@@ -198,32 +162,29 @@ class MainActivity : AppCompatActivity() {
     }
   }
 
-  private fun setupRouter() {
-    // if we should enter a book set the backstack and return early
+  private fun startBackStack(): List<Destination.Compose> {
     val goToBook = intent.getBooleanExtra(NI_GO_TO_BOOK, false)
-    if (goToBook) {
+    val playCurrent = intent.action == "playCurrent"
+    if (goToBook || playCurrent) {
       val bookId = runBlocking { currentBook.data.first() }
       if (bookId != null) {
-        val bookShelf = RouterTransaction.with(AppController())
-        val bookPlay = BookPlayController(bookId).asVerticalChangeHandlerTransaction()
-        router.setBackstack(listOf(bookShelf, bookPlay), null)
-        return
+        if (playCurrent) {
+          playerController.play()
+        }
+        return listOf(Destination.BookOverview, Destination.Playback(bookId))
       }
     }
+    return listOf(startDestinationProvider())
+  }
 
-    // if we should play the current book, set the backstack and return early
-    if (intent?.action == "playCurrent") {
-      runBlocking { currentBook.data.first() }?.let { bookId ->
-        val bookShelf = RouterTransaction.with(AppController())
-        val bookPlay = BookPlayController(bookId).asVerticalChangeHandlerTransaction()
-        router.setBackstack(listOf(bookShelf, bookPlay), null)
-        playerController.play()
-        return
+  @Composable
+  private fun SystemBarIcons(darkIcons: Boolean) {
+    SideEffect {
+      WindowCompat.getInsetsController(window, window.decorView).apply {
+        isAppearanceLightStatusBars = darkIcons
+        isAppearanceLightNavigationBars = darkIcons
       }
     }
-
-    val rootTransaction = RouterTransaction.with(AppController())
-    router.setRoot(rootTransaction)
   }
 
   companion object {

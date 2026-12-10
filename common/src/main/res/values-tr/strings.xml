@@ -8,7 +8,6 @@
   <string name="pref_grid_view">Kılavuzu görüntüle</string>
   <string name="pref_layout_list">Liste düzeni</string>
   <string name="pref_layout_grid">Kılavuz düzeni</string>
-  <string name="pref_mini_player_floating_button">Düğme</string>
   <string name="pref_mini_player_mini_player_floating">Kayan oyuncu</string>
   <string name="pref_player_background_title">Oyuncu arka planı</string>
   <string name="pref_player_background_theme">Uygulama arka planı</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">Kare</string>
   <string name="pref_show_mini_player_title">Mini oyuncu stili</string>
   <string name="pref_show_slider_volume_title">Ses Kontrolü</string>
-  <string name="pref_use_transparent_navigation">Şeffaf gezinme çubuğu kullanın</string>
   <string name="pref_use_chapter_cover">Bölüm kapağını kullan</string>
 
   <!-- Temalar -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">Varsayılanı ayarla</string>
 
   <!--Kitap Oynatma-->
-  <string name="custom">Özel</string>
   <string name="end_of_current_chapter">Mevcut bölümün sonu</string>
   <string name="left">%s kaldı</string>
-  <string name="left_in_audiobook">Sesli kitapta %s kaldı</string>
   <string name="hours_letter">s</string>
   <string name="minutes_letter">d</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">Bölüm numaralarını göster</string>
   <string name="sleep_timer_note">Yeniden başlatmak için, bitirdikten sonra 30 saniye içinde cihazı sallayın</string>
   <string name="repeat">Tekrarla</string>
@@ -74,32 +69,10 @@ Google Play\'de uygulama hakkında bir inceleme veya derecelendirme bırakırsan
   <string name="pref_rate_title">Uygulamayı Derecelendir</string>
   <string name="pref_other_app_title">Diğer Uygulamalar</string>
   <string name="pref_privacy_title">Gizlilik politikası</string>
-  <string name="pref_share_title">Paylaş</string>
 
   <!--Satın Al-->
-  <string name="tipping_jar_title">İpucu Kavanozu</string>
-  <string name="tip_kind">Nazik bir ipucu</string>
-  <string name="tip_excellent">Mükemmel bir ipucu</string>
-  <string name="tip_incredible">İnanılmaz ipucu</string>
-  <string name="action_support_project">Destek projesi</string>
-  <string name="action_support_project_summary">Gelecekteki geliştirmeleri desteklemek ve ekstra özelliklere sahip olmak için ücretli uygulamayı edinin</string>
-  <string name="learn_more">Daha fazla bilgi edinin</string>
-  <string name="theme_summary">Karanlık tema, AMOLED ekranlarda daha az güç kullanır</string>
-  <string name="color_title">Renkler</string>
-  <string name="color_summary">En sevdiğiniz kitaplara uyması için özenle seçilmiş renk şemaları</string>
-  <string name="plus_title">Bizi destekleyin</string>
-  <string name="plus_summary">Tüm uygulamalarımız reklamsızdır, Açık Kaynaklıdır ve bu her zaman böyle kalacaktır. Yardımınızla daha fazla özellik uygulayabilir ve onları daha da iyi hale getirebiliriz</string>
-  <string name="lifebuoy_title">Sizi destekleyeceğiz</string>
-  <string name="lifebuoy_summary">Herhangi bir nedenle uygulamamızı karşılayamıyorsanız, ancak gerçekten tüm özellikleri kullanmak istiyorsanız, bize e-posta gönderin</string>
-  <string name="participants_title">Katılımcılar</string>
-  <string name="special_thanks_to">Özel teşekkürler</string>
 
   <!--Faturalandırma-->
-  <string name="tipping_jar_dialog_success_title">Çok teşekkürler!</string>
-  <string name="tipping_jar_dialog_success_message">PlayBook\'un gelişimini desteklediğiniz için çok teşekkürler. Harikasın ve geliştirici seni asla unutmayacak!</string>
-  <string name="tipping_jar_dialog_success_button_title">Rica ederim</string>
-  <string name="tipping_jar_dialog_error_title">İpucu verilemedi</string>
-  <string name="tipping_jar_dialog_error_message">Bahşiş işlemi yapılırken maalesef kötü bir şey oldu. Üzülmeyin, bir dahaki sefere tekrar deneyin ve PlayBook\'un keyfini çıkarın</string>
     <string name="pref_use_haptic_feedback">Dokunsal geri bildirim kullanın</string>
   <string name="pref_widget">Widget</string>
   <string name="pref_scan_chapter_covers">Bölüm kapaklarını tarayın</string>
@@ -119,14 +92,10 @@ Google Play\'de uygulama hakkında bir inceleme veya derecelendirme bırakırsan
   <string name="onboarding_show_player">Oyuncuyu göster</string>
   <string name="onboarding_show_list_chapters">Bölüm listesini göster</string>
   <string name="onboarding_double_tap">Oynatmak veya duraklatmak için iki kez dokunun</string>
-  <string name="per_month">%s/ay</string>
-  <string name="per_year">%s/yıl</string>
-  <string name="restore_purchase">Satın alma işlemini geri yükle</string>
     <string name="pref_animated_marquee">Animasyonlu kitap başlığı, bölüm ve yazar etkisi</string>
   <string name="length">Süre</string>
   <string name="last_played_at">Son Seçmeler</string>
   <string name="remaining_time">Kalan süre</string>
-  <string name="any_support_unlock_all">Kullanabileceğiniz proje desteği düzeyini seçin (bir kerelik, aylık veya yıllık). Herhangi bir destek, uygulamanın tüm özelliklerinin kilidini açar. Aboneliğinizi istediğiniz zaman iptal edebilirsiniz.</string>
   <string name="auto_sleep_timer_end">Bitiş zamanı</string>
   <string name="onboarding_welcome_title_g">PlayBook\'a hoş geldiniz!</string>
   <string name="auto_sleep_timer">Erteleme zamanlayıcısını programa göre başlat</string>

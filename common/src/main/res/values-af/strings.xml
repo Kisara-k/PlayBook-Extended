@@ -8,7 +8,6 @@
 <string name="pref_grid_view">Bekyk rooster</string>
 <string name="pref_layout_list">Lysuitleg</string>
 <string name="pref_layout_grid">Roosteruitleg</string>
-<string name="pref_mini_player_floating_button">Knoppie</string>
 <string name="pref_mini_player_mini_player_floating">Swewende speler</string>
 <string name="pref_player_background_title">Speleragtergrond</string>
 <string name="pref_player_background_theme">Appagtergrond</string>
@@ -21,7 +20,6 @@
 <string name="pref_rewind_buttons_style_square">Vierkant</string>
 <string name="pref_show_mini_player_title">Minispelerstyl</string>
 <string name="pref_show_slider_volume_title">Volumebeheer</string>
-<string name="pref_use_transparent_navigation">Gebruik deursigtige navigasiebalk</string>
 <string name="pref_use_chapter_cover">Gebruik hoofstukomslag</string>
 
 <!-- Themes -->
@@ -43,13 +41,10 @@
 <string name="pref_default_theme">Stel verstek</string>
 
 <!-- BookPlay -->
-<string name="custom">Gepasmaak</string>
 <string name="end_of_current_chapter">Einde van huidige hoofstuk</string>
 <string name="left">%s oor</string>
-<string name="left_in_audiobook">%s oor in oudioboek</string>
 <string name="hours_letter">h</string>
 <string name="minutes_letter">m</string>
-<string name="seconds_letter">s</string>
 <string name="show_chapter_numbers">Wys hoofstuknommers</string>
 <string name="sleep_timer_note">Om te herbegin, skud die toestel binne 30 sekondes nadat dit klaar is</string>
 <string name="repeat">Herhaal</string>
@@ -74,32 +69,10 @@ Ek sal baie dankbaar wees as jy \'n resensie of beoordeling oor die toepassing o
 <string name="pref_rate_title">Beoordeel toepassing</string>
 <string name="pref_other_app_title">Ander programme</string>
 <string name="pref_privacy_title">Privaatheidsbeleid</string>
-<string name="pref_share_title">Deel</string>
 
 <!--Purchase-->
-<string name="tipping_jar_title">Wenkpot</string>
-<string name="tip_kind">Vriendelike wenk van</string>
-<string name="tip_excellent">Uitstekende wenk van</string>
-<string name="tip_incredible">Ongelooflike wenk van</string>
-<string name="action_support_project">Ondersteuningsprojek</string>
-<string name="action_support_project_summary">Kry die betaalde toepassing om toekomstige ontwikkelings te ondersteun en ekstra kenmerke te kry</string>
-<string name="learn_more">Kom meer te wete</string>
-<string name="theme_summary">Donker tema gebruik minder krag op AMOLED-skerms</string>
-<string name="color_title">Kleure</string>
-<string name="color_summary">Versigtig uitgesoekte kleurskemas om by jou gunsteling boeke te pas</string>
-<string name="plus_title">Ondersteun ons</string>
-<string name="plus_summary">Al ons programme is advertensievry, oopbron en dit sal altyd so bly. Met jou hulp is ons in staat om meer kenmerke te implementeer en dit selfs beter te maak</string>
-<string name="lifebuoy_title">Ons sal jou ondersteun</string>
-<string name="lifebuoy_summary">As jy om een of ander rede nie ons toepassing kan bekostig nie, maar regtig al die kenmerke wil gebruik, stuur \'n e-pos aan ons</string>
-<string name="participants_title">Deelnemers</string>
-<string name="special_thanks_to">Spesiale dank aan</string>
 
 <!--Billing-->
-<string name="tipping_jar_dialog_success_title">Baie dankie!</string>
-<string name="tipping_jar_dialog_success_message">Baie dankie vir die ondersteuning van die ontwikkeling van PlayBook . Jy is wonderlik en die ontwikkelaar sal jou nooit vergeet nie!</string>
-<string name="tipping_jar_dialog_success_button_title">Jy is welkom</string>
-<string name="tipping_jar_dialog_error_title">Kon nie wenk gee nie</string>
-<string name="tipping_jar_dialog_error_message">Ongelukkig het iets sleg gebeur terwyl die wiptransaksie uitgevoer is. Moenie hartseer wees nie, probeer net weer \'n ander keer en geniet PlayBook </string>
     <string name="pref_use_haptic_feedback">Gebruik haptiese terugvoer</string>
   <string name="pref_widget">Hulptuig</string>
   <string name="pref_scan_chapter_covers">Skandeer die hoofstukomslae</string>
@@ -119,14 +92,10 @@ Ek sal baie dankbaar wees as jy \'n resensie of beoordeling oor die toepassing o
   <string name="onboarding_show_player">Wys speler</string>
   <string name="onboarding_show_list_chapters">Wys lys van hoofstukke</string>
   <string name="onboarding_double_tap">Dubbeltik om te speel of te breek</string>
-  <string name="per_month">%s/maand</string>
-  <string name="per_year">%s/jaar</string>
-  <string name="restore_purchase">Herstel aankoop</string>
     <string name="pref_animated_marquee">Geanimeerde boektitel, hoofstuk en skrywerseffek</string>
   <string name="length">Duur</string>
   <string name="last_played_at">Laaste oudisie</string>
   <string name="remaining_time">Oorblywende tyd</string>
-  <string name="any_support_unlock_all">Kies die vlak van projekondersteuning wat tot jou beskikking is (eenmalig, maandeliks of jaarliks). Enige ondersteuning ontsluit alle kenmerke van die toepassing. Jy kan jou intekening enige tyd kanselleer.</string>
   <string name="auto_sleep_timer_end">Eindtyd</string>
   <string name="onboarding_welcome_title_g">Welkom by PlayBook!</string>
   <string name="auto_sleep_timer">Begin sluimertimer op skedule</string>

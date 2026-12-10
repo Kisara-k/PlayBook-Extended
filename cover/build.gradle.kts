@@ -10,6 +10,7 @@ dependencies {
 
   implementation(libs.bundles.retrofit)
   implementation(libs.okhttp)
+  implementation(libs.coil.network)
   implementation(libs.paging.compose)
   implementation(libs.paging.runtime)
 

@@ -8,7 +8,6 @@
   <string name="pref_grid_view">Angalia gridi</string>
   <string name="pref_layout_list">Mpangilio wa orodha</string>
   <string name="pref_layout_grid">Mpangilio wa gridi</string>
-  <string name="pref_mini_player_floating_button">Kitufe</string>
   <string name="pref_mini_player_mini_player_floating">Kichezaji kinachoelea</string>
   <string name="pref_player_background_title">Mandharinyuma ya kicheza</string>
   <string name="pref_player_background_theme">Mandharinyuma ya programu</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">Mraba</string>
   <string name="pref_show_mini_player_title">Mtindo wa kichezaji kidogo</string>
   <string name="pref_show_slider_volume_title">Udhibiti wa Sauti</string>
-  <string name="pref_use_transparent_navigation">Tumia upau wa kusogeza wenye uwazi</string>
   <string name="pref_use_chapter_cover">Tumia jalada la sura</string>
 
   <!-- Mandhari -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">Weka chaguomsingi</string>
 
   <!--BookPlay-->
-  <string name="custom">Custom</string>
   <string name="end_of_current_chapter">Mwisho wa sura ya sasa</string>
   <string name="left">%s imesalia</string>
-  <string name="left_in_audiobook">%s zimesalia kwenye kitabu cha sauti</string>
   <string name="hours_letter">h</string>
   <string name="minutes_letter">m</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">Onyesha nambari za sura</string>
   <string name="sleep_timer_note">Ili kuwasha upya, mtikisa kifaa ndani ya sekunde 30 baada ya kumaliza</string>
   <string name="repeat">Rudia</string>
@@ -74,32 +69,10 @@ Nitashukuru sana ukiacha ukaguzi au ukadiriaji kuhusu programu kwenye Google Pla
   <string name="pref_rate_title">Kadiria Programu</string>
   <string name="pref_other_app_title">Programu Nyingine</string>
   <string name="pref_privacy_title">Sera ya faragha</string>
-  <string name="pref_share_title">Shiriki</string>
 
   <!--Purchase-->
-  <string name="tipping_jar_title">Jari la Kidokezo</string>
-  <string name="tip_kind">Kidokezo cha aina ya</string>
-  <string name="tip_excellent">Kidokezo bora cha</string>
-  <string name="tip_incredible">Kidokezo cha ajabu cha</string>
-  <string name="action_support_project">Mradi wa usaidizi</string>
-  <string name="action_support_project_summary">Pata programu inayolipishwa ili kusaidia maendeleo ya siku zijazo na upate vipengele vya ziada</string>
-  <string name="learn_more">Pata maelezo zaidi</string>
-  <string name="theme_summary">Mandhari meusi hutumia nguvu kidogo kwenye skrini za AMOLED</string>
-  <string name="color_title">Rangi</string>
-  <string name="color_summary">Umechagua kwa uangalifu mipango ya rangi ili ilingane na vitabu unavyopenda</string>
-  <string name="plus_title">Tusaidie</string>
-  <string name="plus_summary">Programu zetu zote hazina matangazo, Open Source na itaendelea kuwa hivyo kila wakati. Kwa msaada wako tunaweza kutekeleza vipengele zaidi na kuvifanya kuwa bora zaidi</string>
-  <string name="lifebuoy_title">Tutakuunga mkono</string>
-  <string name="lifebuoy_summary">Ikiwa kwa sababu fulani huwezi kumudu programu yetu, lakini unataka kutumia vipengele vyote, tutumie barua pepe tu</string>
-  <string name="participants_title">Washiriki</string>
-  <string name="special_thanks_to">Shukrani maalum kwa</string>
 
   <!--Malipo-->
-  <string name="tipping_jar_dialog_success_title">Shukrani nyingi!</string>
-  <string name="tipping_jar_dialog_success_message" msgid="4000000000000">"Shukrani kubwa kwa kusaidia uundaji wa PlayBook. Wewe ni mzuri na msanidi hatakusahau kamwe!</string>
-  <string name="tipping_jar_dialog_success_button_title">Unakaribishwa</string>
-  <string name="tipping_jar_dialog_error_title">Imeshindwa kudokeza</string>
-  <string name="tipping_jar_dialog_error_message" msgid="40000000000000">"Kwa bahati mbaya, jambo baya lilitokea wakati wa kutekeleza shughuli ya kudokeza. Usisikitike, jaribu tena wakati mwingine na ufurahie PlayBook</string>
     <string name="pref_use_haptic_feedback">Tumia maoni ya haptic</string>
   <string name="pref_widget">Widget</string>
   <string name="pref_scan_chapter_covers">Changanua vifuniko vya sura</string>
@@ -119,14 +92,10 @@ Nitashukuru sana ukiacha ukaguzi au ukadiriaji kuhusu programu kwenye Google Pla
   <string name="onboarding_show_player">Onyesha mchezaji</string>
   <string name="onboarding_show_list_chapters">Onyesha orodha ya sura</string>
   <string name="onboarding_double_tap">Gonga mara mbili kucheza au kusitisha</string>
-  <string name="per_month">%s/mwezi</string>
-  <string name="per_year">%s/mwaka</string>
-  <string name="restore_purchase">Rejesha ununuzi</string>
     <string name="pref_animated_marquee">Kichwa cha kitabu kilichohuisha, sura na athari ya mwandishi</string>
   <string name="length">Muda</string>
   <string name="last_played_at">Ukaguzi wa Mwisho</string>
   <string name="remaining_time">Muda uliobaki</string>
-  <string name="any_support_unlock_all">Chagua kiwango cha msaada wa mradi unaopatikana kwako (wakati mmoja, kila mwezi au kila mwaka). Msaada wowote hufungua vipengele vyote vya programu. Unaweza kughairi usajili wako wakati wowote.</string>
   <string name="auto_sleep_timer_end">Muda wa mwisho</string>
   <string name="onboarding_welcome_title_g">Karibu kwenye PlayBook!</string>
   <string name="auto_sleep_timer">Anza snooze timer kwenye ratiba</string>

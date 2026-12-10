@@ -8,7 +8,6 @@
   <string name="pref_grid_view">View גריד</string>
   <string name="pref_layout_list">ליסטע אויסלייג</string>
   <string name="pref_layout_grid">גריד אויסלייג</string>
-  <string name="pref_mini_player_floating_button">קנעפּל</string>
   <string name="pref_mini_player_mini_player_floating">פלאָוטינג שפּילער</string>
   <string name="pref_player_background_title">שפּילער הינטערגרונט</string>
   <string name="pref_player_background_theme">אַפּ הינטערגרונט</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">קוואַדראַט</string>
   <string name="pref_show_mini_player_title">מיני שפּילער סטיל</string>
   <string name="pref_show_slider_volume_title">באנד קאנטראל</string>
-  <string name="pref_use_transparent_navigation">ניצן טראַנספּעראַנט נאַוויגאַציע באַר</string>
   <string name="pref_use_chapter_cover">ניצן קאַפּיטל דעקל</string>
   <string name="pref_use_haptic_feedback">ניצן האַפּטיק באַמערקונגען</string>
   <string name="pref_widget">ווידגעט</string>
@@ -51,13 +49,10 @@
   <string name="pref_default_theme">באַשטעטיק פעליקייַט</string>
 
   <!--BookPlay-->
-  <string name="custom">מנהג</string>
   <string name="end_of_current_chapter">סוף פון יעצטיגן קאפיטל</string>
   <string name="left">%s לינקס</string>
-  <string name="left_in_audiobook">%s לינקס אין אַודיאָבאָאָק</string>
   <string name="hours_letter">ה</string>
   <string name="minutes_letter">מ</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">ווייַזן קאַפּיטל נומערן</string>
   <string name="sleep_timer_note">צו ריסטאַרט, שאָקלען די מיטל אין 30 סעקונדעס נאָך ענדיקן</string>
   <string name="repeat"> איבערחזרן</string>
@@ -99,32 +94,10 @@
   <string name="pref_rate_title">ראַטעווען אַפּ</string>
   <string name="pref_other_app_title">אנדערע אַפּס</string>
   <string name="pref_privacy_title">פּריוואַטקייט פּאָליטיק</string>
-  <string name="pref_share_title">טייל</string>
 
   <!--Purchase-->
-  <string name="tipping_jar_title">שפּיץ סלוי</string>
-  <string name="tip_kind">ליכטיגע עצה פון</string>
-  <string name="tip_excellent">ויסגעצייכנט שפּיץ פון</string>
-  <string name="tip_incredible">אומגלייבלעך שפּיץ פון</string>
-  <string name="action_support_project">שטיצן פראיעקט</string>
-  <string name="action_support_project_summary">באַקומען די באַצאָלט אַפּ צו שטיצן צוקונפֿט דיוועלאַפּמאַנץ און באַקומען עקסטרע פֿעיִקייטן</string>
-  <string name="learn_more">לערן מער</string>
-  <string name="theme_summary">דאַרק טעמע ניצט ווייניקער מאַכט אויף AMOLED דיספּלייז</string>
-  <string name="color_title">פארבן</string>
-  <string name="color_summary"> קערפאַלי אויסגעקליבן קאָליר סקימז צו גלייַכן דיין באַליבסטע ביכער</string>
-  <string name="plus_title">שטיצן אונדז</string>
-  <string name="plus_summary">כל פון אונדזער אַפּפּס זענען אַד-פריי, עפֿן מקור און עס וועט שטענדיק בלייבן אַזוי. מיט דיין הילף מיר זענען ביכולת צו ינסטרומענט מער פֿעיִקייטן און מאַכן זיי אפילו בעסער</string>
-  <string name="lifebuoy_title">מיר וועלן דיר שטיצן</string>
-  <string name="lifebuoy_summary"> אויב פֿאַר עטלעכע סיבה איר קענען נישט פאַרגינענ זיך אונדזער אַפּ, אָבער טאַקע ווילן צו נוצן אַלע די פֿעיִקייטן, נאָר E- בריוו אונדז </string>
-  <string name="participants_title">פּאַרטיסאַפּאַנץ</string>
-  <string name="special_thanks_to">ספּעציעלע דאנק צו</string>
 
   <!--Billing-->
-  <string name="tipping_jar_dialog_success_title">א דאנק א בינטל!</string>
-  <string name="tipping_jar_dialog_success_message">גרויס דאַנקען פֿאַר שטיצן די אַנטוויקלונג פון פּלייַבאָאָק. איר זענט גרויס און דער דעוועלאָפּער וועט קיינמאָל פאַרגעסן איר!</string>
-  <string name="tipping_jar_dialog_success_button_title">איר זענט באַגריסונג</string>
-  <string name="tipping_jar_dialog_error_title">ניט אַנדערש צו עצה</string>
-  <string name="tipping_jar_dialog_error_message">צום באַדויערן עפּעס שלעכט געטראפן בשעת דורכפירן די טיפּינג טראַנסאַקטיאָן. דו זאלסט נישט זיין טרויעריק, נאָר פּרובירן ווידער אן אנדער מאָל און הנאה פּלייַבאָאָק</string>
 
   <!--Onboarding-->
   <string name="auto_sleep_timer_end">סוף צייט</string>
@@ -135,28 +108,11 @@
   <string name="onboarding_double_tap">טאָפּל צאַפּן צו שפּילן אָדער פּויזע</string>
 
   <!--RuStore-->
-  <string name="billing_purchase_confirm_in_progress">באַשטעטיקן דעם קויפן…</string>
-  <string name="billing_purchase_delete_in_progress">אויסמעקן א קויפן…</string>
-  <string name="billing_product_confirmed">פּראָדוקט באשטעטיקט</string>
-  <string name="billing_product_deleted">קויפן קאַנסאַלד</string>
-  <string name="billing_subscriptions">אַבאָנעמענטן</string>
-    <string name="per_month">%s/חודש</string>
-  <string name="per_year">%s/יאָר</string>
-  <string name="restore_purchase">ומקערן קויפן</string>
 
-  <string name="unlock">Unlock</string>
-  <string name="donate_text">
-        <![CDATA[
-            פֿאַר יענע וואָס טאָן ניט נוצן Google פּלייַ, עס איז מעגלעך צו ופשליסן אַלע פאַנגקשאַנז פון די אַפּלאַקיישאַן. <br>
-            אויב איר ווי אונדזער אַפּפּס וואָס זענען אָפפלינע, ניט-ינטרוסיוו און האָבן קיין אַדס, ביטע באַטראַכטן שטיצן אונדז אין עטלעכע וועג. מיר וואָלט זיין זייער דאַנקבאַר.<br><br>
-            אדאנק!
-        ]]>
-    </string>
     <string name="pref_animated_marquee">אַנימאַטעד בוך טיטל, קאַפּיטל און מחבר ווירקונג</string>
   <string name="length">געדויער</string>
   <string name="last_played_at">לעצטע הערן</string>
   <string name="remaining_time">רוען צייט</string>
-  <string name="any_support_unlock_all">קלייַבן די מדרגה פון פּרויעקט שטיצן בנימצא פֿאַר איר (איין מאָל, כוידעשלעך אָדער יאָריק). קיין שטיצן ופשליסן אַלע פֿעיִקייטן פון די אַפּלאַקיישאַן. איר קענען באָטל מאַכן דיין אַבאָנעמענט אין קיין צייט.</string>
   <string name="auto_sleep_timer">אָנהייב סנוז טייַמער אויף פּלאַן</string>
   <string name="auto_sleep_timer_start">אָנהייב צייַט</string>
 </resources>

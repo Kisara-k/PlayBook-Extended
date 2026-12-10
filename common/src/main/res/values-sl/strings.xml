@@ -8,7 +8,6 @@
   <string name="pref_grid_view">Ogled mreže</string>
   <string name="pref_layout_list">Postavitev seznama</string>
   <string name="pref_layout_grid">Postavitev mreže</string>
-  <string name="pref_mini_player_floating_button">Gumb</string>
   <string name="pref_mini_player_mini_player_floating">Lebdeči predvajalnik</string>
   <string name="pref_player_background_title">Ozadje igralca</string>
   <string name="pref_player_background_theme">Ozadje aplikacije</string>
@@ -21,7 +20,6 @@
   <string name="pref_rewind_buttons_style_square">Kvadrat</string>
   <string name="pref_show_mini_player_title">Slog mini predvajalnika</string>
   <string name="pref_show_slider_volume_title">Nadzor glasnosti</string>
-  <string name="pref_use_transparent_navigation">Uporabi pregledno navigacijsko vrstico</string>
   <string name="pref_use_chapter_cover">Uporabi naslovnico poglavja</string>
 
   <!-- Teme -->
@@ -43,13 +41,10 @@
   <string name="pref_default_theme">Nastavi privzeto</string>
 
   <!--BookPlay-->
-  <string name="custom">Po meri</string>
   <string name="end_of_current_chapter">Konec trenutnega poglavja</string>
   <string name="left">Še %s</string>
-  <string name="left_in_audiobook">Še %s v zvočni knjigi</string>
   <string name="hours_letter">h</string>
   <string name="minutes_letter">m</string>
-  <string name="seconds_letter">s</string>
   <string name="show_chapter_numbers">Prikaži številke poglavij</string>
   <string name="sleep_timer_note">Za ponovni zagon pretresite napravo v 30 sekundah po koncu</string>
   <string name="repeat">Ponovi</string>
@@ -74,32 +69,10 @@ Zelo bi vam bil hvaležen, če bi pustili mnenje ali oceno o aplikaciji v Googlu
   <string name="pref_rate_title">Ocenite aplikacijo</string>
   <string name="pref_other_app_title">Druge aplikacije</string>
   <string name="pref_privacy_title">Politika zasebnosti</string>
-  <string name="pref_share_title">Skupna raba</string>
 
   <!--Nakup-->
-  <string name="tipping_jar_title">Kozarec za nasvet</string>
-  <string name="tip_kind">Prijazen namig</string>
-  <string name="tip_excellent">Odličen namig</string>
-  <string name="tip_incredible">Neverjeten namig</string>
-  <string name="action_support_project">Podporni projekt</string>
-  <string name="action_support_project_summary">Prenesite plačljivo aplikacijo za podporo prihodnjega razvoja in pridobite dodatne funkcije</string>
-  <string name="learn_more">Več o tem</string>
-  <string name="theme_summary">Temna tema porabi manj energije na zaslonih AMOLED</string>
-  <string name="color_title">Barve</string>
-  <string name="color_summary">Skrbno izbrane barvne sheme, ki ustrezajo vašim najljubšim knjigam</string>
-  <string name="plus_title">Podprite nas</string>
-  <string name="plus_summary">Vse naše aplikacije so brez oglasov, odprtokodne in tako bo vedno ostalo. Z vašo pomočjo lahko implementiramo več funkcij in jih naredimo še boljše</string>
-  <string name="lifebuoy_title">Podprli vas bomo</string>
-  <string name="lifebuoy_summary">Če si iz nekega razloga ne morete privoščiti naše aplikacije, a resnično želite uporabljati vse funkcije, nam preprosto pošljite e-pošto</string>
-  <string name="participants_title">Udeleženci</string>
-  <string name="special_thanks_to">Posebej hvala</string>
 
   <!--Obračunavanje-->
-  <string name="tipping_jar_dialog_success_title">Hvala lepa!</string>
-  <string name="tipping_jar_dialog_success_message">Najlepša hvala za podporo pri razvoju PlayBooka. Super ste in razvijalec vas ne bo nikoli pozabil!</string>
-  <string name="tipping_jar_dialog_success_button_title">Ne vabimo</string>
-  <string name="tipping_jar_dialog_error_title">Napitnina ni uspela</string>
-  <string name="tipping_jar_dialog_error_message">Na žalost se je med izvajanjem transakcije napitnine zgodilo nekaj slabega. Ne bodite žalostni, poskusite znova drugič in uživajte v PlayBook</string>
     <string name="pref_use_haptic_feedback">Uporaba čutnih povratnih informacij</string>
   <string name="pref_widget">Widget</string>
   <string name="pref_scan_chapter_covers">Optično branje pokrovov poglavij</string>
@@ -119,23 +92,10 @@ Zelo bi vam bil hvaležen, če bi pustili mnenje ali oceno o aplikaciji v Googlu
   <string name="onboarding_show_player">Pokaži predvajalnik</string>
   <string name="onboarding_show_list_chapters">Pokaži seznam poglavij</string>
   <string name="onboarding_double_tap">Dvotapnite, če želite predvajati ali začasno ustaviti predvajanje</string>
-  <string name="per_month">%s/mesec</string>
-  <string name="per_year">%s/leto</string>
-  <string name="restore_purchase">Obnovi nakup</string>
-  <string name="donate_text_no_gp">
-        <![CDATA[
-            Zaradi težav začasno ne moremo izvajati plačil prek storitve Google Play,
-            zato v tem obdobju vsem uporabnikom omogočamo ročno odklepanje vseh funkcij aplikacije. <br>
-            Če so vam všeč naše aplikacije, ki so brez povezave, niso vsiljive in nimajo oglasov, vas prosimo, da nas podprete na kakršen koli način.
-            Zelo vam bomo hvaležni.<br><br>
-            Hvala!
-        ]]>
-    </string>
     <string name="pref_animated_marquee">Animirani naslov knjige, poglavje in učinek avtorja</string>
   <string name="length">Trajanje</string>
   <string name="last_played_at">Zadnja avdicija</string>
   <string name="remaining_time">Preostali čas</string>
-  <string name="any_support_unlock_all">Izberite raven podpore za projekt, ki vam je na voljo (enkratna, mesečna ali letna). Vsaka podpora odklene vse funkcije aplikacije. Naročnino lahko kadar koli prekličete.</string>
   <string name="auto_sleep_timer_end">Končni čas</string>
   <string name="onboarding_welcome_title_g">Dobrodošli v PlayBooku!</string>
   <string name="auto_sleep_timer">Zaženite časovnik dremeža po urniku</string>

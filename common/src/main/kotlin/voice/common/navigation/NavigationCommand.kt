@@ -3,7 +3,6 @@ package voice.common.navigation
 import android.content.Intent
 import android.net.Uri
 import android.os.Parcelable
-import dev.olshevski.navigation.reimagined.NavController
 import kotlinx.parcelize.Parcelize
 import voice.common.BookId
 
@@ -14,20 +13,26 @@ sealed interface NavigationCommand {
     val replace: Boolean,
   ) : NavigationCommand
 
-  data class Execute(val action: (NavController<Destination.Compose>) -> Unit) : NavigationCommand
+  data class Execute(val action: (MutableList<Destination.Compose>) -> Unit) : NavigationCommand
 }
 
 sealed interface Destination {
-  data class Playback(val bookId: BookId) : Destination
-  data class Bookmarks(val bookId: BookId) : Destination
+  @Parcelize
+  data class Playback(val bookId: BookId) : Compose
+
+  @Parcelize
+  data class Bookmarks(val bookId: BookId) : Compose
 
   @Parcelize
   data class CoverFromInternet(val bookId: BookId) : Compose
   data class Website(val url: String) : Destination
+
+  @Parcelize
   data class EditCover(
     val bookId: BookId,
     val cover: Uri,
-  ) : Destination
+  ) : Compose
+
 
   data class Activity(val intent: Intent) : Destination
 
@@ -36,16 +41,16 @@ sealed interface Destination {
     Parcelable
 
   @Parcelize
-  object Migration : Compose
+  data object Migration : Compose
 
   @Parcelize
-  object Settings : Compose
+  data object Settings : Compose
 
   @Parcelize
-  object BookOverview : Compose
+  data object BookOverview : Compose
 
   @Parcelize
-  object FolderPicker : Compose
+  data object FolderPicker : Compose
 
   @Parcelize
   data class SelectFolderType(
@@ -60,16 +65,16 @@ sealed interface Destination {
   }
 
   @Parcelize
-  object OnboardingWelcome : Compose
+  data object OnboardingWelcome : Compose
 
   @Parcelize
-  object OnboardingCompletion : Compose
+  data object OnboardingCompletion : Compose
 
   @Parcelize
-  object OnboardingCompletionFaq : Compose
+  data object OnboardingCompletionFaq : Compose
 
   @Parcelize
-  object OnboardingExplanation : Compose
+  data object OnboardingExplanation : Compose
 
   @Parcelize
   data class AddContent(val mode: Mode) : Compose {
@@ -82,5 +87,5 @@ sealed interface Destination {
 
   //PlayBook
   @Parcelize
-  object About : Compose
+  data object About : Compose
 }

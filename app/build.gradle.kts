@@ -30,7 +30,6 @@ android {
   }
 
   buildFeatures {
-    viewBinding = true
     buildConfig = true
     resValues = true
   }
@@ -60,11 +59,11 @@ dependencies {
   implementation(libs.material)
   implementation(libs.datastore)
   implementation(libs.serialization.json)
-  implementation(libs.materialDialog.core)
   implementation(libs.coil)
   implementation(libs.media3.exoplayer)
   implementation(libs.media3.session)
-  implementation(libs.conductor)
+  implementation(libs.navigation3.ui)
+  implementation(libs.lifecycle.viewmodel.navigation3)
 
   debugImplementation(projects.logging.debug)
 }

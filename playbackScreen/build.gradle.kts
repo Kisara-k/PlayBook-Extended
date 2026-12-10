@@ -3,12 +3,6 @@ plugins {
   id("voice.compose")
 }
 
-android {
-  buildFeatures {
-    viewBinding = true
-  }
-}
-
 dependencies {
   implementation(projects.common)
   implementation(projects.strings)
