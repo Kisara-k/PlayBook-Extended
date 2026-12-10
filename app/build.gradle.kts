@@ -66,4 +66,6 @@ dependencies {
   implementation(libs.lifecycle.viewmodel.navigation3)
 
   debugImplementation(projects.logging.debug)
+
+  testImplementation(libs.compose.ui.test)
 }
