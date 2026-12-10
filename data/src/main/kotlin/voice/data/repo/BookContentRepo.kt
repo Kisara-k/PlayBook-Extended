@@ -58,13 +58,12 @@ class BookContentRepo
   suspend fun setAllInactiveExcept(ids: List<BookId>) {
     fillCache()
 
-    cache
-      .updateAndGet { contents ->
-        contents!!.map { content ->
-          content.copy(isActive = content.id in ids)
-        }
-      }!!
-      .onEach { dao.insert(it) }
+    val idSet = ids.toSet()
+    // only write what changes: playback saves its position at the same time
+    all().filter { it.isActive != it.id in idSet }
+      .forEach { outdated ->
+        get(outdated.id)?.let { put(it.copy(isActive = it.id in idSet)) }
+      }
   }
 
   suspend fun put(content: BookContent) {

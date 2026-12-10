@@ -1,5 +1,6 @@
 package voice.playback.player
 
+import androidx.media3.common.C
 import androidx.media3.common.Player
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
@@ -27,6 +28,7 @@ class DurationInconsistenciesUpdater
       ?: return
     if (mediaId is MediaId.Chapter) {
       val playerDuration = player.duration
+      if (playerDuration == C.TIME_UNSET) return
       scope.launch {
         val chapter = chapterRepo.get(mediaId.chapterId)
         if (chapter != null && chapter.duration != playerDuration) {

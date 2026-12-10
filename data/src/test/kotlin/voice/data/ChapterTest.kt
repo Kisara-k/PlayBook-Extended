@@ -1,6 +1,7 @@
 package voice.data
 
 import io.kotest.matchers.collections.shouldContainExactly
+import io.kotest.matchers.shouldBe
 import org.junit.Test
 import java.time.Instant
 
@@ -118,6 +119,34 @@ class ChapterTest {
       ),
     )
   }
+
+  @Test
+  fun `the last mark lasts until the end of the file`() {
+    val chapter = chapter(duration = 20_000, 0, 10_000, 19_500)
+    listOf(19_400L, 19_998L, 20_000L, 20_050L).forEach {
+      chapter.markForPosition(it).startMs shouldBe 10_000
+    }
+  }
+
+  @Test
+  fun `a file without a known length has a mark`() {
+    listOf(0L, 1L, Long.MIN_VALUE + 1).forEach { duration ->
+      chapter(duration).chapterMarks.size shouldBe 1
+      chapter(duration, 0, 5_000).chapterMarks.size shouldBe 1
+    }
+  }
+
+  private fun chapter(
+    duration: Long,
+    vararg starts: Long,
+  ) = Chapter(
+    id = ChapterId(""),
+    name = "Chapter",
+    duration = duration,
+    fileLastModified = Instant.EPOCH,
+    markData = starts.map { MarkData(it, "Mark") },
+    cover = null,
+  )
 
   private fun test(
     chapterStarts: List<Int>,

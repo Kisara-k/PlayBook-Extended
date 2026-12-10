@@ -39,6 +39,7 @@ val ChapterMark.durationMs: Long get() = (endMs - startMs).coerceAtLeast(0L)
 
 fun Chapter.markForPosition(positionInChapterMs: Long): ChapterMark {
   return chapterMarks.find { positionInChapterMs in it.startMs..it.endMs }
-    ?: chapterMarks.firstOrNull { positionInChapterMs == it.endMs }
+    // marks may stop just short of the end of the file
+    ?: chapterMarks.lastOrNull { it.startMs <= positionInChapterMs }
     ?: chapterMarks.first()
 }

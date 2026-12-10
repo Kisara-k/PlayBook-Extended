@@ -13,6 +13,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.guava.asDeferred
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import voice.common.BookId
 import voice.common.pref.CurrentBook
 import voice.data.BookContent
@@ -116,7 +118,26 @@ class PlayerController
     }
   }
 
-  private suspend fun maybePrepare(controller: MediaController): Boolean {
+  /** Moves the player along when the position of [bookId] was changed outside of it. */
+  fun seekIfLoaded(
+    bookId: BookId,
+    chapterId: ChapterId,
+    time: Long,
+  ) {
+    scope.launch {
+      val controller = awaitConnect() ?: return@launch
+      if (controller.currentBookId() != bookId) return@launch
+      val index = bookRepository.get(bookId)?.chapters?.indexOfFirst { it.id == chapterId } ?: return@launch
+      if (index in 0 until controller.mediaItemCount) {
+        controller.seekTo(index, time)
+      }
+    }
+  }
+
+  // two actions at once must not both load the book, as the second load undoes the first action
+  private val prepareMutex = Mutex()
+
+  private suspend fun maybePrepare(controller: MediaController): Boolean = prepareMutex.withLock {
     val bookId = currentBookId.data.first() ?: return false
     if (controller.currentBookId() == bookId &&
       controller.playbackState in listOf(Player.STATE_READY, Player.STATE_BUFFERING)
@@ -142,7 +163,7 @@ class PlayerController
 
   fun pauseWithRewind(rewind: Duration) = executeAfterPrepare { controller ->
     controller.pause()
-    controller.seekTo((controller.currentPosition - rewind.inWholeMilliseconds.coerceAtLeast(0)))
+    controller.seekTo((controller.currentPosition - rewind.inWholeMilliseconds).coerceAtLeast(0))
   }
 
   fun setSpeed(speed: Float) = executeAfterPrepare { controller ->

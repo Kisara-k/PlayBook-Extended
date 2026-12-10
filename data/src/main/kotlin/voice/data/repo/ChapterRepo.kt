@@ -5,6 +5,7 @@ import voice.data.ChapterId
 import voice.data.repo.internals.dao.ChapterDao
 import voice.data.runForMaxSqlVariableNumber
 import java.time.Instant
+import java.util.Collections
 import dev.zacsweers.metro.Inject
 import dev.zacsweers.metro.SingleIn
 import voice.common.AppScope
@@ -13,7 +14,8 @@ import voice.common.AppScope
 class ChapterRepo
 @Inject constructor(private val dao: ChapterDao) {
 
-  private val cache = mutableMapOf<ChapterId, Chapter?>()
+  // used by the scanner and the player at the same time
+  private val cache = Collections.synchronizedMap(mutableMapOf<ChapterId, Chapter?>())
 
   suspend fun get(id: ChapterId): Chapter? {
     // this does not use getOrPut because a `null` value should also be cached

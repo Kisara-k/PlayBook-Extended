@@ -53,9 +53,8 @@ class VoicePlayer
     scope.launch {
       val currentMediaItem = player.currentMediaItem ?: return@launch
       val marks = currentMediaItem.chapter()?.chapterMarks ?: return@launch
-      val currentMarkIndex = marks.indexOfFirst { mark ->
-        player.currentPosition in mark.startMs..mark.endMs
-      }
+      val currentPosition = player.currentPosition
+      val currentMarkIndex = marks.indexOfLast { it.startMs <= currentPosition }
       val nextMark = marks.getOrNull(currentMarkIndex + 1)
       if (nextMark != null) {
         player.seekTo(nextMark.startMs)
@@ -166,6 +165,10 @@ class VoicePlayer
   }
 
   override fun seekForward() {
+    scope.launch { seekForwardBySkipAmount() }
+  }
+
+  private suspend fun seekForwardBySkipAmount() {
     val skipAmount = seekTimePref.value.seconds
 
     val currentPosition = player.currentPosition.takeUnless { it == C.TIME_UNSET }
@@ -174,7 +177,11 @@ class VoicePlayer
       ?: return
     val newPosition = currentPosition + skipAmount
 
-    val duration = player.duration.takeUnless { it == C.TIME_UNSET }
+    val duration = (
+      player.duration.takeUnless { it == C.TIME_UNSET }
+        // not known yet when the player was just started, for example by the widget
+        ?: player.currentMediaItem?.chapter()?.duration
+      )
       ?.milliseconds
       ?: return
 
@@ -195,6 +202,9 @@ class VoicePlayer
     Logger.d("setPlayWhenReady=$playWhenReady")
     if (playWhenReady) {
       updateLastPlayedAt()
+      if (isAtEndOfBook()) {
+        player.seekTo(0, 0)
+      }
     } else if (player.playWhenReady && player.playbackState != Player.STATE_ENDED) {
       val currentPosition = player.currentPosition.takeUnless { it == C.TIME_UNSET }?.milliseconds ?: ZERO
       if (currentPosition > ZERO) {
@@ -206,6 +216,13 @@ class VoicePlayer
       }
     }
     super.setPlayWhenReady(playWhenReady)
+  }
+
+  private fun isAtEndOfBook(): Boolean {
+    if (player.mediaItemCount == 0 || player.currentMediaItemIndex != player.mediaItemCount - 1) return false
+    if (player.playbackState == Player.STATE_ENDED) return true
+    val chapter = runBlocking { player.currentMediaItem?.chapter() } ?: return false
+    return player.currentPosition >= chapter.duration - END_OF_BOOK_TOLERANCE_MS
   }
 
   override fun pause() {
@@ -282,6 +299,7 @@ class VoicePlayer
           player.setPlaybackSpeed(book.content.playbackSpeed)
           setSkipSilenceEnabled(book.content.skipSilence)
           volumeGain.gain = Decibel(book.content.gain)
+          player.repeatMode = book.content.repeatMode
           player.setMediaItems(
             mediaItemProvider.chapters(book),
             book.content.currentChapterIndex,
@@ -327,3 +345,4 @@ class VoicePlayer
 }
 
 private const val THRESHOLD_FOR_BACK_SEEK_MS = 2000
+private const val END_OF_BOOK_TOLERANCE_MS = 500

@@ -34,8 +34,10 @@ data class Chapter(
 }
 
 private fun Chapter.parseMarkData(): List<ChapterMark> {
-  return if (markData.isEmpty()) {
-    listOf(ChapterMark(name, 0L, duration - 1, cover))
+  // a file of unknown length still needs a valid mark
+  val wholeFile by lazy { listOf(ChapterMark(name, 0L, (duration - 1).coerceAtLeast(1), cover)) }
+  return if (markData.isEmpty() || duration <= 2) {
+    wholeFile
   } else {
     try {
       val positions = markData.map { it.startMs }.toSet()
@@ -71,7 +73,7 @@ private fun Chapter.parseMarkData(): List<ChapterMark> {
           )
         }
       }
-      result
+      result.ifEmpty { wholeFile }
     } catch (e: Exception) {
       throw IllegalStateException("Could not parse marks from $this", e)
     }

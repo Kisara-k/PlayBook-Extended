@@ -11,6 +11,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import io.kotest.matchers.MatcherResult
 import io.kotest.matchers.should
+import io.kotest.matchers.shouldBe
 import io.mockk.Runs
 import io.mockk.coEvery
 import io.mockk.every
@@ -335,6 +336,43 @@ class VoicePlayerTest {
     player.seekTo(1, 5_000)
     player.forceSeekToPrevious()
     player.shouldHavePosition(1, 0)
+  }
+
+  @Test
+  fun `play restarts a finished book`() = scope.runTest {
+    val chapters = List(2) {
+      chapter(ChapterMark(startMs = 0, endMs = 20_000, name = null, cover = null))
+    }
+    setMediaItems(chapters)
+    player.seekTo(1, 20_000)
+    player.play()
+    player.shouldHavePosition(0, 0)
+  }
+
+  @Test
+  fun `play continues just before the end of a file`() = scope.runTest {
+    val chapters = List(2) {
+      chapter(ChapterMark(startMs = 0, endMs = 20_000, name = null, cover = null))
+    }
+    setMediaItems(chapters)
+    player.seekTo(1, 15_000)
+    player.play()
+    player.shouldHavePosition(1, 15_000)
+    player.seekTo(0, 20_000)
+    player.play()
+    player.shouldHavePosition(0, 20_000)
+  }
+
+  @Test
+  fun `the repeat mode of the book is restored`() = scope.runTest {
+    val content = book(
+      listOf(chapter(ChapterMark(startMs = 0, endMs = 20_000, name = null, cover = null))),
+      bookId,
+    )
+    currentBook = content.copy(content = content.content.copy(repeatMode = Player.REPEAT_MODE_ALL))
+    player.setMediaItem(mediaItemProvider.mediaItem(currentBook))
+    runCurrent()
+    player.repeatMode shouldBe Player.REPEAT_MODE_ALL
   }
 
   private fun chapter(vararg marks: ChapterMark): Chapter {
