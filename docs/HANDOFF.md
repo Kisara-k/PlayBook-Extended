@@ -22,10 +22,11 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [verified] On the JVM (Robolectric, debug code): onboarding, player and unlocked theme settings render, back works.
 - [verified] The new scanner read tags and chapters from real MP3, M4A, OGG and Opus files, and covers from MP3 and M4A.
 - [verified] Minified release APK on an Android 16 emulator: onboarding, folder picking, scanning, chapters, playback across files and in the background, notification, bookmarks, both sleep timers, dark theme, cover cropping, rotation, widget, progress after a forced stop; no crashes.
+- [verified] Also there: bookmark export (one book as CSV, library as text), AMOLED black, restarting a finished book, marking a loaded book completed, repeat after a restart.
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
-- Emulator check; fixed doubled system bar padding, end-of-chapter sleep in single-file books, and repeated rewind on pause.
+- Bookmark export, AMOLED black, and a bug audit whose fixes are in the `fix:` commits. Not exercised on a device: the widget, scanner and sleep timer ones.
 
 ## In progress
 - Nothing.
@@ -35,7 +36,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 
 ## Next steps
 1. PLAN.md T1.
-2. Ask the owner which bugs and features to take (PLAN.md open questions).
+2. Ask the owner whether the known issues in PLAN.md matter.
 
 ## Blockers and open questions
 - None.
@@ -45,7 +46,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 
 ## Run and verify
 Commands are listed under Commands in [../AGENTS.md](../AGENTS.md); they are not repeated here.
-Last verification run: 2026-12-11, 135 tests, 0 failed, 4 skipped; release build and lint passed.
+Last verification run: 2026-12-11, 143 tests, 0 failed, 4 skipped; release build and lint passed.
 
 ## Gotchas
 - The emulator needs Windows Hypervisor Platform (enabled); without it, it crashes. The AVD is `playbook`; its folder needs `ANDROID_AVD_HOME`.

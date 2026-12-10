@@ -18,8 +18,9 @@ changed from source to fix bugs and add features.
 - R1 (P1): The app must build from this repository on Windows and install on an Android 8.0+ device.
 - R2 (P1): The build must behave as the full edition: every paid option usable, no purchase prompts required.
 - R3 (P1): It must keep the 4.1.1 behavior: library scanning, chapters, covers, playback, bookmarks, sleep timer, widget, Android Auto.
-- R4 (P2): Reported defects chosen by the owner must be fixed. [NEEDS CLARIFICATION: which bugs have you hit?]
-- R5 (P3): Owner-chosen features must be added. [NEEDS CLARIFICATION: which features?]
+- R4 (P2): Defects that affect everyday listening must be fixed. Online cover search is not a priority.
+- R5 (P2): Bookmarks of one book, or of every book in the library, must be exportable to a file.
+- R6 (P3): The dark theme must offer a pure black variant for AMOLED screens.
 
 ## Constraints
 - GPL-3.0 (`LICENSE.md`): keep the license and notices; any copy given to others needs its source and a note that it was modified.
@@ -34,3 +35,8 @@ after the check has been run.
 - [x] AC1 (R1): Given a clean checkout and the documented toolchain, when the debug build runs, then an APK is produced and launches on a device. Check: Gradle assemble, then install with `adb`.
 - [ ] AC2 (R2): Given a fresh install, when Settings is opened, then theme and color options change without a purchase screen. Check: manual on device.
 - [ ] AC3 (R3): Given a folder with an M4B (embedded chapters and cover) and an MP3 folder book, when scanned, then both show chapters and covers and play, matching the original APK. Check: manual comparison on device.
+- [x] AC4 (R4): Given a finished book, when Play is pressed, then it starts from the beginning. Check: `VoicePlayerTest` and emulator.
+- [x] AC5 (R4): Given a book loaded in the player, when it is marked as completed or not started, then the player follows. Check: emulator (completed).
+- [x] AC6 (R4): Given a book with repeat on, when the app restarts, then it still repeats. Check: `VoicePlayerTest` and emulator.
+- [x] AC7 (R5): Given bookmarks, when exported from a book or from Settings as text or CSV, then the saved file lists each in book order with chapter, position and date. Check: `BookmarkFileTest` and emulator.
+- [x] AC8 (R6): Given the dark theme with AMOLED black on, then screen backgrounds are pure black. Check: emulator screenshots.
