@@ -23,6 +23,7 @@ import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.rounded.ArrowBackIosNew
 import androidx.compose.material.icons.rounded.Edit
+import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.MoreTime
 import androidx.compose.material.icons.rounded.SortByAlpha
 import androidx.compose.material3.DropdownMenu
@@ -63,6 +64,7 @@ import androidx.compose.ui.unit.sp
 import dev.zacsweers.metro.ContributesTo
 import voice.bookmark.dialogs.AddBookmarkDialog
 import voice.bookmark.dialogs.EditBookmarkDialog
+import voice.bookmark.export.rememberBookmarkExport
 import voice.common.AppScope
 import voice.common.BookId
 import voice.common.compose.rememberScoped
@@ -100,6 +102,7 @@ fun BookmarkScreen(bookId: BookId) {
     onCloseDialog = viewModel::closeDialog,
     onEditBookmark = viewModel::editBookmark,
     onSortBookmarks = viewModel::sortBookmarks,
+    onExport = rememberBookmarkExport(bookId),
   )
 }
 
@@ -116,6 +119,7 @@ internal fun BookmarkScreen(
   onNewBookmarkNameChoose: (String) -> Unit,
   onEditBookmark: (Bookmark.Id, String) -> Unit,
   onSortBookmarks: (Int) -> Unit,
+  onExport: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val snackbarHostState = remember { SnackbarHostState() }
@@ -144,6 +148,14 @@ internal fun BookmarkScreen(
           }
         },
         actions = {
+          if (viewState.bookmarks.isNotEmpty()) {
+            IconButton(onClick = onExport) {
+              Icon(
+                imageVector = Icons.Rounded.FileDownload,
+                contentDescription = stringResource(id = StringsR.string.bookmark_export),
+              )
+            }
+          }
           var expanded by remember { mutableStateOf(false) }
           IconButton(
             onClick = {

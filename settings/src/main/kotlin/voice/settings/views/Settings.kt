@@ -66,6 +66,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import dev.zacsweers.metro.ContributesTo
+import voice.bookmark.export.rememberBookmarkExport
 import voice.common.AppScope
 import voice.common.COLOR_SCHEME_SETTABLE
 import voice.common.compose.TimePickerDialog
@@ -173,6 +174,7 @@ private fun SettingsPreview() {
 private fun Settings(
   viewState: SettingsViewState,
   listener: SettingsListener,
+  onExportBookmarks: () -> Unit = {},
 ) {
   val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
   val top = viewState.paddings.substringBefore(';').toInt()
@@ -459,6 +461,13 @@ private fun Settings(
               click = { listener.openBugReport() }
             )
             DividerRow()
+            SettingsRow(
+              title = stringResource(StringsR.string.bookmark_export_all),
+              subtitle = stringResource(StringsR.string.bookmark_export_all_summary),
+              showChevron = true,
+              click = onExportBookmarks,
+            )
+            DividerRow()
             AppVersion(appVersion = viewState.appVersion, openAbout = listener::onAboutClick)
           }
         }
@@ -512,7 +521,7 @@ fun Settings() {
       lifecycleOwner.lifecycle.removeObserver(observer)
     }
   }
-  Settings(viewState, viewModel)
+  Settings(viewState, viewModel, onExportBookmarks = rememberBookmarkExport(bookId = null))
 }
 
 @Composable

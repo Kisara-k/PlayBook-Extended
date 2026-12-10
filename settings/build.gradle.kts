@@ -4,6 +4,7 @@ plugins {
 }
 
 dependencies {
+  implementation(projects.bookmark)
   implementation(projects.common)
   implementation(projects.strings)
   implementation(projects.playback)

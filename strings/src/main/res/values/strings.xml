@@ -61,6 +61,17 @@
     <string name="folder_type_book_example_header">This would lead to the following books being detected</string>
     <string name="folder_type_no_books">Voice could not detect any books. Are there any audio files?</string>
     <string name="folder_type_title">How are your files structured?</string>
+    <string name="bookmark_export">Export bookmarks</string>
+    <string name="bookmark_export_all">Export all bookmarks</string>
+    <string name="bookmark_export_all_summary">Save the bookmarks of every book in your library to one file</string>
+    <string name="bookmark_export_text">Text file</string>
+    <string name="bookmark_export_csv">Spreadsheet (CSV)</string>
+    <string name="bookmark_export_none">There are no bookmarks to export</string>
+    <string name="bookmark_export_failed">The bookmarks could not be saved</string>
+    <plurals name="bookmark_export_done">
+        <item quantity="one">%d bookmark exported</item>
+        <item quantity="other">%d bookmarks exported</item>
+    </plurals>
     <string name="bookmark_just_now">Just now</string>
     <string name="voice_intro_first_book">Let\'s add your audiobook folder so you can start listening!</string>
     <string name="migration_hint_title">Accessing old Book positions</string>
