@@ -31,11 +31,12 @@ fun VoiceTheme(
 ) {
   Material3Theme(
     colorScheme = if (isDarkTheme(preview)) {
-      if (isSystemScheme(preview)) { //Build.VERSION.SDK_INT >= 31
+      val scheme = if (isSystemScheme(preview)) { //Build.VERSION.SDK_INT >= 31
         dynamicDarkColorScheme(LocalContext.current)
       } else {
         rememberColorScheme(Color(colorTheme())) //myDarkColorScheme() //darkColorScheme()
       }
+      if (!preview && amoledBlack()) scheme.toAmoledBlack() else scheme
     } else {
       if (isSystemScheme(preview)) { //Build.VERSION.SDK_INT >= 31
         dynamicLightColorScheme(LocalContext.current)
@@ -94,6 +95,28 @@ fun theme(): Int {
   }
   return themeFlow.collectAsState(initial = THEME_DARK, context = Dispatchers.Unconfined).value
 }
+
+@Composable
+private fun amoledBlack(): Boolean {
+  val amoledBlackFlow = remember {
+    rootComponentAs<SharedComponent>().amoledBlackPref.flow
+  }
+  return amoledBlackFlow.collectAsState(initial = false, context = Dispatchers.Unconfined).value
+}
+
+/** Black where the dark theme is darkest; raised surfaces stay just light enough to tell apart. */
+private fun ColorScheme.toAmoledBlack(): ColorScheme = copy(
+  background = Color.Black,
+  surface = Color.Black,
+  surfaceDim = Color.Black,
+  surfaceContainerLowest = Color.Black,
+  surfaceContainerLow = Color(0xFF0C0C0C),
+  surfaceContainer = Color(0xFF121212),
+  surfaceContainerHigh = Color(0xFF161616),
+  surfaceContainerHighest = Color(0xFF1A1A1A),
+  // the app's cards
+  inverseOnSurface = Color(0xFF121212),
+)
 
 @Composable
 fun colorTheme(): Int {

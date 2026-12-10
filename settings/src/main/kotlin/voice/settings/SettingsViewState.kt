@@ -29,6 +29,7 @@ data class SettingsViewState(
   val scanCoverChapter: Boolean,
   val useMenuIconsPref: Boolean,
   val useAnimatedMarquee: Boolean,
+  val amoledBlack: Boolean,
 ) {
 
   enum class Dialog {

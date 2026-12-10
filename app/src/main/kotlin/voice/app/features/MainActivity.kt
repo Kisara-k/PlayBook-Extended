@@ -92,13 +92,9 @@ class MainActivity : AppCompatActivity() {
       VoiceTheme {
         SystemBarIcons(darkIcons = !isDarkTheme())
         Box(
-          modifier = if (useTransparentNavigationPref.value) {
-            Modifier
-          } else {
-            Modifier
-              .background(MaterialTheme.colorScheme.background)
-              .systemBarsPadding()
-          },
+          modifier = Modifier
+            .background(MaterialTheme.colorScheme.background)
+            .then(if (useTransparentNavigationPref.value) Modifier else Modifier.systemBarsPadding()),
         ) {
           AppNavigation(
             navigator = navigator,

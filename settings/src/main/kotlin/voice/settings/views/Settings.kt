@@ -112,6 +112,7 @@ private fun SettingsPreview() {
     scanCoverChapter = false,
     useMenuIconsPref = false,
     useAnimatedMarquee = false,
+    amoledBlack = false,
   )
   VoiceTheme(preview = true) {
     Settings(
@@ -119,6 +120,7 @@ private fun SettingsPreview() {
       object : SettingsListener {
         override fun close() {}
         override fun toggleDarkTheme() {}
+        override fun toggleAmoledBlack() {}
         override fun seekAmountChanged(seconds: Int) {}
         override fun seekRewindAmountChanged(seconds: Int) {}
         override fun onSeekAmountRowClick() {}
@@ -220,6 +222,15 @@ private fun Settings(
           Column {
             ThemeRow(viewState.theme, enabled = true) {
               listener.onThemeDialogRowClick(false)
+            }
+            if (viewState.theme != THEME_LIGHT) {
+              DividerRow()
+              SettingsSwitchRow(
+                title = stringResource(CommonR.string.pref_amoled_black),
+                subtitle = stringResource(CommonR.string.pref_amoled_black_summary),
+                initSwitch = viewState.amoledBlack,
+                toggle = listener::toggleAmoledBlack,
+              )
             }
             if (viewState.theme != THEME_AUTO || !COLOR_SCHEME_SETTABLE) {
               DividerRow()

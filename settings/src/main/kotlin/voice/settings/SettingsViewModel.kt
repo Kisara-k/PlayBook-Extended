@@ -76,6 +76,8 @@ class SettingsViewModel
   private val useMenuIconsPref: Pref<Boolean>,
   @Named(PrefKeys.USE_ANIMATED_MARQUEE)
   private val useAnimatedMarqueePref: Pref<Boolean>,
+  @Named(PrefKeys.AMOLED_BLACK)
+  private val amoledBlackPref: Pref<Boolean>,
   private val coverSaver: CoverSaver,
   dispatcherProvider: DispatcherProvider,
 ) : SettingsListener {
@@ -115,6 +117,7 @@ class SettingsViewModel
     val scanCoverChapter by remember { scanCoverChapter.flow }.collectAsState(initial = false)
     val useMenuIconsPref by remember { useMenuIconsPref.flow }.collectAsState(initial = false)
     val useAnimatedMarquee by remember { useAnimatedMarqueePref.flow }.collectAsState(initial = true)
+    val amoledBlack by remember { amoledBlackPref.flow }.collectAsState(initial = amoledBlackPref.value)
     return SettingsViewState(
       useDarkTheme = useDarkTheme,
       showDarkThemePref = DARK_THEME_SETTABLE,
@@ -152,6 +155,7 @@ class SettingsViewModel
       scanCoverChapter = scanCoverChapter,
       useMenuIconsPref = useMenuIconsPref,
       useAnimatedMarquee = useAnimatedMarquee,
+      amoledBlack = amoledBlack,
     )
   }
 
@@ -363,6 +367,10 @@ class SettingsViewModel
 
   override fun toggleUseMenuIcons() {
     useMenuIconsPref.value = !useMenuIconsPref.value
+  }
+
+  override fun toggleAmoledBlack() {
+    amoledBlackPref.value = !amoledBlackPref.value
   }
 
   override fun toggleUseAnimatedMarquee() {

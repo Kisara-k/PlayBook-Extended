@@ -15,6 +15,9 @@ interface SharedComponent {
   @Named(PrefKeys.THEME)
   val themePref: Pref<Int>
 
+  @Named(PrefKeys.AMOLED_BLACK)
+  val amoledBlackPref: Pref<Boolean>
+
   @Named(PrefKeys.COLOR_THEME)
   val colorThemePreference: Pref<Int>
 

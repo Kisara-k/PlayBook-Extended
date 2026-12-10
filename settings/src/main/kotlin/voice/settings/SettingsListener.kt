@@ -46,4 +46,5 @@ interface SettingsListener {
   fun onScanCoverChapterRowClick()
   fun toggleUseMenuIcons()
   fun toggleUseAnimatedMarquee()
+  fun toggleAmoledBlack()
 }

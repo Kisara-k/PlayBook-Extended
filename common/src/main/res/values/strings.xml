@@ -118,5 +118,7 @@
   <string name="auto_sleep_timer">Start snooze timer on schedule</string>
   <string name="auto_sleep_timer_start">Start time</string>
   <string name="auto_sleep_timer_end">End time</string>
+  <string name="pref_amoled_black">AMOLED black</string>
+  <string name="pref_amoled_black_summary">Use a pure black background in the dark theme</string>
   <string name="onboarding_welcome_title_g">Welcome to PlayBook!</string>
 </resources>

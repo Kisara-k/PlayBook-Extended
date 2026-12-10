@@ -188,6 +188,13 @@ object PrefsModule {
 
   @Provides
   @SingleIn(AppScope::class)
+  @Named(PrefKeys.AMOLED_BLACK)
+  fun amoledBlackPref(prefs: AndroidPreferences): Pref<Boolean> {
+    return prefs.boolean(PrefKeys.AMOLED_BLACK, false)
+  }
+
+  @Provides
+  @SingleIn(AppScope::class)
   @Named(PrefKeys.COLOR_THEME)
   fun colorThemePreference(prefs: AndroidPreferences): Pref<Int> {
     return prefs.int(PrefKeys.COLOR_THEME, Color(red = 76, green = 134, blue = 203).toArgb())
