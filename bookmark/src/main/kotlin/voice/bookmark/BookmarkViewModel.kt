@@ -75,23 +75,8 @@ class BookmarkViewModel
     LaunchedEffect(bookId) {
       val book = repo.get(bookId)
       if (book != null) {
-//        bookmarks = bookmarkRepo.bookmarks(book.content)
-//          .sortedByDescending { it.addedAt }
-        bookmarks = when (sortingBookmarkPref.value) {
-          SORTING_BOOKMARK_TIME -> {
-            bookmarkRepo.bookmarks(book.content)
-              .sortedWith(compareBy({ it.chapterId }, { it.time }))
-          }
-          SORTING_BOOKMARK_NAME -> {
-            bookmarkRepo.bookmarks(book.content)
-              .sortedBy { it.title }
-          }
-          else -> {
-            bookmarkRepo.bookmarks(book.content)
-              .sortedByDescending { it.addedAt }
-          }
-        }
         chapters = book.chapters
+        bookmarks = bookmarkRepo.bookmarks(book.content).sorted(sortingBookmarkPref.value)
       }
     }
     val paddings by remember { paddingPref.flow }.collectAsState(initial = "0;0;0;0")
@@ -99,8 +84,9 @@ class BookmarkViewModel
     val useGestures = useGestures.flow.collectAsState(initial = true).value
     val useHapticFeedback = useHapticFeedback.flow.collectAsState(initial = true).value
     return BookmarkViewState(
-      bookmarks = bookmarks.map { bookmark ->
-        val currentChapter = chapters.single { it.id == bookmark.chapterId }
+      bookmarks = bookmarks.mapNotNull { bookmark ->
+        // missing if a rescan changed the book
+        val currentChapter = chapters.find { it.id == bookmark.chapterId } ?: return@mapNotNull null
         val bookmarkTitle = bookmark.title
         val title: String = when {
           bookmark.setBySleepTimer -> {
@@ -206,45 +192,23 @@ class BookmarkViewModel
         title = name,
         setBySleepTimer = false,
       )
-//      bookmarks = (bookmarks + newBookmark)
-//        .sortedByDescending { it.addedAt }
-      bookmarks = when (sortingBookmarkPref.value) {
-        SORTING_BOOKMARK_TIME -> {
-          (bookmarks + newBookmark)
-            .sortedWith(compareBy({ it.chapterId }, { it.time }))
-        }
-        SORTING_BOOKMARK_NAME -> {
-          (bookmarks + newBookmark)
-            .sortedBy { it.title }
-        }
-        else -> {
-          (bookmarks + newBookmark)
-            .sortedByDescending { it.addedAt }
-        }
-      }
+      chapters = book.chapters
+      bookmarks = (bookmarks + newBookmark).sorted(sortingBookmarkPref.value)
       shouldScrollTo = newBookmark.id
     }
   }
 
   fun sortBookmarks(sorting: Int) {
     sortingBookmarkPref.value = sorting
-    scope.launch {
-      val book = repo.get(bookId) ?: return@launch
-      bookmarks = when (sorting) {
-        SORTING_BOOKMARK_TIME -> {
-          bookmarkRepo.bookmarks(book.content)
-            .sortedWith(compareBy({ it.chapterId }, { it.time }))
-        }
-        SORTING_BOOKMARK_NAME -> {
-          bookmarkRepo.bookmarks(book.content)
-            .sortedBy { it.title }
-        }
-        else -> {
-          bookmarkRepo.bookmarks(book.content)
-            .sortedByDescending { it.addedAt }
-        }
-      }
-    }
+    bookmarks = bookmarks.sorted(sorting)
+  }
+
+  private fun List<Bookmark>.sorted(sorting: Int): List<Bookmark> = when (sorting) {
+    SORTING_BOOKMARK_TIME -> sortedWith(
+      compareBy({ bookmark -> chapters.indexOfFirst { it.id == bookmark.chapterId } }, { it.time }),
+    )
+    SORTING_BOOKMARK_NAME -> sortedBy { it.title?.lowercase() }
+    else -> sortedByDescending { it.addedAt }
   }
 
   fun onScrollConfirm() {
