@@ -31,7 +31,7 @@ import voice.logging.core.Logger
 import voice.playback.player.VoicePlayer
 import voice.playback.session.search.BookSearchHandler
 import voice.playback.session.search.BookSearchParser
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class LibrarySessionCallback
 @Inject constructor(

@@ -3,7 +3,7 @@ package voice.playbackScreen
 import android.app.Application
 import android.media.AudioManager
 import androidx.core.content.getSystemService
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class AudioVolume
 @Inject constructor(

@@ -2,14 +2,12 @@ package voice.data.repo.internals.migrations
 
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.binding
 import voice.common.AppScope
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ContributesMultibinding(
-  scope = AppScope::class,
-  boundType = Migration::class,
-)
+@ContributesIntoSet(AppScope::class, binding = binding<Migration>())
 class Migration51
 @Inject constructor() : IncrementalMigration(51) {
 

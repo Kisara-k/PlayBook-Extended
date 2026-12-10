@@ -24,7 +24,7 @@ import voice.common.BookId
 import voice.common.conductor.DialogController
 import voice.common.parcelable
 import voice.data.repo.BookRepository
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import voice.strings.R as StringsR
 
 private const val NI_ARGS = "ni#bundle"

@@ -17,19 +17,13 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import voice.common.DispatcherProvider
 import voice.common.navigation.Destination
-import voice.common.pref.PrefKeys
 import voice.documentfile.FileBasedDocumentFactory
-import voice.pref.Pref
-import javax.inject.Inject
-import javax.inject.Named
+import voice.pref.inmemory.InMemoryPref
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [33])
 class SelectFolderTypeViewModelTest {
 
-
-  @field:[Inject Named(PrefKeys.PADDING)]
-  lateinit var paddingPref: Pref<String>
 
   @get:Rule
   val temporaryFolder = TemporaryFolder()
@@ -51,7 +45,7 @@ class SelectFolderTypeViewModelTest {
       uri = audiobookFolder.toUri(),
       documentFile = DocumentFile.fromFile(audiobookFolder),
       mode = Destination.SelectFolderType.Mode.Default,
-      paddingPref = paddingPref
+      paddingPref = InMemoryPref("0;0;0;0"),
     )
     viewModel.setFolderMode(FolderMode.Audiobooks)
 

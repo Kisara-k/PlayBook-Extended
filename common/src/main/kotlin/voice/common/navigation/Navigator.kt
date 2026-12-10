@@ -5,10 +5,11 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.launch
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import voice.common.AppScope
 
-@Singleton
+@SingleIn(AppScope::class)
 class Navigator
 @Inject constructor() {
 

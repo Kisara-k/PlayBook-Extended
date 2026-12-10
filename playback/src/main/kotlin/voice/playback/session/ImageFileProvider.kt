@@ -5,7 +5,7 @@ import android.content.Intent
 import android.net.Uri
 import androidx.core.content.FileProvider
 import java.io.File
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ImageFileProvider
 @Inject constructor(private val application: Application) {

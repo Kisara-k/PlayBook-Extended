@@ -7,7 +7,7 @@ import androidx.datastore.dataStoreFile
 import kotlinx.serialization.KSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class VoiceDataStoreFactory
 @Inject constructor(

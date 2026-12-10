@@ -2,7 +2,7 @@ package voice.playbackScreen
 
 import voice.playback.misc.Decibel
 import java.text.DecimalFormat
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class VolumeGainFormatter
 @Inject constructor() {

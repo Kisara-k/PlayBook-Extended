@@ -12,8 +12,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.VolumeMute
 import androidx.compose.material.icons.automirrored.rounded.VolumeUp
 import androidx.compose.material3.Icon
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
@@ -21,7 +19,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import voice.common.compose.MyThumb
+import voice.common.compose.MySlider
 import voice.playbackScreen.BookPlayViewState
 
 @Composable
@@ -51,16 +49,7 @@ internal fun SliderVolumeRow(
       ),
     )
     val maxValue = if (viewState.maxVolume > 0) viewState.maxVolume.toFloat() else 15f
-    Slider(
-      track = { sliderState ->
-        SliderDefaults.Track(
-          modifier = Modifier.height(4.dp),
-          sliderState = sliderState,
-          thumbTrackGapSize = 0.dp,
-          drawStopIndicator = null,
-        )
-      },
-      thumb = { MyThumb(interactionSource = remember { MutableInteractionSource() }) },
+    MySlider(
       modifier = Modifier
         .weight(1F)
         .height(16.dp)

@@ -3,7 +3,7 @@ package voice.playbackScreen.batteryOptimization
 import android.os.Build
 import androidx.datastore.core.DataStore
 import kotlinx.coroutines.flow.first
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class BatteryOptimization
 @Inject constructor(

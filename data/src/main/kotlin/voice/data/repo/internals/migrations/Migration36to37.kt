@@ -4,13 +4,14 @@ import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.binding
 import voice.common.AppScope
 import voice.data.repo.internals.getLong
 import voice.data.repo.internals.getString
 import voice.data.repo.internals.mapRows
 import voice.data.repo.internals.transaction
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 private const val TABLE_NAME = "tableChapters"
 private const val DURATION = "chapterDuration"
@@ -29,10 +30,7 @@ private const val CREATE_TABLE = """
       )
   """
 
-@ContributesMultibinding(
-  scope = AppScope::class,
-  boundType = Migration::class,
-)
+@ContributesIntoSet(AppScope::class, binding = binding<Migration>())
 class Migration36to37
 @Inject constructor() : IncrementalMigration(36) {
 

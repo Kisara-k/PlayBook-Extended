@@ -9,9 +9,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.documentfile.provider.DocumentFile
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import dev.olshevski.navigation.reimagined.popUpTo
 import kotlinx.coroutines.withContext
 import voice.common.DispatcherProvider
@@ -27,7 +27,7 @@ import voice.documentfile.CachedDocumentFile
 import voice.documentfile.CachedDocumentFileFactory
 import voice.documentfile.nameWithoutExtension
 import voice.pref.Pref
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 
 class SelectFolderTypeViewModel
 @AssistedInject constructor(

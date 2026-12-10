@@ -6,6 +6,7 @@ import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import io.mockk.verifyOrder
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
@@ -46,6 +47,7 @@ class BookPlayViewModelTest {
   private val book = book()
   private val sleepTimer = mockk<SleepTimer> {
     var sleepTimerActive = false
+    every { sleepAtEocFlow } returns MutableStateFlow(false)
     every { sleepTimerActive() } answers { sleepTimerActive }
     coEvery { setActive(any<Duration>()) } answers {
       sleepTimerActive = true
@@ -94,7 +96,8 @@ class BookPlayViewModelTest {
     skipButtonStylePref = skipButtonStylePref,
     useGestures = useGestures,
     useHapticFeedback = useHapticFeedback,
-    scanCoverChapter = scanCoverChapter
+    scanCoverChapter = scanCoverChapter,
+    useAnimatedMarqueePref = InMemoryPref(true),
   )
 
   @Test

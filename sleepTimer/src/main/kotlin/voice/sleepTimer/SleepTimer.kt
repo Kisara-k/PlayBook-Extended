@@ -1,7 +1,7 @@
 package voice.sleepTimer
 
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator
-import com.squareup.anvil.annotations.ContributesBinding
+import dev.zacsweers.metro.ContributesBinding
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.delay
@@ -20,16 +20,16 @@ import voice.playback.PlayerController
 import voice.playback.playstate.PlayStateManager
 import voice.playback.playstate.PlayStateManager.PlayState.Playing
 import voice.pref.Pref
-import javax.inject.Inject
-import javax.inject.Named
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
+import dev.zacsweers.metro.SingleIn
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import voice.playback.session.SleepTimer as PlaybackSleepTimer
 
-@Singleton
+@SingleIn(AppScope::class)
 @ContributesBinding(AppScope::class)
 class SleepTimer
 @Inject constructor(

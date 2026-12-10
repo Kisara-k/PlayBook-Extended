@@ -25,8 +25,8 @@ import voice.playback.session.MediaItemProvider
 import voice.playback.session.toMediaIdOrNull
 import voice.pref.Pref
 import java.time.Instant
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 import kotlin.time.Duration.Companion.ZERO
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds

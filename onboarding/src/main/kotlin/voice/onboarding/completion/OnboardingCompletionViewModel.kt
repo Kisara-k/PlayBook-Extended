@@ -7,7 +7,7 @@ import kotlinx.coroutines.launch
 import voice.common.navigation.Destination
 import voice.common.navigation.Navigator
 import voice.common.pref.OnboardingCompleted
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class OnboardingCompletionViewModel
 @Inject constructor(

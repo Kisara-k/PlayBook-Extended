@@ -1,16 +1,10 @@
 plugins {
   id("voice.library")
   id("voice.compose")
-  alias(libs.plugins.anvil)
 }
-
-anvil {
-  generateDaggerFactories.set(true)
-}
-
-android.buildFeatures.androidResources = true
 
 dependencies {
+  testImplementation(libs.molecule)
   implementation(projects.common)
   implementation(projects.strings)
   implementation(projects.playback)
@@ -21,11 +15,5 @@ dependencies {
 
   implementation(libs.datastore)
   implementation(libs.coil)
-  implementation(libs.materialDialog.core)
-  implementation(libs.androidxCore)
   implementation(libs.documentFile)
-
-  testImplementation(libs.molecule)
-
-  implementation(libs.dagger.core)
 }

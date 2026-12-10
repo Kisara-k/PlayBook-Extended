@@ -2,8 +2,9 @@ package voice.playback.misc
 
 import android.media.audiofx.LoudnessEnhancer
 import voice.logging.core.Logger
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import voice.common.AppScope
 import kotlin.properties.Delegates
 
 class VolumeGainSetter
@@ -95,7 +96,7 @@ class VolumeGainSetter
   )
 }
 
-@Singleton
+@SingleIn(AppScope::class)
 class VolumeGain
 @Inject constructor(private val volumeGainSetter: VolumeGainSetter) {
 

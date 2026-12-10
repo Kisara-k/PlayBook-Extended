@@ -19,7 +19,7 @@ import voice.data.repo.BookRepository
 import voice.data.repo.ChapterRepo
 import voice.data.toUri
 import java.io.File
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import voice.strings.R as StringsR
 
 class MediaItemProvider

@@ -1,6 +1,7 @@
 package voice.bookOverview.editBookCategory
 
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.binding
 import voice.bookOverview.bottomSheet.BottomSheetItem
 import voice.bookOverview.bottomSheet.BottomSheetItemViewModel
 import voice.bookOverview.di.BookOverviewScope
@@ -9,13 +10,10 @@ import voice.bookOverview.overview.category
 import voice.common.BookId
 import voice.data.repo.BookRepository
 import java.time.Instant
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 @BookOverviewScope
-@ContributesMultibinding(
-  scope = BookOverviewScope::class,
-  boundType = BottomSheetItemViewModel::class,
-)
+@ContributesIntoSet(BookOverviewScope::class, binding = binding<BottomSheetItemViewModel>())
 class EditBookCategoryViewModel
 @Inject
 constructor(private val repo: BookRepository) : BottomSheetItemViewModel {

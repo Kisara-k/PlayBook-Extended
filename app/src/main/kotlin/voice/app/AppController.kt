@@ -23,11 +23,9 @@ import voice.migration.views.Migration
 import voice.onboarding.OnboardingExplanation
 import voice.onboarding.OnboardingWelcome
 import voice.onboarding.completion.OnboardingCompletion
-import voice.review.ReviewFeature
 import voice.settings.views.Settings
 import voice.settings.about.About
-import voice.settings.purchase.Purchase
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class AppController : ComposeController() {
 
@@ -111,13 +109,8 @@ class AppController : ComposeController() {
         Destination.About -> {
           About()
         }
-        Destination.Purchase -> {
-          Purchase()
-        }
       }
     }
-
-    ReviewFeature()
 
     LaunchedEffect(navigator) {
       navigator.navigationCommands.collect { command ->

@@ -6,7 +6,7 @@ import androidx.media3.session.CommandButton
 import androidx.media3.session.DefaultMediaNotificationProvider
 import androidx.media3.session.MediaSession
 import com.google.common.collect.ImmutableList
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class VoiceMediaNotificationProvider
 @Inject constructor(context: Context) : DefaultMediaNotificationProvider(context) {

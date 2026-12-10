@@ -1,7 +1,7 @@
 package voice.cover.api
 
 import voice.logging.core.Logger
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class CoverApi
 @Inject constructor(private val api: InternalCoverApi) {

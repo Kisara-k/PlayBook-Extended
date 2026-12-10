@@ -1,7 +1,7 @@
 package voice.common.grid
 
 import android.content.Context
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class GridCount
 @Inject constructor(private val context: Context) {

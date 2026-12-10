@@ -4,7 +4,7 @@ import android.app.PendingIntent
 import android.content.Context
 import voice.app.features.MainActivity
 import voice.playback.notification.MainActivityIntentProvider
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MainActivityIntentProviderImpl
 @Inject constructor(private val context: Context) : MainActivityIntentProvider {

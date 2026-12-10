@@ -1,19 +1,15 @@
+import com.android.build.api.dsl.LibraryExtension
 import org.gradle.api.Plugin
 import org.gradle.api.Project
+import org.gradle.kotlin.dsl.configure
 
 class LibraryPlugin : Plugin<Project> {
 
   override fun apply(target: Project) {
-    target.pluginManager.run {
-      apply("voice.ktlint")
-      apply("com.android.library")
-      apply("kotlin-android")
-      withPlugin("com.android.library") {
-        target.baseSetup()
-        target.tasks.register("voiceUnitTest") {
-          dependsOn("testDebugUnitTest")
-        }
-      }
+    target.pluginManager.apply("com.android.library")
+    target.baseSetup()
+    target.extensions.configure<LibraryExtension> {
+      androidResources.enable = target.layout.projectDirectory.dir("src/main/res").asFile.isDirectory
     }
   }
 }

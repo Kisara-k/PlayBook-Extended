@@ -23,7 +23,6 @@ data class SettingsViewState(
   val theme: Int,
   val colorTheme: Int,
   val themeWidget: Int,
-  val isPro: Boolean,
   val useGestures: Boolean,
   val useHapticFeedback: Boolean,
   val sizeCoversDirectory: String,

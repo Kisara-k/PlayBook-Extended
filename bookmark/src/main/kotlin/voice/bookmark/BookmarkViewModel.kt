@@ -10,9 +10,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.datastore.core.DataStore
-import dagger.assisted.Assisted
-import dagger.assisted.AssistedFactory
-import dagger.assisted.AssistedInject
+import dev.zacsweers.metro.Assisted
+import dev.zacsweers.metro.AssistedFactory
+import dev.zacsweers.metro.AssistedInject
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import voice.common.BookId
@@ -34,7 +34,7 @@ import voice.pref.Pref
 import voice.strings.R
 import java.time.Instant
 import java.time.temporal.ChronoUnit
-import javax.inject.Named
+import dev.zacsweers.metro.Named
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
@@ -270,6 +270,6 @@ class BookmarkViewModel
 
   @AssistedFactory
   interface Factory {
-    fun create(id: BookId): BookmarkViewModel
+    fun create(bookId: BookId): BookmarkViewModel
   }
 }

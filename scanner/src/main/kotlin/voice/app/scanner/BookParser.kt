@@ -16,7 +16,7 @@ import voice.documentfile.CachedDocumentFileFactory
 import voice.logging.core.Logger
 import java.io.File
 import java.time.Instant
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class BookParser
 @Inject constructor(

@@ -2,9 +2,9 @@ package voice.documentfile
 
 import android.content.Context
 import android.net.Uri
-import com.squareup.anvil.annotations.ContributesBinding
+import dev.zacsweers.metro.ContributesBinding
 import voice.common.AppScope
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 @ContributesBinding(AppScope::class)
 class RealCachedDocumentFileFactory

@@ -115,7 +115,7 @@ class NaturalOrderComparatorTest {
   @Test
   fun uriComparatorFiles() {
     val expected = testFiles()
-    val uris = expected.map { Uri.fromFile(it) }
+    val uris = expected.map { Uri.parse("file:///" + Uri.encode(it.invariantSeparatorsPath.removePrefix("/"), "/")) }
 
     uris.sortedWith(NaturalOrderComparator.uriComparator)
       .shouldContainExactly(uris)

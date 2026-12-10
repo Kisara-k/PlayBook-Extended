@@ -47,8 +47,8 @@ import voice.playback.PlayerController
 import voice.playback.playstate.PlayStateManager
 import voice.pref.Pref
 import voice.search.BookSearch
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
 @BookOverviewScope
 class BookOverviewViewModel

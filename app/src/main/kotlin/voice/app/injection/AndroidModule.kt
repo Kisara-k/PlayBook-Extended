@@ -9,9 +9,9 @@ import android.net.ConnectivityManager
 import android.os.PowerManager
 import android.telephony.TelephonyManager
 import android.view.WindowManager
-import com.squareup.anvil.annotations.ContributesTo
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import kotlinx.coroutines.Dispatchers
 import kotlinx.serialization.json.Json
 import voice.app.misc.AppInfoProviderImpl
@@ -21,12 +21,12 @@ import voice.common.AppScope
 import voice.common.DispatcherProvider
 import voice.playback.notification.MainActivityIntentProvider
 import java.time.Clock
-import javax.inject.Singleton
+import dev.zacsweers.metro.SingleIn
 
 /**
  * Module providing Android SDK Related instances.
  */
-@Module
+@BindingContainer
 @ContributesTo(AppScope::class)
 object AndroidModule {
 
@@ -34,25 +34,25 @@ object AndroidModule {
   fun provideContext(app: Application): Context = app
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideAudioManager(context: Context): AudioManager {
     return context.getSystemService(Context.AUDIO_SERVICE) as AudioManager
   }
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideActivityManager(context: Context): ActivityManager {
     return context.getSystemService(Context.ACTIVITY_SERVICE) as ActivityManager
   }
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideTelephonyManager(context: Context): TelephonyManager {
     return context.getSystemService(Context.TELEPHONY_SERVICE) as TelephonyManager
   }
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideConnectivityManager(context: Context): ConnectivityManager {
     return context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
   }
@@ -63,13 +63,13 @@ object AndroidModule {
   }
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun provideNotificationManager(context: Context): NotificationManager {
     return context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
   }
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun providePowerManager(context: Context): PowerManager {
     return context.getSystemService(Context.POWER_SERVICE) as PowerManager
   }
@@ -81,13 +81,13 @@ object AndroidModule {
   fun applicationIdProvider(impl: AppInfoProviderImpl): AppInfoProvider = impl
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun json(): Json {
     return Json.Default
   }
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun dispatcherProvider(): DispatcherProvider {
     return DispatcherProvider(
       main = Dispatchers.Main,

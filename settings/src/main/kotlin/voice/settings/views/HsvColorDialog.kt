@@ -107,7 +107,7 @@ internal fun HsvColorDialog(
               lineHeight = 13.sp,
             )
             val controller = rememberColorPickerController()
-            controller.setWheelColor(Color.DarkGray)
+            controller.wheelColor = Color.DarkGray
             HsvColorPicker(
               modifier = Modifier
                 .heightIn(min = 200.dp, max = 300.dp)
@@ -181,7 +181,7 @@ internal fun HsvColorDialog(
         else -> {
           Row {
             val controller = rememberColorPickerController()
-            controller.setWheelColor(Color.DarkGray)
+            controller.wheelColor = Color.DarkGray
             Column (
               modifier = Modifier.weight(0.8f).fillMaxHeight(),
               verticalArrangement = Arrangement.Center,

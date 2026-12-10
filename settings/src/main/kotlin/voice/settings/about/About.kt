@@ -55,7 +55,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.unit.takeOrElse
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.text.HtmlCompat
-import com.squareup.anvil.annotations.ContributesTo
+import dev.zacsweers.metro.ContributesTo
 import voice.common.AppScope
 import voice.common.compose.VoiceTheme
 import voice.common.compose.rememberScoped
@@ -75,7 +75,6 @@ fun AboutPreview() {
       viewState,
       object : AboutListener {
         override fun close() {}
-        override fun onPurchaseClick() {}
         override fun onRateClick() {}
         override fun onMoreAppClick() {}
         override fun onPrivacyClick() {}
@@ -215,28 +214,6 @@ private fun About(viewState: AboutViewState, listener: AboutListener) {
             Box (modifier = Modifier.padding(end = 8.dp, top = 8.dp, bottom = 8.dp).width(42.dp)) {
               Icon(modifier = Modifier.alpha(0.2f).size(42.dp), imageVector = Icons.Rounded.Circle, contentDescription = stringResource(id = CommonR.string.pref_privacy_title))
               Icon(modifier = Modifier.size(42.dp).padding(8.dp), imageVector = Icons.Rounded.Policy, contentDescription = stringResource(id = CommonR.string.pref_privacy_title))
-            }
-          }
-        }
-        Spacer(modifier = Modifier.size(16.dp))
-        Card(
-          shape = RoundedCornerShape(16.dp),
-          colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer),
-          elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
-        ) {
-          Row (
-            modifier = Modifier
-              .fillMaxSize()
-              .clickable { listener.onPurchaseClick() },
-            verticalAlignment = Alignment.CenterVertically,
-          ) {
-            Text(modifier = Modifier.padding(start = 16.dp, end  = 8.dp).weight(1f),
-              text = stringResource(CommonR.string.tipping_jar_title).toUpperCase(LocaleList.current),
-              fontSize = 16.sp,
-              lineHeight = 18.sp,)
-            Box (modifier = Modifier.padding(end = 8.dp, top = 8.dp, bottom = 8.dp).width(42.dp)) {
-              Icon(modifier = Modifier.alpha(0.2f).size(42.dp), imageVector = Icons.Rounded.Circle, contentDescription = stringResource(id = CommonR.string.tipping_jar_title))
-              Icon(modifier = Modifier.size(42.dp).padding(8.dp), imageVector = Icons.Rounded.Savings, contentDescription = stringResource(id = CommonR.string.tipping_jar_title))
             }
           }
         }

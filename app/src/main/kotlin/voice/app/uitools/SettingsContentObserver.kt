@@ -8,13 +8,13 @@ import voice.app.injection.appComponent
 import voice.common.pref.PrefKeys
 import voice.logging.core.Logger
 import voice.pref.Pref
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
 class SettingsContentObserver (var context: Context, handler: Handler?) : ContentObserver(handler) {
   var previousVolume: Int
 
-  @field:[Inject Named(PrefKeys.CURRENT_VOLUME)]
+  @Inject @Named(PrefKeys.CURRENT_VOLUME)
   lateinit var currentVolumePref: Pref<Int>
 
   init {

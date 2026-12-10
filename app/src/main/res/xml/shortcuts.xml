@@ -6,7 +6,6 @@
     <intent
       android:action="playCurrent"
       android:targetClass="voice.app.features.MainActivity"
-      android:targetPackage="com.goodwy.audiobooklite" />
+      android:targetPackage="local.playbook.full" />
   </shortcut>
-  <!--TODO application ID-->
 </shortcuts>

@@ -9,7 +9,7 @@ import voice.common.rootComponentAs
 import voice.logging.core.Logger
 import voice.playback.di.PlaybackComponent
 import voice.playback.player.VoicePlayer
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class PlaybackService : MediaLibraryService() {
 

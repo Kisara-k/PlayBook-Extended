@@ -8,7 +8,7 @@ import voice.data.repo.BookContentRepo
 import voice.documentfile.CachedDocumentFile
 import voice.documentfile.walk
 import voice.logging.core.Logger
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class MediaScanner
 @Inject constructor(

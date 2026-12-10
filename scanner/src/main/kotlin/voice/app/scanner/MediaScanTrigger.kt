@@ -14,13 +14,14 @@ import voice.data.repo.BookRepository
 import voice.documentfile.CachedDocumentFile
 import voice.documentfile.CachedDocumentFileFactory
 import voice.logging.core.Logger
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import voice.common.AppScope
 import kotlin.time.measureTime
 
-@Singleton
+@SingleIn(AppScope::class)
 class MediaScanTrigger
-@Inject constructor(
+@Inject internal constructor(
   private val audiobookFolders: AudiobookFolders,
   private val scanner: MediaScanner,
   private val coverScanner: CoverScanner,

@@ -2,7 +2,6 @@ package voice.app.scanner
 
 import android.webkit.MimeTypeMap
 import androidx.core.net.toFile
-import androidx.core.net.toUri
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -25,6 +24,7 @@ import voice.data.repo.internals.AppDb
 import voice.data.toUri
 import voice.documentfile.FileBasedDocumentFactory
 import voice.documentfile.FileBasedDocumentFile
+import voice.documentfile.toFileUri
 import java.io.Closeable
 import java.io.File
 import java.nio.file.Files
@@ -68,7 +68,7 @@ class MediaScannerTest {
     val audiobookFolder = folder("audiobooks")
 
     val book1 = File(audiobookFolder, "book1")
-    val book1Id = BookId(book1.toUri())
+    val book1Id = BookId(book1.toFileUri())
     val book1Chapters = listOf(
       audioFile(book1, "1.mp3"),
       audioFile(book1, "2.mp3"),
@@ -78,10 +78,10 @@ class MediaScannerTest {
     scan(FolderType.Root, audiobookFolder)
 
     val contentWithPositionAtLastChapter =
-      bookContentRepo.get(BookId(book1.toUri()))!!.copy(currentChapter = ChapterId(book1Chapters.last().toUri()))
+      bookContentRepo.get(BookId(book1.toFileUri()))!!.copy(currentChapter = ChapterId(book1Chapters.last().toFileUri()))
     bookContentRepo.put(contentWithPositionAtLastChapter)
 
-    book1Chapters.forEach { it.toUri().toFile().delete() }
+    book1Chapters.forEach { it.delete() }
 
     scan(FolderType.Root, audiobookFolder)
 
@@ -248,7 +248,7 @@ class MediaScannerTest {
         }
         .also {
           coEvery { mediaAnalyzer.analyze(any()) } coAnswers {
-            MediaAnalyzer.Metadata(
+            Metadata(
               duration = 1000L,
               artist = "Author",
               album = "Book Name",

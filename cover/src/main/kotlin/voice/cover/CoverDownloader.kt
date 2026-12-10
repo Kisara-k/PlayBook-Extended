@@ -14,7 +14,7 @@ import voice.logging.core.Logger
 import java.io.File
 import java.io.IOException
 import java.util.UUID
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
 

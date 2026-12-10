@@ -8,7 +8,7 @@ import voice.common.pref.CurrentBook
 import voice.data.Book
 import voice.data.repo.BookRepository
 import voice.logging.core.Logger
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class BookSearchHandler
 @Inject constructor(

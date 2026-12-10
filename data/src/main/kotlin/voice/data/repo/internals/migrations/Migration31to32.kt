@@ -6,10 +6,11 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteQueryBuilder
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.binding
 import voice.common.AppScope
 import voice.data.repo.internals.moveToNextLoop
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 private const val BOOK_ID = "bookId"
 private const val TABLE_BOOK = "tableBooks"
@@ -17,10 +18,7 @@ private const val TABLE_CHAPTERS = "tableChapters"
 private const val BOOK_CURRENT_MEDIA_PATH = "bookCurrentMediaPath"
 private const val CHAPTER_PATH = "chapterPath"
 
-@ContributesMultibinding(
-  scope = AppScope::class,
-  boundType = Migration::class,
-)
+@ContributesIntoSet(AppScope::class, binding = binding<Migration>())
 @SuppressLint("Recycle")
 class Migration31to32
 @Inject constructor() : IncrementalMigration(31) {

@@ -8,7 +8,7 @@ import voice.data.repo.internals.dao.BookmarkDao
 import voice.data.repo.internals.dao.LegacyBookDao
 import voice.data.runForMaxSqlVariableNumber
 import voice.data.toUri
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class BookmarkMigrator
 @Inject constructor(

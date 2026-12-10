@@ -17,8 +17,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -33,7 +31,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import voice.common.R
-import voice.common.compose.MyThumb
+import voice.common.compose.MySlider
 import voice.playback.misc.Decibel
 import kotlin.math.roundToInt
 import voice.strings.R as StringsR
@@ -66,16 +64,7 @@ fun TimeSettingDialog(
         )
         Spacer(modifier = Modifier.size(24.dp))
         val valueRange = minSeconds.toFloat()..maxSeconds.toFloat()
-        Slider(
-          track = { sliderState ->
-            SliderDefaults.Track(
-              modifier = Modifier.height(4.dp),
-              sliderState = sliderState,
-              thumbTrackGapSize = 0.dp,
-              drawStopIndicator = null,
-            )
-          },
-          thumb = { MyThumb(interactionSource = remember { MutableInteractionSource() }) },
+        MySlider(
           modifier = Modifier
             .height(16.dp),
           valueRange = valueRange,

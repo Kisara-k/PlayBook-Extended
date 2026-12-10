@@ -1,7 +1,7 @@
 package voice.playback.playstate
 
 import androidx.media3.common.Player
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class PlayStateDelegatingListener
 @Inject constructor(private val playStateManager: PlayStateManager) : Player.Listener {

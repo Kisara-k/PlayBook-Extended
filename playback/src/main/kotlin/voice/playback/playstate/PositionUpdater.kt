@@ -13,8 +13,8 @@ import voice.logging.core.Logger
 import voice.playback.session.MediaId
 import voice.playback.session.toMediaIdOrNull
 import voice.pref.Pref
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 import kotlin.time.Duration.Companion.milliseconds
 
 class PositionUpdater

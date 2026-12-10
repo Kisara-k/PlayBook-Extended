@@ -7,7 +7,7 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import voice.bookOverview.di.BookOverviewScope
 import voice.common.BookId
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 @BookOverviewScope
 class BottomSheetViewModel

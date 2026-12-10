@@ -1,5 +1,7 @@
 package voice.common.compose
 
+import androidx.compose.foundation.layout.height
+import androidx.compose.material3.SliderState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.hoverable
 import androidx.compose.foundation.interaction.DragInteraction
@@ -72,3 +74,34 @@ fun MyThumb(
 @Stable
 internal fun SliderColors.thumbColor(enabled: Boolean): Color =
   if (enabled) thumbColor else disabledThumbColor
+
+/** A slider with a thin track and the round [MyThumb]. */
+@Composable
+fun MySlider(
+  value: Float,
+  onValueChange: (Float) -> Unit,
+  modifier: Modifier = Modifier,
+  valueRange: ClosedFloatingPointRange<Float> = 0f..1f,
+  steps: Int = 0,
+  onValueChangeFinished: (() -> Unit)? = null,
+  interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
+) {
+  val state = remember(steps, valueRange) { SliderState(value, steps, valueRange) }
+  state.value = value
+  Slider(
+    state = state,
+    onValueChange = onValueChange,
+    modifier = modifier,
+    onValueChangeFinished = onValueChangeFinished,
+    interactionSource = interactionSource,
+    thumb = { MyThumb(interactionSource = interactionSource) },
+    track = { sliderState ->
+      SliderDefaults.Track(
+        sliderState = sliderState,
+        modifier = Modifier.height(4.dp),
+        thumbTrackGapSize = 0.dp,
+        drawStopIndicator = null,
+      )
+    },
+  )
+}

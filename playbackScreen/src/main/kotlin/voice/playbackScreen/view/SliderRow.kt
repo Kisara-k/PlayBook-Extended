@@ -11,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.material3.Slider
-import androidx.compose.material3.SliderDefaults
 import androidx.compose.material3.Text
 import androidx.compose.material3.ripple
 import androidx.compose.runtime.Composable
@@ -27,7 +25,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import voice.common.R
-import voice.common.compose.MyThumb
+import voice.common.compose.MySlider
 import voice.common.formatTime
 import voice.common.formatTimeMinutes
 import voice.playbackScreen.BookPlayViewState
@@ -51,16 +49,7 @@ internal fun SliderRow(
     var localValue by remember { mutableFloatStateOf(0F) }
     val interactionSource = remember { MutableInteractionSource() }
     val dragging by interactionSource.collectIsDraggedAsState()
-    Slider(
-      track = { sliderState ->
-        SliderDefaults.Track(
-          modifier = Modifier.height(4.dp),
-          sliderState = sliderState,
-          thumbTrackGapSize = 0.dp,
-          drawStopIndicator = null,
-        )
-      },
-      thumb = { MyThumb(interactionSource = interactionSource) },
+    MySlider(
       modifier = Modifier
         .weight(1F)
         .height(16.dp)

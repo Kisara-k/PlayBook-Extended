@@ -14,8 +14,8 @@ import voice.common.pref.PrefKeys
 import voice.data.folders.AudiobookFolders
 import voice.documentfile.nameWithoutExtension
 import voice.pref.Pref
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
 class FolderPickerViewModel
 @Inject constructor(

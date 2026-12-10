@@ -18,7 +18,7 @@ import voice.common.pref.SingleFolderAudiobookFolders
 import voice.documentfile.CachedDocumentFile
 import voice.documentfile.CachedDocumentFileFactory
 import voice.logging.core.Logger
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class AudiobookFolders
 @Inject constructor(

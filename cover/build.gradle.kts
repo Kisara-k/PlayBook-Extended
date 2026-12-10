@@ -1,18 +1,11 @@
 plugins {
   id("voice.library")
   id("voice.compose")
-  alias(libs.plugins.kotlin.serialization)
-  alias(libs.plugins.anvil)
-}
-
-anvil {
-  generateDaggerFactories.set(true)
 }
 
 dependencies {
   implementation(projects.data)
   implementation(projects.strings)
-  implementation(libs.dagger.core)
   implementation(projects.pref)
 
   implementation(libs.bundles.retrofit)
@@ -21,5 +14,4 @@ dependencies {
   implementation(libs.paging.runtime)
 
   implementation(libs.serialization.json)
-  testImplementation(libs.bundles.testing.jvm)
 }

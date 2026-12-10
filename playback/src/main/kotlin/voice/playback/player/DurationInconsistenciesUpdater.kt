@@ -7,7 +7,7 @@ import voice.data.repo.ChapterRepo
 import voice.logging.core.Logger
 import voice.playback.session.MediaId
 import voice.playback.session.toMediaIdOrNull
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class DurationInconsistenciesUpdater
 @Inject constructor(private val chapterRepo: ChapterRepo) : Player.Listener {

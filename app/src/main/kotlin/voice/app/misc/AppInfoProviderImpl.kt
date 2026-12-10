@@ -2,7 +2,7 @@ package voice.app.misc
 
 import voice.app.BuildConfig
 import voice.common.AppInfoProvider
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class AppInfoProviderImpl
 @Inject constructor() : AppInfoProvider {

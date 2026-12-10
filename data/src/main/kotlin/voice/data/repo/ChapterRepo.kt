@@ -5,10 +5,11 @@ import voice.data.ChapterId
 import voice.data.repo.internals.dao.ChapterDao
 import voice.data.runForMaxSqlVariableNumber
 import java.time.Instant
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import voice.common.AppScope
 
-@Singleton
+@SingleIn(AppScope::class)
 class ChapterRepo
 @Inject constructor(private val dao: ChapterDao) {
 

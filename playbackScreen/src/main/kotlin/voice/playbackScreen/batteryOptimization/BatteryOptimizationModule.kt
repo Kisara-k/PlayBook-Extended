@@ -1,19 +1,19 @@
 package voice.playbackScreen.batteryOptimization
 
 import androidx.datastore.core.DataStore
-import com.squareup.anvil.annotations.ContributesTo
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import voice.common.AppScope
 import voice.datastore.VoiceDataStoreFactory
-import javax.inject.Singleton
+import dev.zacsweers.metro.SingleIn
 
-@Module
+@BindingContainer
 @ContributesTo(AppScope::class)
 object BatteryOptimizationModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun amountOfBatteryOptimizationsRequestedStore(factory: VoiceDataStoreFactory): DataStore<Int> {
     return factory.int("amountOfBatteryOptimizationsRequestedStore", 0)
   }

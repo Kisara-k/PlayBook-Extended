@@ -7,17 +7,17 @@ import kotlinx.coroutines.withContext
 import voice.common.pref.PrefKeys
 import voice.data.Book
 import voice.data.toUri
-import voice.ffmpeg.ffmpeg
 import voice.logging.core.Logger
 import voice.pref.Pref
 import java.io.IOException
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
-class CoverScanner
+internal class CoverScanner
 @Inject constructor(
   private val context: Context,
   private val coverSaver: CoverSaver,
+  private val coverExtractor: CoverExtractor,
   @Named(PrefKeys.SCAN_COVER_CHAPTER)
   private val scanCoverChapter: Pref<Boolean>,
 ) {
@@ -84,12 +84,8 @@ class CoverScanner
     val coverFile = coverSaver.newBookCoverFile()
     book.chapters
       .take(5).forEach { chapter ->
-        ffmpeg(
-          input = chapter.id.toUri(),
-          context = context,
-          command = listOf("-an", coverFile.absolutePath),
-        )
-        if (coverFile.exists() && coverFile.length() > 0) {
+        val extracted = coverExtractor.extractCover(chapter.id.toUri(), coverFile) == true
+        if (extracted && coverFile.length() > 0) {
           coverSaver.setBookCover(coverFile, bookId = book.id)
           return
         }
@@ -101,12 +97,8 @@ class CoverScanner
     book.chapters
       .mapNotNull { chapter ->
         val coverFile = coverSaver.newBookCoverFile()
-        ffmpeg(
-          input = chapter.id.toUri(),
-          context = context,
-          command = listOf("-an", coverFile.absolutePath),
-        )
-        if (coverFile.exists() && coverFile.length() > 0) {
+        val extracted = coverExtractor.extractCover(chapter.id.toUri(), coverFile) == true
+        if (extracted && coverFile.length() > 0) {
           chapter to coverFile
         } else null
       }.toMap().also {

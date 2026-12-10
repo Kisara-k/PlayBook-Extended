@@ -13,10 +13,11 @@ import voice.common.pref.CurrentBook
 import voice.data.Book
 import voice.data.repo.BookRepository
 import voice.playback.playstate.PlayStateManager
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import voice.common.AppScope
 
-@Singleton
+@SingleIn(AppScope::class)
 class TriggerWidgetOnChange
 @Inject constructor(
   @CurrentBook

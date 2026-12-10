@@ -1,7 +1,7 @@
 package voice.bookOverview.di
 
-import com.squareup.anvil.annotations.ContributesSubcomponent
-import com.squareup.anvil.annotations.ContributesTo
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.GraphExtension
 import voice.bookOverview.bottomSheet.BottomSheetViewModel
 import voice.bookOverview.deleteBook.DeleteBookViewModel
 import voice.bookOverview.editAuthor.EditBookAuthorViewModel
@@ -9,12 +9,12 @@ import voice.bookOverview.editTitle.EditBookTitleViewModel
 import voice.bookOverview.fileCover.FileCoverViewModel
 import voice.bookOverview.overview.BookOverviewViewModel
 import voice.common.AppScope
-import javax.inject.Scope
+import dev.zacsweers.metro.Scope
 
 @Scope
 annotation class BookOverviewScope
 
-@ContributesSubcomponent(scope = BookOverviewScope::class, parentScope = AppScope::class)
+@GraphExtension(scope = BookOverviewScope::class)
 @BookOverviewScope
 interface BookOverviewComponent {
   val bookOverviewViewModel: BookOverviewViewModel
@@ -24,7 +24,8 @@ interface BookOverviewComponent {
   val deleteBookViewModel: DeleteBookViewModel
   val fileCoverViewModel: FileCoverViewModel
 
-  @ContributesSubcomponent.Factory
+  @ContributesTo(AppScope::class)
+  @GraphExtension.Factory
   interface Factory {
     fun create(): BookOverviewComponent
 

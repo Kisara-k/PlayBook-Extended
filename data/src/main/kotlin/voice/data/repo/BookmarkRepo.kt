@@ -11,7 +11,7 @@ import voice.data.repo.internals.transaction
 import voice.data.runForMaxSqlVariableNumber
 import voice.logging.core.Logger
 import java.time.Instant
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class BookmarkRepo
 @Inject constructor(

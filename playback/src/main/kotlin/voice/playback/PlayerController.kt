@@ -26,7 +26,7 @@ import voice.playback.session.MediaItemProvider
 import voice.playback.session.PlaybackService
 import voice.playback.session.sendCustomCommand
 import voice.playback.session.toMediaIdOrNull
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.time.Duration
 
 class PlayerController

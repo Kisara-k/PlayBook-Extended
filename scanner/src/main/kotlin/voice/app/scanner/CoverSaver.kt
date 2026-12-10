@@ -18,7 +18,7 @@ import java.io.FileOutputStream
 import java.io.IOException
 import java.text.DecimalFormat
 import java.util.UUID
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.math.log10
 import kotlin.math.max
 import kotlin.math.pow

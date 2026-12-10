@@ -6,7 +6,8 @@ import android.database.sqlite.SQLiteDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import androidx.sqlite.db.SupportSQLiteQueryBuilder
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.binding
 import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
@@ -16,12 +17,9 @@ import voice.logging.core.Logger
 import java.io.File
 import java.io.IOException
 import java.util.InvalidPropertiesFormatException
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
-@ContributesMultibinding(
-  scope = AppScope::class,
-  boundType = Migration::class,
-)
+@ContributesIntoSet(AppScope::class, binding = binding<Migration>())
 @SuppressLint("Recycle")
 class Migration24to25
 @Inject constructor() : IncrementalMigration(24) {

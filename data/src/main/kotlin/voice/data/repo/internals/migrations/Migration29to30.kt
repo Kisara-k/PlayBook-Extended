@@ -5,11 +5,12 @@ import android.content.ContentValues
 import android.database.sqlite.SQLiteDatabase
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.binding
 import org.json.JSONObject
 import voice.common.AppScope
 import voice.data.repo.internals.moveToNextLoop
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 // tables
 private const val TABLE_BOOK = "tableBooks"
@@ -71,10 +72,7 @@ private const val CREATE_TABLE_BOOKMARKS = """
     )
   """
 
-@ContributesMultibinding(
-  scope = AppScope::class,
-  boundType = Migration::class,
-)
+@ContributesIntoSet(AppScope::class, binding = binding<Migration>())
 @SuppressLint("Recycle")
 class Migration29to30
 @Inject constructor() : IncrementalMigration(29) {

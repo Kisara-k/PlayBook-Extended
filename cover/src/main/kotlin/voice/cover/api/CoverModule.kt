@@ -1,8 +1,8 @@
 package voice.cover.api
 
-import com.squareup.anvil.annotations.ContributesTo
-import dagger.Module
-import dagger.Provides
+import dev.zacsweers.metro.ContributesTo
+import dev.zacsweers.metro.BindingContainer
+import dev.zacsweers.metro.Provides
 import kotlinx.serialization.json.Json
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.OkHttpClient
@@ -11,18 +11,18 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import retrofit2.converter.scalars.ScalarsConverterFactory
 import retrofit2.create
 import voice.common.AppScope
-import javax.inject.Singleton
+import dev.zacsweers.metro.SingleIn
 
 @ContributesTo(AppScope::class)
-@Module
+@BindingContainer
 object CoverModule {
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun client(): OkHttpClient = OkHttpClient()
 
   @Provides
-  @Singleton
+  @SingleIn(AppScope::class)
   fun internalApi(client: OkHttpClient): InternalCoverApi {
     val json = Json {
       ignoreUnknownKeys = true

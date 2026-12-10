@@ -13,10 +13,11 @@ import kotlinx.coroutines.sync.withLock
 import voice.common.BookId
 import voice.data.BookContent
 import voice.data.repo.internals.dao.BookContentDao
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import voice.common.AppScope
 
-@Singleton
+@SingleIn(AppScope::class)
 class BookContentRepo
 @Inject constructor(private val dao: BookContentDao) {
 

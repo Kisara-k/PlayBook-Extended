@@ -3,7 +3,7 @@ package voice.sleepTimer
 import android.content.Context
 import android.hardware.SensorManager
 import kotlinx.coroutines.suspendCancellableCoroutine
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 import kotlin.coroutines.resume
 import com.squareup.seismic.ShakeDetector as SeismicShakeDetector
 

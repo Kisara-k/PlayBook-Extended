@@ -7,7 +7,7 @@ import voice.data.repo.ChapterRepo
 import voice.documentfile.CachedDocumentFile
 import voice.data.supportedAudioFormats
 import java.time.Instant
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class ChapterParser
 @Inject constructor(

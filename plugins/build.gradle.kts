@@ -5,8 +5,9 @@ plugins {
 dependencies {
   implementation(libs.androidPluginForGradle)
   implementation(libs.kotlin.pluginForGradle)
-  compileOnly(libs.kotlin.compilerEmbeddable)
-  implementation(libs.ktlint.gradlePlugin)
+  implementation(libs.kotlin.composePluginForGradle)
+  implementation(libs.kotlin.serializationPluginForGradle)
+  implementation(libs.metro.pluginForGradle)
 }
 
 gradlePlugin {
@@ -23,15 +24,9 @@ gradlePlugin {
       id = "voice.compose"
       implementationClass = "ComposePlugin"
     }
-    create("ktlint") {
-      id = "voice.ktlint"
-      implementationClass = "KtlintPlugin"
-    }
   }
 }
 
 kotlin {
-  jvmToolchain {
-    languageVersion.set(JavaLanguageVersion.of(17))
-  }
+  jvmToolchain(libs.versions.jvm.toolchain.get().toInt())
 }

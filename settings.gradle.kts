@@ -1,6 +1,4 @@
-@file:Suppress("UnstableApiUsage")
-
-rootProject.name = "voice"
+rootProject.name = "playbook"
 
 enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 
@@ -9,38 +7,23 @@ pluginManagement {
     gradlePluginPortal()
     mavenCentral()
     google()
-    includeBuild("plugins")
   }
+  includeBuild("plugins")
 }
 
 dependencyResolutionManagement {
+  repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
   repositories {
     google()
-    maven { setUrl("https://artifactory-external.vkpartner.ru/artifactory/maven") }
-
-    exclusiveContent {
-      forRepository {
-        maven(url = "https://jitpack.io")
-      }
-      filter {
-        includeGroupByRegex("com.github.PaulWoitaschek.*")
-      }
-    }
-
     mavenCentral()
   }
 }
 
+// Keep in step with gradle/libs.versions.toml; the catalog is not available here.
 plugins {
-  id("com.gradle.develocity") version "3.19.1"
-  id("org.gradle.toolchains.foojay-resolver-convention") version ("0.9.0")
-}
-
-develocity {
-  buildScan {
-    termsOfUseUrl = "https://gradle.com/terms-of-service"
-    termsOfUseAgree = "yes"
-  }
+  id("org.jetbrains.kotlin.android") version "2.5.0" apply false
+  id("com.android.application") version "9.5.3" apply false
+  id("com.android.library") version "9.5.3" apply false
 }
 
 include(":app")
@@ -49,7 +32,6 @@ include(":common")
 include(":bookmark")
 include(":data")
 include(":playback")
-include(":ffmpeg")
 include(":scanner")
 include(":playbackScreen")
 include(":sleepTimer")
@@ -60,11 +42,8 @@ include(":datastore")
 include(":folderPicker")
 include(":bookOverview")
 include(":migration")
-include(":scripts")
 include(":pref")
 include(":logging:core")
 include(":logging:debug")
 include(":documentfile")
 include(":onboarding")
-include(":review:play")
-include(":review:noop")

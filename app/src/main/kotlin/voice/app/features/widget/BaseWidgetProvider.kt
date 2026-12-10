@@ -6,7 +6,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import voice.app.injection.appComponent
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class BaseWidgetProvider : AppWidgetProvider() {
 

@@ -1,6 +1,6 @@
 package voice.common.pref
 
-import javax.inject.Qualifier
+import dev.zacsweers.metro.Qualifier
 
 object PrefKeys {
 
@@ -31,19 +31,6 @@ object PrefKeys {
   const val COVER_RADIUS = "COVER_RADIUS"
   const val COVER_ELEVATION = "COVER_ELEVATION"
   const val REPEAT_MODE = "REPEAT_MODE"
-  const val PRO = "PRO"
-  const val PRO_SUBS = "PRO_SUBS"
-  const val PRO_RUSTORE = "PRO_RUSTORE"
-  const val PRO_NO_GP = "PRO_NO_GP"
-  const val PRICES = "PRICES"
-  const val PRICES_SUBS = "PRICES_SUBS"
-  const val PURCHASED_LIST = "PURCHASED_LIST"
-  const val PURCHASED_SUBS_LIST = "PURCHASED_SUBS_LIST"
-  const val USE_GOOGLE_PLAY = "USE_GOOGLE_PLAY"
-  const val IS_PLAY_STORE_INSTALLED = "IS_PLAY_STORE_INSTALLED"
-  const val IS_RU_STORE_INSTALLED = "IS_RU_STORE_INSTALLED"
-  const val PRICES_RUSTORE = "PRICES_RUSTORE"
-  const val PURCHASED_LIST_RUSTORE = "PURCHASED_LIST_RUSTORE"
   const val SORTING_CURRENT = "SORTING_CURRENT"
   const val SORTING_NOT_STARTED = "SORTING_NOT_STARTED"
   const val SORTING_FINISHED = "SORTING_FINISHED"

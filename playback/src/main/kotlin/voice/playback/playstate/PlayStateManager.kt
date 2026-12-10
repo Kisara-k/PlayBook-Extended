@@ -2,10 +2,11 @@ package voice.playback.playstate
 
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
-import javax.inject.Inject
-import javax.inject.Singleton
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
+import voice.common.AppScope
 
-@Singleton
+@SingleIn(AppScope::class)
 class PlayStateManager
 @Inject
 constructor() {

@@ -3,7 +3,7 @@ package voice.search
 import voice.data.Book
 import voice.data.repo.BookRepository
 import voice.data.repo.internals.dao.BookContentDao
-import javax.inject.Inject
+import dev.zacsweers.metro.Inject
 
 class BookSearch
 @Inject constructor(

@@ -24,8 +24,8 @@ import voice.data.repo.internals.dao.LegacyBookDao
 import voice.migration.views.MigrationViewState
 import voice.pref.Pref
 import java.io.File
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
 private const val COMMON_STORAGE_PREFIX = "/storage/emulated/0/"
 

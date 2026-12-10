@@ -2,7 +2,8 @@ package voice.bookOverview.editTitle
 
 import androidx.compose.runtime.State
 import androidx.compose.runtime.mutableStateOf
-import com.squareup.anvil.annotations.ContributesMultibinding
+import dev.zacsweers.metro.ContributesIntoSet
+import dev.zacsweers.metro.binding
 import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import voice.bookOverview.bottomSheet.BottomSheetItem
@@ -14,14 +15,11 @@ import voice.common.pref.PrefKeys
 import voice.data.Book
 import voice.data.repo.BookRepository
 import voice.pref.Pref
-import javax.inject.Inject
-import javax.inject.Named
+import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.Named
 
 @BookOverviewScope
-@ContributesMultibinding(
-  scope = BookOverviewScope::class,
-  boundType = BottomSheetItemViewModel::class,
-)
+@ContributesIntoSet(BookOverviewScope::class, binding = binding<BottomSheetItemViewModel>())
 class EditBookTitleViewModel
 @Inject
 constructor(
