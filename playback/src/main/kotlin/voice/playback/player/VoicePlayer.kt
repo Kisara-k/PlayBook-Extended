@@ -195,7 +195,7 @@ class VoicePlayer
     Logger.d("setPlayWhenReady=$playWhenReady")
     if (playWhenReady) {
       updateLastPlayedAt()
-    } else {
+    } else if (player.playWhenReady && player.playbackState != Player.STATE_ENDED) {
       val currentPosition = player.currentPosition.takeUnless { it == C.TIME_UNSET }?.milliseconds ?: ZERO
       if (currentPosition > ZERO) {
         seekTo(
