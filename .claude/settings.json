@@ -15,7 +15,6 @@
       "Read(**/*.keystore)",
       "Read(**/credentials*.json)",
       "Read(**/service-account*.json)",
-      "Read(signing/**)",
       "Read(**/play_service_account.json)"
     ]
   }

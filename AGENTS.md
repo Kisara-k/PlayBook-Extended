@@ -3,12 +3,11 @@
 Personal full-edition build of the PlayBook audiobook player (GPL-3.0 fork of Voice) with bug fixes and new features. Branch `main` starts at upstream tag `4.1.1`; remote `upstream` is Goodwy/PlayBook, never push to it.
 
 ## Commands
-Not verified yet: no Android toolchain installed (`docs/PLAN.md` T1). Add each command here once it has run.
-- Install: n/a until T1
-- Run: n/a until T4
-- Lint/format: n/a until T1
-- Test: n/a until T1
-- Verify (whole check set; scope to the change): n/a until T1
+JDK 25 (Gradle runs on it) and an Android SDK named by `sdk.dir` in the git-ignored `local.properties`.
+- Build: `./gradlew.bat :app:assembleDebug` or `:app:assembleRelease` (output in `app/build/outputs/apk/`)
+- Install: `adb install -r <apk>`
+- Test: `./gradlew.bat testDebugUnitTest`
+- Verify: `./gradlew.bat testDebugUnitTest :app:assembleRelease :app:lintDebug`
 
 ## Rules
 - Requirements and acceptance criteria only in `docs/SPEC.md`, design only in `docs/ARCHITECTURE.md`; link, don't restate.

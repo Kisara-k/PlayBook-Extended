@@ -4,31 +4,31 @@ How the system is, or is planned to be, built. States the current outcome only: 
 alternatives belong in [history/](history/README.md), required behavior in [SPEC.md](SPEC.md), upcoming
 work in [PLAN.md](PLAN.md).
 
-Status: implemented upstream (tag 4.1.1), not yet built here
+Status: implemented; not yet run on a device
 
 ## Overview
-Multi-module Android app in Kotlin 2.1.10: Jetpack Compose with Conductor and Reimagined navigation,
-Media3 1.5.1 playback, Room, Dagger with Anvil, Gradle 8.12.1 with AGP 8.8.0 and convention plugins
-in `plugins/`. compileSdk 35, targetSdk 34, Java toolchain 17.
+Multi-module Android app in Kotlin: Jetpack Compose with Navigation3, Media3 playback, Room, and
+Metro for dependency injection. Versions are in `gradle/libs.versions.toml`, shared build logic in
+`plugins/`.
 
 ## Components
 | Component | Responsibility | Location |
 |---|---|---|
-| app | Entry points, navigation, DI graph, widget, billing | `app/` |
+| app | Entry points, navigation, cover cropping, DI graph, widget | `app/` |
 | playback | Media3 session and player | `playback/` |
-| scanner, ffmpeg | Library import, chapter and cover extraction (FFmpegKit) | `scanner/`, `ffmpeg/` |
+| scanner | Library import; tags, chapters and covers through Media3 plus own MP4 and Matroska parsers | `scanner/` |
 | data, datastore, pref | Room database and settings storage | `data/`, `datastore/`, `pref/` |
 | feature screens | One module per screen | `bookOverview/`, `playbackScreen/`, `settings/` and others |
 | common, strings | Shared code and resources | `common/`, `strings/` |
 
 ## Dependencies
 - Feature modules depend on `common`, `data` and `playback`; `app` wires them together.
-- FFmpegKit is reached only through `ffmpeg/`, used only by `scanner/`.
+- Screens never navigate directly: they send commands to `Navigator` (`common`), and `AppNavigation` (`app`) owns the single back stack.
 
 ## Interfaces
 - Room database schemas in `data/schemas/`: existing libraries must keep migrating.
-- Edition switches (marked `TODO` in source): `common/src/main/res/values/bool.xml` (`is_pro_app`),
-  `applicationId` in `app/build.gradle.kts`, `app/src/main/res/xml/shortcuts.xml`, launcher colors.
+- The full edition is unconditional; there is no edition switch.
 
 ## Design decisions
 - D1: Work from the published GPL source at tag 4.1.1, not a decompile of the APK (history: see index).
+- D2: Current toolchain and libraries, following upstream Voice 26.12.4 (history: see index).
