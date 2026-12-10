@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-10
+updated: 2026-12-11
 ---
 
 # Specification: playbook-app
@@ -31,6 +31,6 @@ changed from source to fix bugs and add features.
 ## Acceptance criteria
 Observable and checkable; each names the requirement it covers and how it is checked. Tick `[x]` only
 after the check has been run.
-- [ ] AC1 (R1): Given a clean checkout and the documented toolchain, when the debug build runs, then an APK is produced and launches on a device. Check: Gradle assemble, then install with `adb`.
+- [x] AC1 (R1): Given a clean checkout and the documented toolchain, when the debug build runs, then an APK is produced and launches on a device. Check: Gradle assemble, then install with `adb`.
 - [ ] AC2 (R2): Given a fresh install, when Settings is opened, then theme and color options change without a purchase screen. Check: manual on device.
 - [ ] AC3 (R3): Given a folder with an M4B (embedded chapters and cover) and an MP3 folder book, when scanned, then both show chapters and covers and play, matching the original APK. Check: manual comparison on device.

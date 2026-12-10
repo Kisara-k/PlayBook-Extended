@@ -1,5 +1,5 @@
 ---
-updated: 2026-12-10
+updated: 2026-12-11
 branch: migrate/modern-toolchain
 history: [2026-12-10-migrate-toolchain-and-libraries]
 plan: docs/PLAN.md
@@ -21,10 +21,11 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [verified] Debug and release APKs build; unit tests and lint pass.
 - [verified] On the JVM (Robolectric, debug code): onboarding, player and unlocked theme settings render, back works.
 - [verified] The new scanner read tags and chapters from real MP3, M4A, OGG and Opus files, and covers from MP3 and M4A.
-- [unverified] Nothing has run on a device: real playback, folder picking, cover cropping, the widget, Android Auto, and the minified release build.
+- [verified] Minified release APK on an Android 16 emulator: onboarding, folder picking, scanning, chapters, playback across files and in the background, notification, bookmarks, both sleep timers, dark theme, cover cropping, rotation, widget, progress after a forced stop; no crashes.
+- [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
-- Toolchain and library migration, billing removal, trimming (see the history record).
+- Emulator check; fixed doubled system bar padding, end-of-chapter sleep in single-file books, and repeated rewind on pause.
 
 ## In progress
 - Nothing.
@@ -37,16 +38,18 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 2. Ask the owner which bugs and features to take (PLAN.md open questions).
 
 ## Blockers and open questions
-- The Android emulator needs a hypervisor, which is off on this PC; software emulation crashes (exit 139). A phone over USB works instead.
+- None.
 
 ## Relevant files and records
 - Plan: [PLAN.md](PLAN.md). Specification: [SPEC.md](SPEC.md). Architecture: [ARCHITECTURE.md](ARCHITECTURE.md). History: [history/INDEX.md](history/INDEX.md).
 
 ## Run and verify
 Commands are listed under Commands in [../AGENTS.md](../AGENTS.md); they are not repeated here.
-Last verification run: 2026-12-10, 135 tests, 0 failed, 4 skipped; release build and lint passed.
+Last verification run: 2026-12-11, 135 tests, 0 failed, 4 skipped; release build and lint passed.
 
 ## Gotchas
+- The emulator needs Windows Hypervisor Platform (enabled); without it, it crashes. The AVD is `playbook`; its folder needs `ANDROID_AVD_HOME`.
+- Screens pad themselves from the stored system bar sizes, so new Material components need `WindowInsets(0)`.
 - The 4 skipped tests: three Room migration tests cannot run on Windows, one live web test is ignored (cover search is broken).
 - KSP runs non-incrementally on purpose (`gradle.properties`).
 - The app id is `local.playbook.full`, so it cannot read the original app's data.

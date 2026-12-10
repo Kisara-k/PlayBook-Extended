@@ -4,7 +4,7 @@ How the system is, or is planned to be, built. States the current outcome only: 
 alternatives belong in [history/](history/README.md), required behavior in [SPEC.md](SPEC.md), upcoming
 work in [PLAN.md](PLAN.md).
 
-Status: implemented; not yet run on a device
+Status: implemented; checked on an Android 16 emulator
 
 ## Overview
 Multi-module Android app in Kotlin: Jetpack Compose with Navigation3, Media3 playback, Room, and
