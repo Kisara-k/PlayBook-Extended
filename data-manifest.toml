@@ -1,0 +1,11 @@
+# Original APK, kept for behavior comparison. Not needed to build.
+[[item]]
+name = "playbook-4.1.1-original-apk"
+# Release asset has the same byte size; its hash was NOT compared, so keep this copy.
+source = "https://github.com/Goodwy/PlayBook/releases/tag/4.1.1"
+revision = "4.1.1"
+files = [{ path = "playbook-4-1-1.apk", bytes = 84602605, sha256 = "12f35e757d6d8ffcc415e807336c270e3f6ed36be861cbdc49c36348aec016a5" }]
+destination = "Cache/Downloads/playbook-app"
+download = "gh release download 4.1.1 --repo Goodwy/PlayBook --pattern app-github-libre-release-lite-411.apk"
+license = "GPL-3.0"
+login_required = false
