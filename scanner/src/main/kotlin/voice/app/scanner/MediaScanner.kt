@@ -1,5 +1,6 @@
 package voice.app.scanner
 
+import kotlinx.coroutines.CancellationException
 import voice.common.BookId
 import voice.data.audioFileCount
 import voice.data.folders.FolderType
@@ -35,9 +36,7 @@ class MediaScanner
               if (author.isFile) {
                 listOf(author)
               } else {
-                author.children.flatMap {
-                  author.children
-                }
+                author.children
               }
             }
           }
@@ -59,7 +58,14 @@ class MediaScanner
       .sortedBy { it.audioFileCount() }
       .forEach { file ->
         Logger.d("scanning $file")
-        scan(file)
+        try {
+          scan(file)
+        } catch (e: CancellationException) {
+          throw e
+        } catch (e: Exception) {
+          // one broken book must not take the rest of the library down
+          Logger.e(e, "Could not scan $file")
+        }
       }
   }
 
