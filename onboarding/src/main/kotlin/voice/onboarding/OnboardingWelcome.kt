@@ -1,5 +1,6 @@
 package voice.onboarding
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -48,6 +49,7 @@ fun OnboardingWelcome(
   val start = paddings.substringBeforeLast(';').substringAfterLast(';').toInt()
   val end = paddings.substringAfterLast(';').toInt()
   Scaffold(
+    contentWindowInsets = WindowInsets(0),
     modifier = modifier
       .padding(start = start.dp, end = end.dp),
     floatingActionButton = {
@@ -61,6 +63,7 @@ fun OnboardingWelcome(
     },
     topBar = {
       TopAppBar(
+        windowInsets = WindowInsets(0),
         modifier = Modifier.padding(top = top.dp),
         title = { }
       )

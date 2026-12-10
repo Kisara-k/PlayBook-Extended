@@ -21,8 +21,6 @@ fun Context.dpToPx(dp: Float) = TypedValue.applyDimension(TypedValue.COMPLEX_UNI
 
 fun Context.dpToPxRounded(dp: Float): Int = dpToPx(dp).roundToInt()
 
-fun Context.convertPixelsToDp(pixels: Int) = (pixels / resources.displayMetrics.density).toInt()
-
 @SuppressLint("StringFormatInvalid")
 fun Context.copyToClipboard(text: String) {
   val clip = ClipData.newPlainText(getString(R.string.app_name), text)

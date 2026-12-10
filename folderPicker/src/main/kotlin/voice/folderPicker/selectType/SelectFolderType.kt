@@ -80,6 +80,7 @@ private fun SelectFolderType(
   val start = viewState.paddings.substringBeforeLast(';').substringAfterLast(';').toInt()
   val end = viewState.paddings.substringAfterLast(';').toInt()
   Scaffold(
+    contentWindowInsets = WindowInsets(0),
     modifier = Modifier.nestedScroll(scrollBehavior.nestedScrollConnection)
       .padding(start = start.dp, end = end.dp),
     floatingActionButton = {

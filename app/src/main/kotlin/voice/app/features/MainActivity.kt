@@ -8,7 +8,6 @@ import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.provider.Settings
-import android.util.Log
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
@@ -19,7 +18,9 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.Modifier
+import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.datastore.core.DataStore
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -28,11 +29,9 @@ import voice.app.R
 import voice.app.StartDestinationProvider
 import voice.app.injection.appComponent
 import voice.app.uitools.SettingsContentObserver
-import voice.app.uitools.setWindowTransparency
 import voice.common.BookId
 import voice.common.compose.VoiceTheme
 import voice.common.compose.isDarkTheme
-import voice.common.convertPixelsToDp
 import voice.common.navigation.Destination
 import voice.common.navigation.Navigator
 import voice.common.pref.CurrentBook
@@ -81,23 +80,7 @@ class MainActivity : AppCompatActivity() {
     super.onCreate(savedInstanceState)
 
     enableEdgeToEdge()
-
-    // Edge to edge
-    if (useTransparentNavigationPref.value) {
-      setWindowTransparency(false) { statusBarSize, bottomNavigationBarSize, leftNavigationBarSize, rightNavigationBarSize ->
-        Log.i(
-          "System Bar Size",
-          "statusBarSize=$statusBarSize bottomNavigationBarSize=$bottomNavigationBarSize " +
-            "leftNavigationBarSize=$leftNavigationBarSize rightNavigationBarSize=$rightNavigationBarSize",
-        )
-        paddingPref.value = "${convertPixelsToDp(statusBarSize)};${convertPixelsToDp(bottomNavigationBarSize)};" +
-          "${convertPixelsToDp(leftNavigationBarSize)};${convertPixelsToDp(rightNavigationBarSize)}"
-      }
-    } else {
-      //val color = SurfaceColors.SURFACE_0.getColor(this)
-      //window.navigationBarColor = color
-      paddingPref.value = "0;0;0;0"
-    }
+    handleSystemBars()
 
     mSettingsContentObserver = SettingsContentObserver(this, Handler(Looper.getMainLooper()))
     applicationContext.contentResolver.registerContentObserver(Settings.System.CONTENT_URI, true, mSettingsContentObserver)
@@ -175,6 +158,20 @@ class MainActivity : AppCompatActivity() {
       }
     }
     return listOf(startDestinationProvider())
+  }
+
+  /** The screens pad themselves with these sizes, so their Material components get no window insets. */
+  private fun handleSystemBars() {
+    if (!useTransparentNavigationPref.value) {
+      paddingPref.value = "0;0;0;0"
+      return
+    }
+    ViewCompat.setOnApplyWindowInsetsListener(findViewById(android.R.id.content)) { _, insets ->
+      val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
+      paddingPref.value = listOf(bars.top, bars.bottom, bars.left, bars.right)
+        .joinToString(";") { (it / resources.displayMetrics.density).toInt().toString() }
+      insets
+    }
   }
 
   @Composable

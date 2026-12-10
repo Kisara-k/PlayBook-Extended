@@ -1,5 +1,6 @@
 package voice.folderPicker.addcontent
 
+import androidx.compose.foundation.layout.WindowInsets
 import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Column
@@ -50,10 +51,12 @@ internal fun SelectFolder(
   val start = paddings.substringBeforeLast(';').substringAfterLast(';').toInt()
   val end = paddings.substringAfterLast(';').toInt()
   Scaffold(
+    contentWindowInsets = WindowInsets(0),
     modifier = modifier
       .padding(start = start.dp, end = end.dp),
     topBar = {
       TopAppBar(
+        windowInsets = WindowInsets(0),
         modifier = Modifier.padding(top = top.dp),
         title = { },
         navigationIcon = {

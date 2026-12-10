@@ -1,5 +1,6 @@
 package voice.playbackScreen.view
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
@@ -35,6 +36,7 @@ internal fun BookPlayAppBar(
   }
   if (useLandscapeLayout) {
     TopAppBar(
+      windowInsets = WindowInsets(0),
       navigationIcon = {
         CloseIcon(onCloseClick)
       },
@@ -46,6 +48,7 @@ internal fun BookPlayAppBar(
     )
   } else {
     TopAppBar(
+      windowInsets = WindowInsets(0),
       navigationIcon = {
         CloseIcon(onCloseClick)
       },

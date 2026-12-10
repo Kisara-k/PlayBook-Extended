@@ -125,6 +125,7 @@ internal fun BookmarkScreen(
   val end = viewState.paddings.substringAfterLast(';').toInt()
 
   Scaffold(
+    contentWindowInsets = WindowInsets(0),
     modifier = modifier
       .padding(start = start.dp, end = end.dp),
     snackbarHost = {

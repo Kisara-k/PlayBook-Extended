@@ -92,6 +92,7 @@ private fun OnboardingCompletion(
   val start = paddings.substringBeforeLast(';').substringAfterLast(';').toInt()
   val end = paddings.substringAfterLast(';').toInt()
   Scaffold(
+    contentWindowInsets = WindowInsets(0),
     modifier = modifier
       .nestedScroll(scrollBehavior.nestedScrollConnection)
       .padding(start = start.dp, end = end.dp),

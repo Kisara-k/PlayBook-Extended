@@ -1,5 +1,6 @@
 package voice.bookOverview.views.topbar
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -33,6 +34,7 @@ internal fun ColumnScope.BookOverviewSearchBar(
   searchViewState: BookSearchViewState,
 ) {
   SearchBar(
+    windowInsets = WindowInsets(0),
     modifier = Modifier
       .fillMaxWidth()
       .padding(horizontal = horizontalPadding)

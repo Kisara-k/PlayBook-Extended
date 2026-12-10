@@ -1,5 +1,6 @@
 package voice.cover
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
@@ -69,7 +70,7 @@ internal fun CoverSearchBar(
     shape = SearchBarDefaults.inputFieldShape,
     tonalElevation = SearchBarDefaults.TonalElevation,
     shadowElevation = SearchBarDefaults.ShadowElevation,
-    windowInsets = SearchBarDefaults.windowInsets,
+    windowInsets = WindowInsets(0),
     content = { },
   )
 }

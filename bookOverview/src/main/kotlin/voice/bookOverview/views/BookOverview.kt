@@ -1,5 +1,6 @@
 package voice.bookOverview.views
 
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.graphics.res.animatedVectorResource
@@ -414,6 +415,7 @@ internal fun BookOverview(
   val start = viewState.paddings.substringBeforeLast(';').substringAfterLast(';').toInt()
   val end = viewState.paddings.substringAfterLast(';').toInt()
   Scaffold(
+    contentWindowInsets = WindowInsets(0),
     modifier = modifier
       .padding(start = start.dp, end = end.dp)
       .nestedScroll(scrollBehavior.nestedScrollConnection),
