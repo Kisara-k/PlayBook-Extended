@@ -9,6 +9,7 @@ import voice.bookOverview.overview.BookOverviewCategory
 import voice.bookOverview.overview.category
 import voice.common.BookId
 import voice.data.repo.BookRepository
+import voice.playback.PlayerController
 import java.time.Instant
 import dev.zacsweers.metro.Inject
 
@@ -16,7 +17,10 @@ import dev.zacsweers.metro.Inject
 @ContributesIntoSet(BookOverviewScope::class, binding = binding<BottomSheetItemViewModel>())
 class EditBookCategoryViewModel
 @Inject
-constructor(private val repo: BookRepository) : BottomSheetItemViewModel {
+constructor(
+  private val repo: BookRepository,
+  private val playerController: PlayerController,
+) : BottomSheetItemViewModel {
 
   override suspend fun items(bookId: BookId): List<BottomSheetItem> {
     val book = repo.get(bookId) ?: return emptyList()
@@ -63,5 +67,6 @@ constructor(private val repo: BookRepository) : BottomSheetItemViewModel {
         lastPlayedAt = Instant.now(),
       )
     }
+    playerController.seekIfLoaded(book.id, currentChapter, positionInChapter)
   }
 }
