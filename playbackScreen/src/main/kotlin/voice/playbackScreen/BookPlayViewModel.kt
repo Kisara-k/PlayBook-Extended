@@ -301,12 +301,12 @@ class BookPlayViewModel
           batteryOptimization.onBatteryOptimizationsRequested()
         }
       }
-    }
-    if (autoSleepTimerPref.value && !sleepTimer.sleepTimerActive()) {
-      val startTime = LocalTime.parse(autoSleepTimerStart.value)
-      val endTime = LocalTime.parse(autoSleepTimerEnd.value)
-      if (isCurrentTimeInRange(startTime, endTime)) {
-        sleepTimer.setActive()
+      if (autoSleepTimerPref.value && !sleepTimer.sleepTimerActive() && !sleepTimer.sleepAtEocFlow.value) {
+        val startTime = LocalTime.parse(autoSleepTimerStart.value)
+        val endTime = LocalTime.parse(autoSleepTimerEnd.value)
+        if (isCurrentTimeInRange(startTime, endTime)) {
+          sleepTimer.setActive()
+        }
       }
     }
     player.playPause()

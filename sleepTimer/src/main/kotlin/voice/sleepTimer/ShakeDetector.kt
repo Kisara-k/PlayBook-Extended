@@ -17,12 +17,14 @@ class ShakeDetector
     suspendCancellableCoroutine { cont ->
       val sensorManager = context.getSystemService(Context.SENSOR_SERVICE) as SensorManager?
         ?: return@suspendCancellableCoroutine
+      lateinit var shakeDetector: SeismicShakeDetector
       val listener = SeismicShakeDetector.Listener {
+        shakeDetector.stop()
         if (!cont.isCompleted) {
           cont.resume(Unit)
         }
       }
-      val shakeDetector = SeismicShakeDetector(listener)
+      shakeDetector = SeismicShakeDetector(listener)
       shakeDetector.start(sensorManager, SensorManager.SENSOR_DELAY_GAME)
       cont.invokeOnCancellation {
         shakeDetector.stop()

@@ -84,6 +84,7 @@ class SleepTimer
   fun setActive(sleepTime: Duration = sleepTimePref.value.minutes) {
     Logger.i("Starting sleepTimer. Pause in $sleepTime.")
     leftSleepTime = sleepTime
+    sleepAtEoc = false
     playerController.setVolume(1F)
     sleepJob?.cancel()
     sleepJob = scope.launch {
@@ -103,6 +104,7 @@ class SleepTimer
   private fun startEoc(bookId: BookId) {
     Logger.i("Starting sleepTimer. Pause at end of chapter.")
     sleepAtEoc = true
+    leftSleepTime = Duration.ZERO
     sleepJob?.cancel()
     sleepJob = scope.launch {
       startSleepEocCountdown(bookId)
