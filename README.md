@@ -14,3 +14,6 @@ Needs JDK 25 and an Android SDK; name the SDK in `local.properties` as `sdk.dir=
 ./gradlew.bat :app:assembleRelease
 adb install -r app/build/outputs/apk/release/app-release.apk
 ```
+
+Finished builds are kept in `releases/` (git-ignored), copied there from the Gradle output so that a clean
+build does not remove them.
