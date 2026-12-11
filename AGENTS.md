@@ -1,6 +1,6 @@
 # playbook-app
 
-Personal full-edition build of the PlayBook audiobook player (GPL-3.0 fork of Voice) with bug fixes and new features. Branch `main` starts at upstream tag `4.1.1`; remote `upstream` is Goodwy/PlayBook, never push to it.
+Personal full-edition build of the PlayBook audiobook player (GPL-3.0 fork of Voice) with bug fixes and new features. Branch `main` starts at upstream tag `4.1.1`, but versions are our own from 1.0.0. Remote `origin` is the public fork Kisara-k/PlayBook-Extended; `upstream` is Goodwy/PlayBook, never push to it.
 
 ## Commands
 JDK 25 (Gradle runs on it) and an Android SDK named by `sdk.dir` in the git-ignored `local.properties`.

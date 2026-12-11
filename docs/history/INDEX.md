@@ -6,4 +6,5 @@ Read this first, then open only the records you need.
 <!-- history-index:start -->
 - 2026-12-10 | decision | [Use upstream source, not decompiled APK](records/2026-12-10-use-upstream-source-not-decompiled-apk.md) - Build from published GPL source at tag 4.1.1 instead of decompiling; APK is the Lite build, full edition is a source switch. [tags: source, edition]
 - 2026-12-10 | decision | [Migrate the toolchain and retired libraries](records/2026-12-10-migrate-toolchain-and-libraries.md) - Gradle 9.9, JDK 25, Kotlin 2.5; Metro, Media3 scanner, Navigation3 and Coil 3 replace retired libraries; billing removed; own application id. [tags: build, dependencies, edition]
+- 2026-12-11 | decision | [Restart the version at 1.0.0](records/2026-12-11-restart-version.md) - Own version numbers from 1.0.0 while the version code keeps rising; the unpublished 4.2.0 was rewritten out of history. [tags: release, versioning, git]
 <!-- history-index:end -->

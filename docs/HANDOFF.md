@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-11
-branch: migrate/modern-toolchain
-history: [2026-12-10-migrate-toolchain-and-libraries]
+branch: main
+history: [2026-12-11-restart-version]
 plan: docs/PLAN.md
 ---
 
@@ -26,13 +26,14 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
+- Based on the GitHub fork; version restarted at 1.0.0.
 - Bookmark export, AMOLED black, and a bug audit whose fixes are in the `fix:` commits. Not exercised on a device: the widget, scanner and sleep timer ones.
 
 ## In progress
 - Nothing.
 
 ## Working tree
-- Branch `migrate/modern-toolchain`, not merged.
+- Branch `main`, tracking `origin/main` on the public fork. Local tag `backup/pre-1.0.0` holds the history before its rewrite; do not push it.
 
 ## Next steps
 1. PLAN.md T1.
