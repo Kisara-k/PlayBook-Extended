@@ -388,11 +388,8 @@ class BookPlayViewModel
     )
   }
 
+  // Tap adds an untitled bookmark at once; hold opens the bookmark list.
   fun onBookmarkClick() {
-    navigator.goTo(Destination.Bookmarks(bookId))
-  }
-
-  fun onBookmarkLongClick() {
     scope.launch {
       val book = bookRepository.get(bookId) ?: return@launch
       bookmarkRepository.addBookmarkAtBookPosition(
@@ -402,6 +399,10 @@ class BookPlayViewModel
       )
       _viewEffects.tryEmit(BookPlayViewEffect.BookmarkAdded)
     }
+  }
+
+  fun onBookmarkLongClick() {
+    navigator.goTo(Destination.Bookmarks(bookId))
   }
 
   fun seekTo(position: Duration) {

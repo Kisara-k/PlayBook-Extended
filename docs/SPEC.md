@@ -22,6 +22,7 @@ changed from source to fix bugs and add features.
 - R5 (P2): Bookmarks of one book, or of every book in the library, must be exportable to a file.
 - R6 (P3): The dark theme must offer a pure black variant for AMOLED screens.
 - R7 (P2): The chapter list must be compact: no per-chapter covers, the name on up to two lines, the duration at the top right.
+- R8 (P2): Tapping the player's bookmark button must add an untitled bookmark at once; holding it must open the bookmark list.
 
 ## Constraints
 - GPL-3.0 (`LICENSE.md`): keep the license and notices; any copy given to others needs its source and a note that it was modified.
@@ -42,3 +43,4 @@ after the check has been run.
 - [x] AC7 (R5): Given bookmarks, when exported from a book or from Settings as text or CSV, then the saved file lists each in book order with chapter, position and date. Check: `BookmarkFileTest` and emulator.
 - [x] AC8 (R6): Given the dark theme with AMOLED black on, then screen backgrounds are pure black. Check: emulator screenshots.
 - [ ] AC9 (R7): Given a book with chapters, when the chapter list opens, then each row has no cover and at most two lines with the duration top right. Check: device.
+- [ ] AC10 (R8): Given the player, when the bookmark button is tapped, then a bookmark is added and a message confirms it, with no dialog; when held, the bookmark list opens. Check: `BookPlayViewModelTest` (passed) and device.

@@ -2,16 +2,21 @@ package voice.playbackScreen
 
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
+import io.mockk.coVerify
 import io.mockk.every
 import io.mockk.mockk
 import io.mockk.verify
 import io.mockk.verifyOrder
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import org.junit.Test
 import voice.common.BookId
 import voice.common.DispatcherProvider
+import voice.common.navigation.Destination
+import voice.common.navigation.Navigator
+import voice.data.repo.BookmarkRepo
 import voice.data.Book
 import voice.data.BookContent
 import voice.data.Bookmark
@@ -56,6 +61,18 @@ class BookPlayViewModelTest {
       sleepTimerActive = firstArg()
     }
   }
+  private val navigator = mockk<Navigator>(relaxUnitFun = true)
+  private val bookmarkRepository = mockk<BookmarkRepo> {
+    coEvery { addBookmarkAtBookPosition(book, any(), any()) } returns Bookmark(
+      bookId = book.id,
+      chapterId = book.currentChapter.id,
+      addedAt = Instant.now(),
+      setBySleepTimer = true,
+      id = Bookmark.Id(UUID.randomUUID()),
+      time = 0L,
+      title = null,
+    )
+  }
   private val viewModel = BookPlayViewModel(
     bookRepository = mockk {
       coEvery { get(book.id) } returns book
@@ -67,18 +84,8 @@ class BookPlayViewModelTest {
     autoSleepTimerEnd = autoSleepTimeEndPref,
     playStateManager = mockk(),
     currentBookId = mockk(),
-    navigator = mockk(),
-    bookmarkRepository = mockk {
-      coEvery { addBookmarkAtBookPosition(book, any(), any()) } returns Bookmark(
-        bookId = book.id,
-        chapterId = book.currentChapter.id,
-        addedAt = Instant.now(),
-        setBySleepTimer = true,
-        id = Bookmark.Id(UUID.randomUUID()),
-        time = 0L,
-        title = null,
-      )
-    },
+    navigator = navigator,
+    bookmarkRepository = bookmarkRepository,
     volumeGainFormatter = mockk(),
     batteryOptimization = mockk(),
     sleepTimePref = sleepTimerPref,
@@ -151,6 +158,22 @@ class BookPlayViewModelTest {
     verify(exactly = 1) {
       sleepTimer.setActive(10.minutes)
     }
+  }
+
+  @Test
+  fun bookmarkTapAddsUntitledBookmarkWithoutNavigating() = scope.runTest {
+    viewModel.onBookmarkClick()
+    runCurrent()
+    coVerify(exactly = 1) {
+      bookmarkRepository.addBookmarkAtBookPosition(book, null, false)
+    }
+    verify(exactly = 0) { navigator.goTo(any()) }
+  }
+
+  @Test
+  fun bookmarkHoldOpensBookmarkList() {
+    viewModel.onBookmarkLongClick()
+    verify(exactly = 1) { navigator.goTo(Destination.Bookmarks(book.id)) }
   }
 
   @Test
