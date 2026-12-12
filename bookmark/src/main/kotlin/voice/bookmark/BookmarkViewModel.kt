@@ -67,6 +67,9 @@ class BookmarkViewModel
   private var bookmarks by mutableStateOf<List<Bookmark>>(emptyList())
   private var chapters by mutableStateOf<List<Chapter>>(emptyList())
 
+  // Compose state, so the sort menu redraws even when re-sorting leaves the list unchanged.
+  private var sorting by mutableStateOf(sortingBookmarkPref.value)
+
   private var shouldScrollTo by mutableStateOf<Bookmark.Id?>(null)
   private var dialogViewState: BookmarkDialogViewState by mutableStateOf(BookmarkDialogViewState.None)
 
@@ -76,7 +79,7 @@ class BookmarkViewModel
       val book = repo.get(bookId)
       if (book != null) {
         chapters = book.chapters
-        bookmarks = bookmarkRepo.bookmarks(book.content).sorted(sortingBookmarkPref.value)
+        bookmarks = bookmarkRepo.bookmarks(book.content).sorted(sorting)
       }
     }
     val paddings by remember { paddingPref.flow }.collectAsState(initial = "0;0;0;0")
@@ -135,7 +138,7 @@ class BookmarkViewModel
       shouldScrollTo = shouldScrollTo,
       dialogViewState = dialogViewState,
       paddings = paddings,
-      sorted = sortingBookmarkPref.value,
+      sorted = sorting,
       miniPlayerStyle = miniPlayerStyle,
     )
   }
@@ -193,23 +196,30 @@ class BookmarkViewModel
         setBySleepTimer = false,
       )
       chapters = book.chapters
-      bookmarks = (bookmarks + newBookmark).sorted(sortingBookmarkPref.value)
+      bookmarks = (bookmarks + newBookmark).sorted(sorting)
       shouldScrollTo = newBookmark.id
     }
   }
 
   fun sortBookmarks(sorting: Int) {
     sortingBookmarkPref.value = sorting
+    this.sorting = sorting
     bookmarks = bookmarks.sorted(sorting)
+    shouldScrollTo = bookmarks.firstOrNull()?.id
   }
 
-  private fun List<Bookmark>.sorted(sorting: Int): List<Bookmark> = when (sorting) {
-    SORTING_BOOKMARK_TIME -> sortedWith(
-      compareBy({ bookmark -> chapters.indexOfFirst { it.id == bookmark.chapterId } }, { it.time }),
-    )
-    SORTING_BOOKMARK_NAME -> sortedBy { it.title?.lowercase() }
-    else -> sortedByDescending { it.addedAt }
+  private fun List<Bookmark>.sorted(sorting: Int): List<Bookmark> {
+    val byPosition = compareBy<Bookmark>({ bookmark -> chapters.indexOfFirst { it.id == bookmark.chapterId } }, { it.time })
+    return when (sorting) {
+      SORTING_BOOKMARK_TIME -> sortedWith(byPosition)
+      // by the name the list shows: untitled bookmarks show their chapter's name
+      SORTING_BOOKMARK_NAME -> sortedWith(compareBy<Bookmark> { shownName(it)?.lowercase() }.then(byPosition))
+      else -> sortedByDescending { it.addedAt }
+    }
   }
+
+  private fun shownName(bookmark: Bookmark): String? = bookmark.title?.takeUnless { it.isEmpty() }
+    ?: chapters.find { it.id == bookmark.chapterId }?.markForPosition(bookmark.time)?.name
 
   fun onScrollConfirm() {
     shouldScrollTo = null

@@ -8,4 +8,5 @@ Read this first, then open only the records you need.
 - 2026-12-10 | decision | [Migrate the toolchain and retired libraries](records/2026-12-10-migrate-toolchain-and-libraries.md) - Gradle 9.9, JDK 25, Kotlin 2.5; Metro, Media3 scanner, Navigation3 and Coil 3 replace retired libraries; billing removed; own application id. [tags: build, dependencies, edition]
 - 2026-12-11 | decision | [Restart the version at 1.0.0](records/2026-12-11-restart-version.md) - Own version numbers from 1.0.0 while the version code keeps rising; the unpublished 4.2.0 was rewritten out of history. [tags: release, versioning, git]
 - 2026-12-12 | decision | [Bookmarks take the player's live position](records/2026-12-12-bookmarks-use-live-position.md) - Positions read from the MediaController to the millisecond; the list shows tenths, exports milliseconds. [tags: bookmarks, player]
+- 2026-12-12 | finding | [Bookmark sort menu did not show the picked order](records/2026-12-12-bookmark-sort-menu-not-updating.md) - Sort choice read from a plain Pref, not Compose state; now state, and name sort uses the shown name. [tags: bookmarks, ui, bug]
 <!-- history-index:end -->
