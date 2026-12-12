@@ -225,7 +225,7 @@ class BookPlayViewModel
   fun onAcceptSleepTime(time: Int) {
     updateSleepTimeViewState {
       scope.launch {
-        val book = bookRepository.get(bookId) ?: return@launch
+        val book = player.withLivePosition(bookRepository.get(bookId) ?: return@launch)
         bookmarkRepository.addBookmarkAtBookPosition(
           book = book,
           setBySleepTimer = true,
@@ -391,7 +391,7 @@ class BookPlayViewModel
   // Tap adds an untitled bookmark at once; hold opens the bookmark list.
   fun onBookmarkClick() {
     scope.launch {
-      val book = bookRepository.get(bookId) ?: return@launch
+      val book = player.withLivePosition(bookRepository.get(bookId) ?: return@launch)
       bookmarkRepository.addBookmarkAtBookPosition(
         book = book,
         title = null,

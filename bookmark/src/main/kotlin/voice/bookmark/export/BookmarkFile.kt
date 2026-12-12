@@ -1,6 +1,6 @@
 package voice.bookmark.export
 
-import voice.common.formatTime
+import voice.common.formatTimeFraction
 import voice.data.Book
 import voice.data.Bookmark
 import voice.data.markForPosition
@@ -71,8 +71,8 @@ private fun textFile(
     appendLine("=".repeat(book.title.length.coerceIn(3, 60)))
     book.bookmarks.forEach { bookmark ->
       appendLine()
-      appendLine("${formatTime(bookmark.positionInBook)}  ${bookmark.title}")
-      appendLine("    Chapter: ${bookmark.chapter}, at ${formatTime(bookmark.positionInChapter)}")
+      appendLine("${formatTimeFraction(bookmark.positionInBook, fractionDigits = 3)}  ${bookmark.title}")
+      appendLine("    Chapter: ${bookmark.chapter}, at ${formatTimeFraction(bookmark.positionInChapter, fractionDigits = 3)}")
       appendLine("    Added: ${bookmark.addedAt.format(zone)}")
     }
   }
@@ -102,10 +102,10 @@ private fun csvFile(
   }
 }
 
-/** Always has hours: spreadsheets read "4:30" as four hours and thirty minutes. */
+/** Always has hours, as spreadsheets read "4:30" as four hours and thirty minutes; milliseconds after the dot. */
 private fun Long.toClock(): String {
   val seconds = this / 1000
-  return "%d:%02d:%02d".format(java.util.Locale.ROOT, seconds / 3600, seconds / 60 % 60, seconds % 60)
+  return "%d:%02d:%02d.%03d".format(java.util.Locale.ROOT, seconds / 3600, seconds / 60 % 60, seconds % 60, this % 1000)
 }
 
 private fun Instant.format(zone: ZoneId): String = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm").format(atZone(zone))

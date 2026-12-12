@@ -15,8 +15,8 @@ class BookmarkFileTest {
         BookBookmarks.Entry(
           title = "Say \"hi\", twice",
           chapter = "Part 2",
-          positionInBook = 3_905_000,
-          positionInChapter = 270_000,
+          positionInBook = 3_905_123,
+          positionInChapter = 270_123,
           addedAt = Instant.parse("2026-12-11T03:24:00Z"),
         ),
       ),
@@ -34,8 +34,8 @@ class BookmarkFileTest {
   fun csv() {
     bookmarkFile(books, BookmarkFormat.Csv, ZoneOffset.UTC) shouldBe "﻿" + listOf(
       """"Book","Author","Bookmark","Chapter","Position in chapter","Position in book","Added"""",
-      """"A Book","An Author","Say ""hi"", twice","Part 2","0:04:30","1:05:05","2026-12-11 03:24"""",
-      """"Büch","","Note","Part 1","0:00:05","0:00:05","2026-12-10 10:00"""",
+      """"A Book","An Author","Say ""hi"", twice","Part 2","0:04:30.123","1:05:05.123","2026-12-11 03:24"""",
+      """"Büch","","Note","Part 1","0:00:05.000","0:00:05.000","2026-12-10 10:00"""",
     ).joinToString("") { it + "\r\n" }
   }
 
@@ -46,16 +46,16 @@ class BookmarkFileTest {
       An Author
       ======
 
-      1:05:05  Say "hi", twice
-          Chapter: Part 2, at 4:30
+      1:05:05.123  Say "hi", twice
+          Chapter: Part 2, at 4:30.123
           Added: 2026-12-11 03:24
 
 
       Büch
       ====
 
-      0:05  Note
-          Chapter: Part 1, at 0:05
+      0:05.000  Note
+          Chapter: Part 1, at 0:05.000
           Added: 2026-12-10 10:00
 
     """.trimIndent()

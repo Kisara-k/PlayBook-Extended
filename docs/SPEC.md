@@ -23,6 +23,7 @@ changed from source to fix bugs and add features.
 - R6 (P3): The dark theme must offer a pure black variant for AMOLED screens.
 - R7 (P2): The chapter list must be compact: no per-chapter covers, the name on up to two lines, the duration at the top right.
 - R8 (P2): Tapping the player's bookmark button must add an untitled bookmark at once; holding it must open the bookmark list.
+- R9 (P2): Bookmarks must record the position to the millisecond, show it to a tenth of a second, and export it to the millisecond.
 
 ## Constraints
 - GPL-3.0 (`LICENSE.md`): keep the license and notices; any copy given to others needs its source and a note that it was modified.
@@ -44,3 +45,4 @@ after the check has been run.
 - [x] AC8 (R6): Given the dark theme with AMOLED black on, then screen backgrounds are pure black. Check: emulator screenshots.
 - [ ] AC9 (R7): Given a book with chapters, when the chapter list opens, then each row has no cover and at most two lines with the duration top right. Check: device.
 - [ ] AC10 (R8): Given the player, when the bookmark button is tapped, then a bookmark is added and a message confirms it, with no dialog; when held, the bookmark list opens. Check: `BookPlayViewModelTest` (passed) and device.
+- [ ] AC11 (R9): Given a bookmark, then the list shows its position as m:ss.t and both export formats as h:mm:ss.mmm. Check: `FormatTimeKtTest`, `BookmarkFileTest` (passed) and device.

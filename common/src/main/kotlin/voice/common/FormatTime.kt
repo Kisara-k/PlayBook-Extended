@@ -25,6 +25,17 @@ fun formatTime(
   }
 }
 
+/** Like [formatTime], followed by [fractionDigits] (1 to 3) truncated digits of the second, as in "4:58.3". */
+fun formatTimeFraction(
+  timeMs: Long,
+  durationMs: Long = 0,
+  fractionDigits: Int = 1,
+): String {
+  require(fractionDigits in 1..3)
+  val fraction = (timeMs.coerceAtLeast(0) % 1000).toString().padStart(3, '0').take(fractionDigits)
+  return formatTime(timeMs, durationMs) + "." + fraction
+}
+
 private fun Long.digits(): Int {
   return if (this == 0L) {
     0

@@ -3,6 +3,7 @@ package voice.app.misc
 import io.kotest.matchers.shouldBe
 import org.junit.Test
 import voice.common.formatTime
+import voice.common.formatTimeFraction
 import java.util.concurrent.TimeUnit
 
 class FormatTimeKtTest {
@@ -40,6 +41,17 @@ class FormatTimeKtTest {
   fun zero() {
     val formatted = formatTime(0)
     formatted shouldBe "0:00"
+  }
+
+  @Test
+  fun fraction_truncatesToTenths() {
+    formatTimeFraction(ms(0, 4, 58) + 379) shouldBe "4:58.3"
+    formatTimeFraction(ms(0, 4, 58) + 7) shouldBe "4:58.0"
+  }
+
+  @Test
+  fun fraction_millisecondsWithHours() {
+    formatTimeFraction(ms(1, 2, 3) + 45, fractionDigits = 3) shouldBe "1:02:03.045"
   }
 
   private fun ms(

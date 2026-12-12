@@ -19,7 +19,7 @@ import voice.common.BookId
 import voice.common.constants.MINI_PLAYER_PLAYER
 import voice.common.constants.SORTING_BOOKMARK_NAME
 import voice.common.constants.SORTING_BOOKMARK_TIME
-import voice.common.formatTime
+import voice.common.formatTimeFraction
 import voice.common.navigation.Navigator
 import voice.common.pref.CurrentBook
 import voice.common.pref.PrefKeys
@@ -123,7 +123,7 @@ class BookmarkViewModel
 
         BookmarkItemViewState(
           title = title,
-          subtitle = formatTime(bookmark.time),
+          subtitle = formatTimeFraction(bookmark.time),
           id = bookmark.id,
           showSleepIcon = bookmark.setBySleepTimer,
           chapterNumber = "$currentChapterNumber/$chaptersSize",
@@ -186,7 +186,7 @@ class BookmarkViewModel
 
   fun addBookmark(name: String) {
     scope.launch {
-      val book = repo.get(bookId) ?: return@launch
+      val book = playerController.withLivePosition(repo.get(bookId) ?: return@launch)
       val newBookmark = bookmarkRepo.addBookmarkAtBookPosition(
         book = book,
         title = name,

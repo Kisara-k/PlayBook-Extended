@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import voice.common.BookId
 import voice.common.pref.CurrentBook
+import voice.data.Book
 import voice.data.BookContent
 import voice.data.ChapterId
 import voice.data.repo.BookRepository
@@ -132,6 +133,25 @@ class PlayerController
         controller.seekTo(index, time)
       }
     }
+  }
+
+  /**
+   * The player's own position in [bookId], to the millisecond, or null if that book is not loaded.
+   * The stored position lags it by up to the PositionUpdater interval while playing.
+   */
+  suspend fun livePosition(bookId: BookId): Pair<ChapterId, Long>? {
+    val controller = awaitConnect() ?: return null
+    if (controller.currentBookId() != bookId) return null
+    val mediaId = controller.currentMediaItem?.mediaId?.toMediaIdOrNull() as? MediaId.Chapter ?: return null
+    val position = controller.currentPosition.takeIf { it >= 0 } ?: return null
+    return mediaId.chapterId to position
+  }
+
+  /** [book] with its position replaced by the player's live one, for millisecond-accurate bookmarks. */
+  suspend fun withLivePosition(book: Book): Book {
+    val (chapterId, position) = livePosition(book.id) ?: return book
+    if (book.chapters.none { it.id == chapterId }) return book
+    return book.copy(content = book.content.copy(currentChapter = chapterId, positionInChapter = position))
   }
 
   // two actions at once must not both load the book, as the second load undoes the first action

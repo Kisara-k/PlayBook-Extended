@@ -77,7 +77,9 @@ class BookPlayViewModelTest {
     bookRepository = mockk {
       coEvery { get(book.id) } returns book
     },
-    player = mockk(),
+    player = mockk {
+      coEvery { withLivePosition(any()) } answers { firstArg() }
+    },
     sleepTimer = sleepTimer,
     autoSleepTimerPref = autoSleepTimerPref,
     autoSleepTimerStart = autoSleepTimeStartPref,
