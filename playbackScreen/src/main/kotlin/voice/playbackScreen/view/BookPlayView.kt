@@ -29,7 +29,6 @@ import androidx.compose.material.icons.rounded.Circle
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.ListItem
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Scaffold
@@ -66,7 +65,6 @@ import coil3.request.ImageRequest
 import coil3.request.transformations
 import kotlinx.coroutines.launch
 import voice.common.AudioWave
-import voice.common.compose.ImmutableFile
 import voice.common.BlurTransformation
 import voice.common.compose.VoiceTheme
 import voice.common.compose.isDarkTheme
@@ -307,61 +305,39 @@ internal fun BookPlayView(
                 ),
                 content = {
                   itemsIndexed(dialogState.chapters) { index, chapter ->
-                    ListItem(
-                      modifier = Modifier.clickable {
-                        onChapterClick(index)
-                      },
-                      leadingContent = {
-                        /*Box(
-                        modifier = Modifier
-                          .size(8.dp),
-                        contentAlignment = Alignment.Center,
-                      ) {
-                        if (dialogState.selectedIndex == index) {
-                          Icon(
-                            modifier = Modifier
-                              .size(8.dp),
-                            imageVector = Icons.Rounded.FiberManualRecord,
-                            contentDescription = stringResource(id = R.string.migration_detail_content_position_current_chapter_title),
-                          )
-                        }
-                      }*/
-                        Box(
-                          contentAlignment = Alignment.Center,
-                          modifier = Modifier
-                            .size(56.dp)
-                            .padding(1.dp, 2.5.dp, 4.dp, 2.5.dp),
-                        ) {
-                          Cover(
-                            cover = chapter.cover?.let(::ImmutableFile),
-                            cornerRadius = 8.dp,
-                            elevation = 3.dp
-                          )
-                        }
-                      },
-                      headlineContent = {
-                        val chapterName = chapter.name ?: ""
-                        Text(
-                          text = if (viewState.showChapterNumbers) "${index + 1} - $chapterName" else chapterName,
-                          lineHeight = 16.sp,
-                          maxLines = 2,
-                          color = if (dialogState.selectedIndex == index) MaterialTheme.colorScheme.primary else Color.Unspecified,
-                        )
-                      },
-                      supportingContent = {
+                    // Compact row: the name takes up to two lines, the duration sits top right.
+                    val isSelected = dialogState.selectedIndex == index
+                    val rowColor = if (isSelected) MaterialTheme.colorScheme.primary else Color.Unspecified
+                    Row(
+                      modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onChapterClick(index) }
+                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                      verticalAlignment = Alignment.Top,
+                    ) {
+                      val chapterName = chapter.name ?: ""
+                      Text(
+                        modifier = Modifier.weight(1F),
+                        text = if (viewState.showChapterNumbers) "${index + 1} - $chapterName" else chapterName,
+                        style = MaterialTheme.typography.bodyLarge,
+                        lineHeight = 20.sp,
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis,
+                        color = rowColor,
+                      )
+                      Spacer(modifier = Modifier.size(12.dp))
+                      Column(horizontalAlignment = Alignment.End) {
                         Text(
                           text = formatTime(
                             timeMs = chapter.endMs.milliseconds.inWholeMilliseconds,
                             durationMs = chapter.endMs.milliseconds.inWholeMilliseconds,
                           ),
-                          fontSize = 12.sp,
-                          overflow = TextOverflow.Ellipsis,
+                          style = MaterialTheme.typography.bodyMedium,
+                          lineHeight = 20.sp,
                           maxLines = 1,
-                          color = if (dialogState.selectedIndex == index) MaterialTheme.colorScheme.primary else Color.Unspecified,
+                          color = rowColor,
                         )
-                      },
-                      trailingContent = {
-                        if (dialogState.selectedIndex == index) {
+                        if (isSelected) {
                           AnimatedVisibility(
                             visible = true,
                             enter = scaleIn(),
@@ -370,12 +346,12 @@ internal fun BookPlayView(
                             AudioWave(isPlaying = viewState.playing)
                           }
                         }
-                      },
-                    )
+                      }
+                    }
                     if (index < dialogState.chapters.lastIndex)
                       HorizontalDivider(
                         modifier = Modifier
-                          .padding(start = 88.dp, end = 24.dp),
+                          .padding(horizontal = 16.dp),
                         thickness = Dp.Hairline
                       )
                     if (index == dialogState.chapters.lastIndex)
