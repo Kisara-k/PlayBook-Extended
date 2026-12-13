@@ -9,4 +9,5 @@ Read this first, then open only the records you need.
 - 2026-12-11 | decision | [Restart the version at 1.0.0](records/2026-12-11-restart-version.md) - Own version numbers from 1.0.0 while the version code keeps rising; the unpublished 4.2.0 was rewritten out of history. [tags: release, versioning, git]
 - 2026-12-12 | decision | [Bookmarks take the player's live position](records/2026-12-12-bookmarks-use-live-position.md) - Positions read from the MediaController to the millisecond; the list shows tenths, exports milliseconds. [tags: bookmarks, player]
 - 2026-12-12 | finding | [Bookmark sort menu did not show the picked order](records/2026-12-12-bookmark-sort-menu-not-updating.md) - Sort choice read from a plain Pref, not Compose state; now state, and name sort uses the shown name. [tags: bookmarks, ui, bug]
+- 2026-12-13 | finding | [Desktop version - shared KMP core, not a second app](records/2026-12-13-desktop-version-approach.md) - Proposed a KMP shared core with Android and desktop shells, playback behind an engine interface (Media3 / libVLC); not started. [tags: desktop, architecture, multiplatform, playback]
 <!-- history-index:end -->

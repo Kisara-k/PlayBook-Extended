@@ -1,7 +1,7 @@
 ---
-updated: 2026-12-12
+updated: 2026-12-13
 branch: main
-history: [2026-12-11-restart-version, 2026-12-12-bookmarks-use-live-position, 2026-12-12-bookmark-sort-menu-not-updating]
+history: [2026-12-11-restart-version, 2026-12-12-bookmarks-use-live-position, 2026-12-12-bookmark-sort-menu-not-updating, 2026-12-13-desktop-version-approach]
 plan: docs/PLAN.md
 ---
 
@@ -27,6 +27,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
+- Assessed a desktop version; proposal (shared KMP core, libVLC desktop playback) in history record 2026-12-13-desktop-version-approach. No code changed.
 - Tap on the bookmark button adds a bookmark, hold opens the list; bookmarks use the live player position with milliseconds, shown to a tenth and exported to the millisecond; compact chapter list; bookmark sort menu updates at once.
 
 ## In progress
@@ -38,6 +39,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 ## Next steps
 1. Check SPEC AC9 to AC12 on the device, then PLAN.md T1.
 2. Ask the owner whether the known issues in PLAN.md matter.
+3. If the owner approves the desktop proposal: plan it (feature-planning), starting with the desktop playback spike.
 
 ## Blockers and open questions
 - None.
