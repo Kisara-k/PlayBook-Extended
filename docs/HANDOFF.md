@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-13
 branch: main
-history: [2026-12-13-bookmark-toasts, 2026-12-13-player-layout-and-speed, 2026-12-13-speed-scaled-times-and-chapter-bookmark-counts]
+history: [2026-12-13-player-layout-and-speed, 2026-12-13-speed-scaled-times-and-chapter-bookmark-counts, 2026-12-13-bookmark-undo-and-add-dedup]
 plan: docs/PLAN.md
 ---
 
@@ -26,10 +26,12 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [verified] Emulator (release APK): bookmark import from a book's list and from Settings, re-import adds nothing, result dialog; + adds without a dialog, hold renames (empty box with the chapter name as hint), empty rename restores the default, swipe left does nothing, swipe right deletes; new bookmarks at the bottom marked New, cleared by a sort or reopening or a restart (AC13 to AC16).
 - [verified] Emulator (release APK): one themed toast per player bookmark tap, "Bookmarked m:ss.t" with the tenth faded, tap goes to the bookmark and keeps playing; list tenths faded, Just now in accent; light and dark (AC17).
 - [verified] Emulator (release APK) at 2.0x: slider times, chapter list lengths and header, library remaining time all halved; per-chapter bookmark counts faded in the start margin; sleep button first, speed third (AC19).
+- [verified] Emulator (release APK): bookmark tap at a bookmarked position shows "Already bookmarked" without Undo and adds nothing; at a new position Undo closes the toast and deletes the bookmark (AC20).
 - [unverified] On a device: quick bookmark tap and hold, compact chapter list, bookmark sort menu, tenths in the bookmark list, and AC13 to AC16 (SPEC AC9 to AC16).
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
+- Undo on bookmark toasts and no duplicate bookmarks when adding (SPEC R17, AC20); history record 2026-12-13-bookmark-undo-and-add-dedup.
 - Listening times scaled by speed, chapter bookmark counts, sleep and speed buttons swapped (SPEC R16, AC19); chapter list lengths now use the mark's duration, not its end. History record 2026-12-13-speed-scaled-times-and-chapter-bookmark-counts.
 - Player: larger portrait cover, speed slider without dots, speeds with a dot (SPEC R15, AC18), emulator-checked.
 - Bookmark toasts in the player (SPEC R14, AC17); decisions in history record 2026-12-13-bookmark-toasts.
@@ -42,7 +44,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - Branch `main`, tracking `origin/main` on the public fork. Local tag `backup/pre-1.0.0` holds the history before its rewrite; do not push it.
 
 ## Next steps
-1. Check SPEC AC9 to AC19 on the device (PLAN.md T2), then PLAN.md T1.
+1. Check SPEC AC9 to AC20 on the device (PLAN.md T2), then PLAN.md T1.
 2. Ask the owner whether the known issues in PLAN.md matter.
 3. If the owner approves the desktop proposal: plan it (feature-planning), starting with the desktop playback spike.
 
@@ -54,7 +56,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 
 ## Run and verify
 Commands are listed under Commands in [../AGENTS.md](../AGENTS.md); they are not repeated here.
-Last verification run: 2026-12-13, 171 tests, 0 failed, 4 skipped; release build and lint passed.
+Last verification run: 2026-12-13, 178 tests, 0 failed, 4 skipped; release build and lint passed.
 
 ## Gotchas
 - The emulator needs Windows Hypervisor Platform (enabled); without it, it crashes. The AVD is `playbook`; its folder needs `ANDROID_AVD_HOME`.

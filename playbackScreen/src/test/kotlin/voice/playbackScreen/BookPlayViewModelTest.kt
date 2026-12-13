@@ -18,6 +18,7 @@ import voice.common.BookId
 import voice.common.DispatcherProvider
 import voice.common.navigation.Destination
 import voice.common.navigation.Navigator
+import voice.data.repo.AddedBookmark
 import voice.data.repo.BookmarkRepo
 import voice.data.repo.NewBookmarks
 import voice.data.Book
@@ -67,16 +68,18 @@ class BookPlayViewModelTest {
     }
   }
   private val navigator = mockk<Navigator>(relaxUnitFun = true)
+  private val addedBookmark = Bookmark(
+    bookId = book.id,
+    chapterId = book.currentChapter.id,
+    addedAt = Instant.now(),
+    setBySleepTimer = true,
+    id = Bookmark.Id(UUID.randomUUID()),
+    time = 0L,
+    title = null,
+  )
   private val bookmarkRepository = mockk<BookmarkRepo> {
-    coEvery { addBookmarkAtBookPosition(book, any(), any()) } returns Bookmark(
-      bookId = book.id,
-      chapterId = book.currentChapter.id,
-      addedAt = Instant.now(),
-      setBySleepTimer = true,
-      id = Bookmark.Id(UUID.randomUUID()),
-      time = 0L,
-      title = null,
-    )
+    coEvery { addBookmarkAtBookPosition(book, any(), any()) } returns AddedBookmark(addedBookmark, added = true)
+    coEvery { deleteBookmark(any()) } returns Unit
   }
   private val newBookmarks = NewBookmarks()
   private val player = mockk<PlayerController>(relaxUnitFun = true) {
@@ -181,6 +184,29 @@ class BookPlayViewModelTest {
     verify(exactly = 0) { navigator.goTo(any()) }
     newBookmarks.take(book.id).size shouldBe 1
     newBookmarks.take(book.id).size shouldBe 0
+  }
+
+  @Test
+  fun undoDeletesTheBookmarkAndItIsNoLongerNew() = scope.runTest {
+    viewModel.onBookmarkClick()
+    runCurrent()
+    viewModel.onBookmarkUndo(addedBookmark)
+    runCurrent()
+    coVerify(exactly = 1) { bookmarkRepository.deleteBookmark(addedBookmark.id) }
+    newBookmarks.take(book.id) shouldBe emptySet()
+  }
+
+  @Test
+  fun tapOnAnExistingBookmarkAnnouncesItWithoutMarkingItNew() = scope.runTest {
+    coEvery { bookmarkRepository.addBookmarkAtBookPosition(book, any(), any()) } returns
+      AddedBookmark(addedBookmark, added = false)
+    val effects = mutableListOf<BookPlayViewEffect>()
+    backgroundScope.launch { viewModel.viewEffects.toList(effects) }
+    runCurrent()
+    viewModel.onBookmarkClick()
+    runCurrent()
+    effects shouldBe listOf(BookPlayViewEffect.BookmarkAdded(addedBookmark, added = false))
+    newBookmarks.take(book.id) shouldBe emptySet()
   }
 
   @Test

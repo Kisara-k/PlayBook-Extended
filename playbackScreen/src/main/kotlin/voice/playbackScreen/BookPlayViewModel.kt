@@ -399,14 +399,22 @@ class BookPlayViewModel
   fun onBookmarkClick() {
     scope.launch {
       val book = player.withLivePosition(bookRepository.get(bookId) ?: return@launch)
-      val bookmark = bookmarkRepository.addBookmarkAtBookPosition(
+      val (bookmark, added) = bookmarkRepository.addBookmarkAtBookPosition(
         book = book,
         title = null,
         setBySleepTimer = false,
       )
       // the bookmark list shows it at the bottom the next time it opens
-      newBookmarks.add(bookmark)
-      _viewEffects.emit(BookPlayViewEffect.BookmarkAdded(bookmark))
+      if (added) newBookmarks.add(bookmark)
+      _viewEffects.emit(BookPlayViewEffect.BookmarkAdded(bookmark, added))
+    }
+  }
+
+  /** Deletes a bookmark just added from the player, from its toast's Undo. */
+  fun onBookmarkUndo(bookmark: Bookmark) {
+    newBookmarks.remove(bookmark)
+    scope.launch {
+      bookmarkRepository.deleteBookmark(bookmark.id)
     }
   }
 

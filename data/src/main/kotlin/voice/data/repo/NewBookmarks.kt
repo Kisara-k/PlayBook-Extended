@@ -21,6 +21,11 @@ class NewBookmarks
     byBook.getOrPut(bookmark.bookId) { mutableSetOf() } += bookmark.id
   }
 
+  @Synchronized
+  fun remove(bookmark: Bookmark) {
+    byBook[bookmark.bookId]?.remove(bookmark.id)
+  }
+
   /** Returns the new bookmarks of [bookId] and forgets them, as the list is about to show them. */
   @Synchronized
   fun take(bookId: BookId): Set<Bookmark.Id> = byBook.remove(bookId).orEmpty()

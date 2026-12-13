@@ -57,7 +57,7 @@ fun BookPlayScreen(
     viewModel.viewEffects.collect { viewEffect ->
       when (viewEffect) {
         is BookPlayViewEffect.BookmarkAdded -> {
-          bookmarkToastState.show(viewEffect.bookmark)
+          bookmarkToastState.show(viewEffect.bookmark, viewEffect.added)
         }
 
         BookPlayViewEffect.RequestIgnoreBatteryOptimization -> {
@@ -103,7 +103,11 @@ fun BookPlayScreen(
     isSmallScreen = isPhone && aspectRatio < 1.5,
     snackbarHostState = snackbarHostState,
     toastHost = {
-      BookmarkToastHost(state = bookmarkToastState, onClick = viewModel::onBookmarkToastClick)
+      BookmarkToastHost(
+        state = bookmarkToastState,
+        onClick = viewModel::onBookmarkToastClick,
+        onUndo = viewModel::onBookmarkUndo,
+      )
     },
     onCurrentTimeClick = viewModel::onCurrentTimeClick,
     onChapterClick = viewModel::onChapterClick,

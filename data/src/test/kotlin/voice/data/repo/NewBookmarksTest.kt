@@ -31,4 +31,15 @@ class NewBookmarksTest {
     newBookmarks.take(BookId("a")) shouldBe emptySet()
     newBookmarks.take(BookId("b")) shouldBe setOf(b.id)
   }
+
+  @Test
+  fun `remove forgets an undone bookmark`() {
+    val newBookmarks = NewBookmarks()
+    val a1 = bookmark("a")
+    val a2 = bookmark("a")
+    listOf(a1, a2).forEach(newBookmarks::add)
+    newBookmarks.remove(a1)
+
+    newBookmarks.take(BookId("a")) shouldBe setOf(a2.id)
+  }
 }

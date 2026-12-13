@@ -2,14 +2,11 @@ package voice.bookmark.export
 
 import voice.data.Book
 import voice.data.Bookmark
+import voice.data.IMPORT_DUPLICATE_WINDOW_MS
+import voice.data.isDuplicateBookmark
 import voice.data.markForPosition
-import java.text.Normalizer
+import voice.data.normalizeForMatching
 import java.time.Instant
-import java.util.Locale
-import kotlin.math.abs
-
-/** Bookmarks this close to an existing one, with an equivalent name, are duplicates. */
-internal const val DUPLICATE_WINDOW_MS = 2_000L
 
 /** What the export writes as the name of a bookmark set by the sleep timer. */
 private const val SLEEP_TIMER_NAME = "Sleep timer"
@@ -84,8 +81,8 @@ internal fun matchBooks(
   imported: List<ImportedBook>,
   library: List<Book>,
 ): List<Pair<ImportedBook, Book?>> = imported.map { importedBook ->
-  val sameTitle = library.filter { normalize(it.content.name) == normalize(importedBook.title) }
-  val sameAuthor = sameTitle.filter { normalize(it.content.author.orEmpty()) == normalize(importedBook.author.orEmpty()) }
+  val sameTitle = library.filter { normalizeForMatching(it.content.name) == normalizeForMatching(importedBook.title) }
+  val sameAuthor = sameTitle.filter { normalizeForMatching(it.content.author.orEmpty()) == normalizeForMatching(importedBook.author.orEmpty()) }
   importedBook to sameAuthor.ifEmpty { sameTitle }.maxByOrNull { it.content.lastPlayedAt }
 }
 
@@ -98,15 +95,15 @@ internal fun entriesForBook(
   imported: List<ImportedBook>,
   book: Book,
 ): Pair<List<ImportedBook.Entry>, List<ImportedBook>> {
-  val own = imported.filter { normalize(it.title) == normalize(book.content.name) }
+  val own = imported.filter { normalizeForMatching(it.title) == normalizeForMatching(book.content.name) }
   val chosen = own.ifEmpty { imported.takeIf { it.size == 1 }.orEmpty() }
   return chosen.flatMap { it.bookmarks } to imported.filter { it !in chosen }
 }
 
 /**
  * Merges [entries] into [book]'s [existing] bookmarks. An entry is a duplicate of a bookmark
- * (existing or added before it) within [DUPLICATE_WINDOW_MS] whose name is the same ignoring
- * case, or where either is untitled; an untitled bookmark then takes the imported name.
+ * (existing or added before it) by [isDuplicateBookmark] within [IMPORT_DUPLICATE_WINDOW_MS];
+ * an untitled bookmark then takes the imported name.
  * Entries past the end of the book are counted as [ImportCounts.pastEnd].
  */
 internal fun mergeBookmarks(
@@ -128,7 +125,7 @@ internal fun mergeBookmarks(
   val issues = mutableListOf<ImportIssue>()
   // every chapter name the book shows, with its length; marks inside a file count as chapters
   val namedChapters = book.chapters.flatMap { chapter ->
-    chapter.chapterMarks.map { mark -> normalize(mark.name ?: chapter.name.orEmpty()) to mark.endMs - mark.startMs + 1 }
+    chapter.chapterMarks.map { mark -> normalizeForMatching(mark.name ?: chapter.name.orEmpty()) to mark.endMs - mark.startMs + 1 }
   }
 
   entries.forEach { entry ->
@@ -145,9 +142,7 @@ internal fun mergeBookmarks(
 
     val duplicate = all.values.firstOrNull { bookmark ->
       val position = positionInBook(bookmark) ?: return@firstOrNull false
-      val otherTitle = bookmark.title?.takeUnless { it.isBlank() }
-      abs(position - entry.positionInBook) <= DUPLICATE_WINDOW_MS &&
-        (title == null || otherTitle == null || normalize(title) == normalize(otherTitle))
+      isDuplicateBookmark(entry.positionInBook, title, position, bookmark.title, IMPORT_DUPLICATE_WINDOW_MS)
     }
     when {
       duplicate == null -> {
@@ -183,18 +178,14 @@ private fun chapterIssue(
   placedIn: String,
   namedChapters: List<Pair<String, Long>>,
 ): ImportIssue? {
-  val name = normalize(entry.chapter)
+  val name = normalizeForMatching(entry.chapter)
   if (name.isEmpty()) return null
   val lengths = namedChapters.filter { it.first == name }.map { it.second }
   return when {
     lengths.isEmpty() -> ImportIssue.MissingChapter(entry)
     entry.positionInChapter != null && entry.positionInChapter >= lengths.max() -> ImportIssue.ChapterTooShort(entry, lengths.max())
-    normalize(placedIn) != name -> ImportIssue.OtherChapter(entry, placedIn)
+    normalizeForMatching(placedIn) != name -> ImportIssue.OtherChapter(entry, placedIn)
     else -> null
   }
 }
 
-private fun normalize(text: String): String = Normalizer.normalize(text, Normalizer.Form.NFKC)
-  .lowercase(Locale.ROOT)
-  .replace(Regex("""\s+"""), " ")
-  .trim()

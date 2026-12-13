@@ -198,14 +198,17 @@ class BookmarkViewModel
   fun addBookmark() {
     scope.launch {
       val book = playerController.withLivePosition(repo.get(bookId) ?: return@launch)
-      val newBookmark = bookmarkRepo.addBookmarkAtBookPosition(
+      val (newBookmark, added) = bookmarkRepo.addBookmarkAtBookPosition(
         book = book,
         title = null,
         setBySleepTimer = false,
       )
       chapters = book.chapters
-      newIds = newIds + newBookmark.id
-      bookmarks = (bookmarks + newBookmark).sorted()
+      // a bookmark already at this position is shown instead of a second one
+      if (added) {
+        newIds = newIds + newBookmark.id
+        bookmarks = (bookmarks + newBookmark).sorted()
+      }
       shouldScrollTo = newBookmark.id
     }
   }

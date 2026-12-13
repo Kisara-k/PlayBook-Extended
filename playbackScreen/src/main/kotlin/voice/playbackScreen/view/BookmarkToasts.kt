@@ -9,12 +9,16 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
@@ -46,14 +50,15 @@ private const val MAX_TOASTS = 4
 @Stable
 internal class BookmarkToastState {
 
-  internal class Toast(val bookmark: Bookmark) {
+  /** [added] is false when the bookmark was already there; such a toast offers no Undo. */
+  internal class Toast(val bookmark: Bookmark, val added: Boolean) {
     val visible = MutableTransitionState(false).apply { targetState = true }
   }
 
   internal val toasts = mutableStateListOf<Toast>()
 
-  fun show(bookmark: Bookmark) {
-    toasts += Toast(bookmark)
+  fun show(bookmark: Bookmark, added: Boolean) {
+    toasts += Toast(bookmark, added)
     toasts.filter { it.visible.targetState }
       .dropLast(MAX_TOASTS)
       .forEach { it.visible.targetState = false }
@@ -64,6 +69,7 @@ internal class BookmarkToastState {
 internal fun BookmarkToastHost(
   state: BookmarkToastState,
   onClick: (Bookmark) -> Unit,
+  onUndo: (Bookmark) -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val accessibilityManager = LocalAccessibilityManager.current
@@ -96,7 +102,15 @@ internal fun BookmarkToastHost(
           enter = fadeIn() + expandVertically(expandFrom = Alignment.Bottom),
           exit = fadeOut() + shrinkVertically(shrinkTowards = Alignment.Bottom),
         ) {
-          BookmarkToast(bookmark = toast.bookmark, onClick = { onClick(toast.bookmark) })
+          BookmarkToast(
+            bookmark = toast.bookmark,
+            added = toast.added,
+            onClick = { onClick(toast.bookmark) },
+            onUndo = {
+              toast.visible.targetState = false
+              onUndo(toast.bookmark)
+            },
+          )
         }
       }
     }
@@ -106,7 +120,9 @@ internal fun BookmarkToastHost(
 @Composable
 private fun BookmarkToast(
   bookmark: Bookmark,
+  added: Boolean,
   onClick: () -> Unit,
+  onUndo: () -> Unit,
 ) {
   // A shade off the screen background, rather than a snackbar's inverted colors, so it sits close to
   // the app's own background in the light, dark and AMOLED themes. No border: the tint sets it apart.
@@ -122,16 +138,31 @@ private fun BookmarkToast(
     shadowElevation = 3.dp,
   ) {
     val time = formatTimeFraction(bookmark.time)
-    Text(
-      modifier = Modifier
-        .fillMaxWidth()
-        .clickable(
-          onClickLabel = stringResource(StringsR.string.bookmark_go_to),
-          onClick = onClick,
-        )
-        .padding(horizontal = 16.dp, vertical = 9.dp),
-      text = dimmedSecondFraction(time, stringResource(StringsR.string.bookmark_added_at, time)),
-      style = MaterialTheme.typography.bodyMedium,
-    )
+    val message = if (added) StringsR.string.bookmark_added_at else StringsR.string.bookmark_exists_at
+    Row(verticalAlignment = Alignment.CenterVertically) {
+      Text(
+        modifier = Modifier
+          .weight(1F)
+          .clickable(
+            onClickLabel = stringResource(StringsR.string.bookmark_go_to),
+            onClick = onClick,
+          )
+          .padding(horizontal = 16.dp, vertical = 9.dp),
+        text = dimmedSecondFraction(time, stringResource(message, time)),
+        style = MaterialTheme.typography.bodyMedium,
+      )
+      // only a bookmark this tap added can be undone; an existing one stays
+      if (added) {
+        TextButton(
+          modifier = Modifier
+            .padding(end = 4.dp)
+            .heightIn(min = 36.dp),
+          contentPadding = PaddingValues(horizontal = 12.dp),
+          onClick = onUndo,
+        ) {
+          Text(stringResource(StringsR.string.bookmark_undo))
+        }
+      }
+    }
   }
 }
