@@ -28,7 +28,7 @@ Metro for dependency injection. Versions are in `gradle/libs.versions.toml`, sha
 ## Interfaces
 - Room database schemas in `data/schemas/`: existing libraries must keep migrating.
 - The full edition is unconditional; there is no edition switch.
-- Bookmark files: `bookmark/.../export/BookmarkFile.kt` writes the text and CSV formats and `BookmarkFileReader.kt` reads them back; a format change must keep both and `BookmarkImportTest` in step. `BookmarkMerge.kt` holds the pure book matching and duplicate rules, `BookmarkImporter` the I/O.
+- Bookmark files: `bookmark/.../export/BookmarkFile.kt` writes the text and CSV formats and `BookmarkFileReader.kt` reads them back; a format change must keep both and `BookmarkImportTest` in step. `BookmarkMerge.kt` holds the pure book matching, duplicate rules and fit checks (`ImportIssue`), `BookmarkImporter` the I/O; it returns an `ImportResult` with counts, unmatched books and issues.
 - `NewBookmarks` (`data`, app-scoped, in memory) carries bookmarks added from the player to the bookmark list, which takes them once on opening.
 
 ## Design decisions

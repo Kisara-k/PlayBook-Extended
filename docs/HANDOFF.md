@@ -28,7 +28,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
-- Bookmark import (text and CSV exports, matched by title, duplicates merged) from the bookmark list and Settings; bookmark list gestures and new-bookmark placement (SPEC R11 to R13). Decisions in history record 2026-12-13-bookmark-import-and-list-gestures.
+- Bookmark import (text and CSV exports, matched by title, duplicates merged) from the bookmark list and Settings; its result lists unmatched books and bookmarks that do not fit their matched book (emulator-checked); bookmark list gestures and new-bookmark placement (SPEC R11 to R13). Decisions in history record 2026-12-13-bookmark-import-and-list-gestures.
 
 ## In progress
 - Nothing.

@@ -30,7 +30,14 @@ a repeated import, plus list changes: + adds without a dialog, hold renames, swi
   hand. Two different names at one moment are kept, as they are different notes. An untitled
   existing bookmark takes an imported name instead of getting a twin.
 - **Result**: a dialog, not a toast, as Android shows only two lines of a toast and the
-  "not in the library" count was cut off (seen on the emulator).
+  "not in the library" count was cut off (seen on the emulator). It lists the books that matched
+  none in the library (title, author, bookmark count) and, per matched book, bookmarks that do not
+  fit it: past its end (skipped, counted apart from unmatched books), a chapter name the book lacks,
+  a position beyond the chapter's length, or a position landing in another chapter. The last three
+  are still imported at their position in the book and only reported; the file's chapter and
+  position in chapter are used for checking, not placement.
+- **Not built yet**: assigning an unmatched book to a library book by hand. The owner asked for the
+  list first; the picker was deferred.
 - **New bookmarks**: an in-memory, app-scoped `NewBookmarks` (data module) records bookmarks added
   from the player; the list takes them once when it opens. Bookmarks added in the list join them.
   They sit at the bottom, oldest first, marked "New", until a sort order is picked or the list is

@@ -17,6 +17,8 @@ internal data class ImportedBook(
     val chapter: String,
     val positionInBook: Long,
     val addedAt: Instant?,
+    /** Within [chapter], if the file says. */
+    val positionInChapter: Long? = null,
   )
 }
 
@@ -46,6 +48,7 @@ private fun readCsv(
   val title = column("bookmark")
   val chapter = column("chapter")
   val position = column("position in book")
+  val positionInChapter = column("position in chapter")
   val added = column("added")
   if (book < 0 || position < 0) return emptyList()
 
@@ -59,6 +62,7 @@ private fun readCsv(
       chapter = cell(chapter),
       positionInBook = positionInBook,
       addedAt = parseAdded(cell(added), zone),
+      positionInChapter = parseClock(cell(positionInChapter)),
     )
   }
   return books.map { (key, entries) -> ImportedBook(key.first, key.second.ifEmpty { null }, entries) }
@@ -102,7 +106,7 @@ private fun csvRows(text: String): List<List<String>> {
 
 private val underline = Regex("""^=+$""")
 private val bookmarkLine = Regex("""^(\d+(?::\d{2}){1,2}(?:\.\d{1,3})?) {2}(.*)$""")
-private val chapterLine = Regex("""^\s+Chapter: (.*), at [\d:.]+$""")
+private val chapterLine = Regex("""^\s+Chapter: (.*), at ([\d:.]+)$""")
 private val addedLine = Regex("""^\s+Added: (.*)$""")
 
 private fun readText(
@@ -143,13 +147,17 @@ private fun readText(
         i++
         if (match == null || position == null || title == null) continue
         var chapter = ""
+        var positionInChapter: Long? = null
         var addedAt: Instant? = null
         while (i < lines.size && lines[i].startsWith(" ")) {
-          chapterLine.matchEntire(lines[i])?.let { chapter = it.groupValues[1] }
+          chapterLine.matchEntire(lines[i])?.let {
+            chapter = it.groupValues[1]
+            positionInChapter = parseClock(it.groupValues[2])
+          }
           addedLine.matchEntire(lines[i])?.let { addedAt = parseAdded(it.groupValues[1].trim(), zone) }
           i++
         }
-        entries += ImportedBook.Entry(match.groupValues[2].trim(), chapter, position, addedAt)
+        entries += ImportedBook.Entry(match.groupValues[2].trim(), chapter, position, addedAt, positionInChapter)
       }
     }
   }

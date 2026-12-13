@@ -92,6 +92,20 @@
         <item quantity="one">%d for a book not in the library</item>
         <item quantity="other">%d for books not in the library</item>
     </plurals>
+    <plurals name="bookmark_import_past_end">
+        <item quantity="one">%d past the end of its book</item>
+        <item quantity="other">%d past the end of their books</item>
+    </plurals>
+    <string name="bookmark_import_unmatched_books">Not in your library</string>
+    <plurals name="bookmark_import_book_count">
+        <item quantity="one">%d bookmark</item>
+        <item quantity="other">%d bookmarks</item>
+    </plurals>
+    <string name="bookmark_import_issues">Check these bookmarks</string>
+    <string name="bookmark_import_issue_past_end">Not imported: the book is only %1$s long</string>
+    <string name="bookmark_import_issue_missing_chapter">Imported, but this book has no chapter \"%1$s\"</string>
+    <string name="bookmark_import_issue_chapter_short">Imported, but chapter \"%1$s\" is only %2$s long, not %3$s</string>
+    <string name="bookmark_import_issue_other_chapter">Imported into \"%1$s\"; the file says \"%2$s\"</string>
     <string name="bookmark_new">New</string>
     <string name="bookmark_just_now">Just now</string>
     <string name="voice_intro_first_book">Let\'s add your audiobook folder so you can start listening!</string>

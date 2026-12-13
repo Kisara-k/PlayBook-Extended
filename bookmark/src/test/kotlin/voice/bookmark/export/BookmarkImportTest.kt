@@ -36,6 +36,9 @@ class BookmarkImportTest {
       val merge = mergeBookmarks(book, emptyList(), read.single().bookmarks, now)
       merge.counts shouldBe ImportCounts(added = 3)
       merge.toSave.map { it.key() }.toSet() shouldBe bookmarks.map { it.key() }.toSet()
+      // an unchanged book fits its own export
+      merge.issues shouldBe emptyList()
+      read.single().bookmarks.map { it.positionInChapter } shouldBe listOf(12_345L, 270_123L, 900_000L)
     }
   }
 
@@ -77,14 +80,33 @@ class BookmarkImportTest {
   }
 
   @Test
-  fun `positions are mapped to chapters and past the end are unmatched`() {
+  fun `positions are mapped to chapters and past the end are counted apart`() {
     val merge = mergeBookmarks(book, emptyList(), listOf(entry("x", 3_600_000 + 5), entry("y", 7_200_001)), now)
-    merge.counts shouldBe ImportCounts(added = 1, unmatched = 1)
+    merge.counts shouldBe ImportCounts(added = 1, pastEnd = 1)
     merge.toSave.single().let {
       it.chapterId shouldBe book.chapters[1].id
       it.time shouldBe 5
       it.addedAt shouldBe now
     }
+  }
+
+  @Test
+  fun `bookmarks that do not fit a matched book are reported`() {
+    val small = book("Small") // Part 1 and Part 2, a minute each
+    val missing = ImportedBook.Entry("a", "Part 9", 5_000, null, 5_000)
+    val tooShort = ImportedBook.Entry("b", "Part 1", 30_000, null, 70_000)
+    val elsewhere = ImportedBook.Entry("c", "Part 1", 65_000, null, 5_000)
+    val fine = ImportedBook.Entry("d", "part 2", 70_000, null, 10_000)
+    val pastEnd = ImportedBook.Entry("e", "Part 2", 130_000, null, 70_000)
+    val duplicate = ImportedBook.Entry("d", "Part 9", 70_500, null, 10_500)
+    val merge = mergeBookmarks(small, emptyList(), listOf(missing, tooShort, elsewhere, fine, pastEnd, duplicate), now)
+    merge.counts shouldBe ImportCounts(added = 4, duplicates = 1, pastEnd = 1)
+    merge.issues shouldBe listOf(
+      ImportIssue.MissingChapter(missing),
+      ImportIssue.ChapterTooShort(tooShort, 60_000),
+      ImportIssue.OtherChapter(elsewhere, "Part 2"),
+      ImportIssue.PastEnd(pastEnd, 120_000),
+    )
   }
 
   @Test
@@ -107,9 +129,10 @@ class BookmarkImportTest {
   fun `a book's own list takes its entries, or a single book's`() {
     val mine = ImportedBook("a book", null, listOf(entry("1", 1)))
     val theirs = ImportedBook("Else", null, listOf(entry("2", 2), entry("3", 3)))
-    entriesForBook(listOf(mine, theirs), book) shouldBe (mine.bookmarks to 2)
-    entriesForBook(listOf(theirs), book) shouldBe (theirs.bookmarks to 0)
-    entriesForBook(listOf(theirs, theirs.copy(title = "Third")), book) shouldBe (emptyList<ImportedBook.Entry>() to 4)
+    val third = theirs.copy(title = "Third")
+    entriesForBook(listOf(mine, theirs), book) shouldBe (mine.bookmarks to listOf(theirs))
+    entriesForBook(listOf(theirs), book) shouldBe (theirs.bookmarks to emptyList())
+    entriesForBook(listOf(theirs, third), book) shouldBe (emptyList<ImportedBook.Entry>() to listOf(theirs, third))
   }
 
   @Test
