@@ -8,7 +8,7 @@ import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 
 /** How strongly the fraction of a second is faded against the surrounding text. */
-private const val FRACTION_ALPHA = 0.4f
+const val FRACTION_ALPHA = 0.4f
 
 /**
  * Where the fraction of a second ("." and the digits after it) of [time] sits in [text], or null.

@@ -4,6 +4,7 @@ import android.text.format.DateUtils
 import androidx.compose.runtime.Immutable
 import voice.common.BookId
 import voice.common.compose.ImmutableFile
+import voice.common.listeningTimeMs
 import voice.data.Book
 import voice.logging.core.Logger
 
@@ -23,7 +24,8 @@ internal fun Book.toItemViewState(scanCoverChapter: Boolean) = BookOverviewItemV
   cover = if (content.useChapterCover && scanCoverChapter) currentChapter.cover?.let(::ImmutableFile) else content.cover?.let(::ImmutableFile),
   id = id,
   progress = progress(),
-  remainingTime = DateUtils.formatElapsedTime((duration - position) / 1000),
+  // as long as it takes to hear at the book's speed, like the player shows it
+  remainingTime = DateUtils.formatElapsedTime(listeningTimeMs(duration - position, content.playbackSpeed) / 1000),
 )
 
 private fun Book.progress(): Float {

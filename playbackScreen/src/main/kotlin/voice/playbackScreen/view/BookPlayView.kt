@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -73,14 +74,16 @@ import voice.common.constants.PLAYER_BACKGROUND_BLUR_COVER_2
 import voice.common.constants.PLAY_BUTTON_ROUND
 import voice.common.constants.REPEAT_OFF
 import voice.common.constants.SKIP_BUTTON_CLASSIC
+import voice.common.compose.FRACTION_ALPHA
 import voice.common.formatTime
+import voice.common.listeningTimeMs
 import voice.data.ChapterMark
+import voice.data.durationMs
 import voice.playbackScreen.BookPlayDialogViewState
 import voice.playbackScreen.BookPlayViewState
 import voice.playbackScreen.PrefViewState
 import voice.strings.R
 import kotlin.time.Duration
-import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.minutes
 
 @Composable
@@ -254,8 +257,8 @@ internal fun BookPlayView(
                       .alpha(0.6f)
                       .padding(horizontal = 1.dp),
                     text = viewState.playedTimeInPer.toString() + "%     "
-                      + DateUtils.formatElapsedTime(viewState.remainingTimeInMs / 1000)
-                      + " / " + DateUtils.formatElapsedTime(viewState.bookDuration / 1000),
+                      + DateUtils.formatElapsedTime(listeningTimeMs(viewState.remainingTimeInMs, viewState.playbackSpeed) / 1000)
+                      + " / " + DateUtils.formatElapsedTime(listeningTimeMs(viewState.bookDuration, viewState.playbackSpeed) / 1000),
                     //text = stringResource(id = R.string.left, formatTimeMinutes(LocalContext.current, viewState.remainingTimeInMs)),
                     color = contentColorFor(MaterialTheme.colorScheme.background),
                     style = MaterialTheme.typography.bodyLarge,
@@ -314,9 +317,20 @@ internal fun BookPlayView(
                       modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onChapterClick(index) }
-                        .padding(horizontal = 16.dp, vertical = 10.dp),
+                        .padding(end = 16.dp, top = 10.dp, bottom = 10.dp),
                       verticalAlignment = Alignment.Top,
                     ) {
+                      // the bookmark count sits in the start padding, faded like a bookmark's tenths
+                      val bookmarkCount = viewState.chapterBookmarkCounts.getOrElse(index) { 0 }
+                      Text(
+                        modifier = Modifier.padding(end = 2.dp).width(20.dp),
+                        text = if (bookmarkCount > 0) bookmarkCount.toString() else "",
+                        style = MaterialTheme.typography.bodySmall,
+                        lineHeight = 20.sp,
+                        textAlign = TextAlign.Center,
+                        maxLines = 1,
+                        color = contentColorFor(MaterialTheme.colorScheme.background).copy(alpha = FRACTION_ALPHA),
+                      )
                       val chapterName = chapter.name ?: ""
                       Text(
                         modifier = Modifier.weight(1F),
@@ -330,10 +344,9 @@ internal fun BookPlayView(
                       Spacer(modifier = Modifier.size(12.dp))
                       Column(horizontalAlignment = Alignment.End) {
                         Text(
-                          text = formatTime(
-                            timeMs = chapter.endMs.milliseconds.inWholeMilliseconds,
-                            durationMs = chapter.endMs.milliseconds.inWholeMilliseconds,
-                          ),
+                          text = listeningTimeMs(chapter.durationMs, viewState.playbackSpeed).let {
+                            formatTime(timeMs = it, durationMs = it)
+                          },
                           style = MaterialTheme.typography.bodyMedium,
                           lineHeight = 20.sp,
                           maxLines = 1,
@@ -531,6 +544,7 @@ private class BookPlayViewStatePreviewProvider : PreviewParameterProvider<BookPl
       playButtonStyle = PLAY_BUTTON_ROUND,
       paddings = "0;0;0;0",
       chapterMarks = listOf(ChapterMark("name", 0L, 100, null)),
+      chapterBookmarkCounts = listOf(2),
       selectedIndex = 1,
       author = "Author",
       playerBackground = PLAYER_BACKGROUND_BLUR_COVER,

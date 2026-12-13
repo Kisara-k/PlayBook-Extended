@@ -66,43 +66,7 @@ internal fun BookPlayBottomBar(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-      IconButton(
-        onClick = onSpeedChangeClick,
-        modifier = Modifier
-          .weight(1F)
-      ) {
-        var textSpeed = speedFormat("0.00x").format(viewState.playbackSpeed)
-        if (textSpeed[3].toString() == "0") textSpeed = textSpeed.removeRange(3..3)
-        //else if (textSpeed[3].toString() != "0") textSpeed = textSpeed.removeSuffix("x")
-        Text(
-          text = textSpeed,
-          fontSize = 18.sp,
-          //fontWeight = FontWeight.Bold,
-          letterSpacing = 0.sp,
-          textAlign = TextAlign.Center,
-          maxLines = 1,
-        )
-        /*Icon(
-      imageVector = Icons.Rounded.Speed,
-      contentDescription = stringResource(id = StringsR.string.playback_speed),
-    )*/
-      }
-      IconButton(
-        onClick = onRepeatClick,
-        modifier = Modifier
-          .weight(1F)
-      ) {
-        val repeatMode = if (true) viewState.repeatModeBook else prefViewState.repeatMode
-        // the standard Material repeat icons; the filled "on" forms mark an active mode
-        Icon(
-          imageVector = when (repeatMode) {
-            1 -> Icons.Rounded.RepeatOneOn
-            2 -> Icons.Rounded.RepeatOn
-            else -> Icons.Rounded.Repeat
-          },
-          contentDescription = stringResource(id = voice.common.R.string.repeat),
-        )
-      }
+      // sleep timer first, speed in the middle
       Box(
         modifier = Modifier
           .weight(1F)
@@ -123,6 +87,43 @@ internal fun BookPlayBottomBar(
           },
           contentDescription = stringResource(id = R.string.action_sleep),
         )
+      }
+      IconButton(
+        onClick = onRepeatClick,
+        modifier = Modifier
+          .weight(1F)
+      ) {
+        val repeatMode = if (true) viewState.repeatModeBook else prefViewState.repeatMode
+        // the standard Material repeat icons; the filled "on" forms mark an active mode
+        Icon(
+          imageVector = when (repeatMode) {
+            1 -> Icons.Rounded.RepeatOneOn
+            2 -> Icons.Rounded.RepeatOn
+            else -> Icons.Rounded.Repeat
+          },
+          contentDescription = stringResource(id = voice.common.R.string.repeat),
+        )
+      }
+      IconButton(
+        onClick = onSpeedChangeClick,
+        modifier = Modifier
+          .weight(1F)
+      ) {
+        var textSpeed = speedFormat("0.00x").format(viewState.playbackSpeed)
+        if (textSpeed[3].toString() == "0") textSpeed = textSpeed.removeRange(3..3)
+        //else if (textSpeed[3].toString() != "0") textSpeed = textSpeed.removeSuffix("x")
+        Text(
+          text = textSpeed,
+          fontSize = 18.sp,
+          //fontWeight = FontWeight.Bold,
+          letterSpacing = 0.sp,
+          textAlign = TextAlign.Center,
+          maxLines = 1,
+        )
+        /*Icon(
+      imageVector = Icons.Rounded.Speed,
+      contentDescription = stringResource(id = StringsR.string.playback_speed),
+    )*/
       }
       Box(
         modifier = Modifier

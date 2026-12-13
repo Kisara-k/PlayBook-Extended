@@ -150,6 +150,9 @@ class BookPlayViewModel
     val sleepTimePref = sleepTimePref.flow.collectAsState(initial = 15).value
     val scanCoverChapter = scanCoverChapter.flow.collectAsState(initial = true).value
     val useAnimatedMarquee = useAnimatedMarqueePref.flow.collectAsState(initial = true).value
+    val bookmarks by remember(book.content.chapters) {
+      bookmarkRepository.bookmarksFlow(book.content)
+    }.collectAsState(initial = emptyList())
 
     val currentMark = book.currentChapter.markForPosition(book.content.positionInChapter)
     val hasMoreThanOneChapter = book.chapters.sumOf { it.chapterMarks.count() } > 1
@@ -185,6 +188,7 @@ class BookPlayViewModel
       playButtonStyle = playButtonStyle,
       paddings = paddings,
       chapterMarks = chapterMarks,
+      chapterBookmarkCounts = bookmarkCountsPerMark(book.chapters, bookmarks),
       selectedIndex = selectedIndex.takeUnless { it == -1 },
       author = book.content.author,
       playerBackground = playerBackgroundPref,

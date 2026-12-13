@@ -2,6 +2,7 @@ package voice.common
 
 import android.content.Context
 import java.util.concurrent.TimeUnit
+import kotlin.math.roundToLong
 
 fun formatTime(
   timeMs: Long,
@@ -68,4 +69,10 @@ fun formatTimeMinutes(context: Context, timeMs: Long, durationMs: Long = 0): Str
     }
     pattern.format(m, min)
   }
+}
+
+/** How long [timeMs] of audio takes to hear at [playbackSpeed], for times shown to the listener. */
+fun listeningTimeMs(timeMs: Long, playbackSpeed: Float): Long {
+  if (playbackSpeed <= 0F) return timeMs
+  return (timeMs / playbackSpeed.toDouble()).roundToLong()
 }

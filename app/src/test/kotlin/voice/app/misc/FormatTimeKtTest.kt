@@ -5,9 +5,22 @@ import org.junit.Test
 import voice.common.compose.secondFractionRange
 import voice.common.formatTime
 import voice.common.formatTimeFraction
+import voice.common.listeningTimeMs
 import java.util.concurrent.TimeUnit
 
 class FormatTimeKtTest {
+
+  @Test
+  fun listeningTime_isScaledBySpeed() {
+    listeningTimeMs(ms(0, 22, 55), 1.55F) shouldBe 887_097L
+    listeningTimeMs(90_000, 0.5F) shouldBe 180_000L
+    listeningTimeMs(90_000, 1F) shouldBe 90_000L
+  }
+
+  @Test
+  fun listeningTime_ignoresNonPositiveSpeed() {
+    listeningTimeMs(90_000, 0F) shouldBe 90_000L
+  }
 
   @Test
   fun withSeconds_noDuration_no_hours_multipleDigits() {

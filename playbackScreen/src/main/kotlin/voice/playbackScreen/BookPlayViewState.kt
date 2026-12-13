@@ -37,6 +37,8 @@ data class BookPlayViewState(
   val playButtonStyle: Int,
   val paddings: String,
   val chapterMarks: List<ChapterMark>,
+  // bookmarks in each of chapterMarks, same order
+  val chapterBookmarkCounts: List<Int>,
   val selectedIndex: Int?,
   val author: String?,
   val playerBackground: Int,

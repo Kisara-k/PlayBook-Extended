@@ -29,6 +29,7 @@ import voice.common.R
 import voice.common.compose.MySlider
 import voice.common.formatTime
 import voice.common.formatTimeMinutes
+import voice.common.listeningTimeMs
 import voice.playbackScreen.BookPlayViewState
 import kotlin.time.Duration
 
@@ -77,12 +78,15 @@ internal fun SliderRow(
     ) {
       Text(
         text = formatTime(
-          timeMs = if (dragging) {
-            (viewState.duration * localValue.toDouble()).inWholeMilliseconds
-          } else {
-            viewState.playedTime.inWholeMilliseconds
-          },
-          durationMs = viewState.duration.inWholeMilliseconds,
+          timeMs = listeningTimeMs(
+            if (dragging) {
+              (viewState.duration * localValue.toDouble()).inWholeMilliseconds
+            } else {
+              viewState.playedTime.inWholeMilliseconds
+            },
+            viewState.playbackSpeed,
+          ),
+          durationMs = listeningTimeMs(viewState.duration.inWholeMilliseconds, viewState.playbackSpeed),
         ),
         fontSize = 12.sp,
         modifier = Modifier
@@ -96,7 +100,7 @@ internal fun SliderRow(
       )
       Spacer(modifier = Modifier.weight(1f))
       val playbackSpeed = viewState.playbackSpeed
-      val remainingTime = (viewState.remainingTimeInMs / playbackSpeed).toLong()
+      val remainingTime = listeningTimeMs(viewState.remainingTimeInMs, playbackSpeed)
       var textSpeed = speedFormat("0.00").format(playbackSpeed)
       if (textSpeed[3].toString() == "0") textSpeed = textSpeed.removeRange(3..3)
       val remainingText = if (playbackSpeed == 1.0.toFloat()) stringResource(id = R.string.left, formatTimeMinutes(LocalContext.current, remainingTime))
@@ -109,8 +113,8 @@ internal fun SliderRow(
       Spacer(modifier = Modifier.weight(1f))
       Text(
         text = formatTime(
-          timeMs = viewState.duration.inWholeMilliseconds,
-          durationMs = viewState.duration.inWholeMilliseconds,
+          timeMs = listeningTimeMs(viewState.duration.inWholeMilliseconds, viewState.playbackSpeed),
+          durationMs = listeningTimeMs(viewState.duration.inWholeMilliseconds, viewState.playbackSpeed),
         ),
         fontSize = 12.sp,
         modifier = Modifier

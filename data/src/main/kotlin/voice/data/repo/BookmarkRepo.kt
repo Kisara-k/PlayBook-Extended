@@ -1,6 +1,9 @@
 package voice.data.repo
 
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.withContext
 import voice.data.Book
 import voice.data.BookContent
@@ -8,6 +11,7 @@ import voice.data.Bookmark
 import voice.data.repo.internals.AppDb
 import voice.data.repo.internals.dao.BookmarkDao
 import voice.data.repo.internals.transaction
+import voice.data.SQLITE_MAX_VARIABLE_NUMBER
 import voice.data.runForMaxSqlVariableNumber
 import voice.logging.core.Logger
 import java.time.Instant
@@ -55,5 +59,13 @@ class BookmarkRepo
         dao.allForChapters(it)
       }
     }
+  }
+
+  /** The bookmarks of [book], updated as bookmarks are added or deleted. */
+  fun bookmarksFlow(book: BookContent): Flow<List<Bookmark>> {
+    val chapters = book.chapters
+    if (chapters.isEmpty()) return flowOf(emptyList())
+    val flows = chapters.chunked(SQLITE_MAX_VARIABLE_NUMBER).map { dao.flowForChapters(it) }
+    return combine(flows) { parts -> parts.flatMap { it } }
   }
 }

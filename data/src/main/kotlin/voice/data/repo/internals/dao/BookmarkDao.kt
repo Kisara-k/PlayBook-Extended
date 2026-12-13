@@ -4,6 +4,7 @@ import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.OnConflictStrategy
 import androidx.room.Query
+import kotlinx.coroutines.flow.Flow
 import voice.data.Bookmark
 import voice.data.ChapterId
 
@@ -18,4 +19,7 @@ interface BookmarkDao {
 
   @Query("SELECT * FROM bookmark2 WHERE chapterId IN(:chapters)")
   suspend fun allForChapters(chapters: List<@JvmSuppressWildcards ChapterId>): List<Bookmark>
+
+  @Query("SELECT * FROM bookmark2 WHERE chapterId IN(:chapters)")
+  fun flowForChapters(chapters: List<@JvmSuppressWildcards ChapterId>): Flow<List<Bookmark>>
 }
