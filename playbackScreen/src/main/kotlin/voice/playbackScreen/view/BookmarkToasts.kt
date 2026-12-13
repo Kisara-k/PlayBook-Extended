@@ -24,6 +24,7 @@ import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -35,6 +36,9 @@ import voice.strings.R as StringsR
 
 /** As long as a short snackbar stays. */
 private const val TOAST_MILLIS = 4000L
+
+/** How far the toast is tinted from the screen background toward the text color. */
+private const val TOAST_TINT = 0.08f
 
 /** Older toasts give way beyond this many. */
 private const val MAX_TOASTS = 4
@@ -105,17 +109,19 @@ private fun BookmarkToast(
   bookmark: Bookmark,
   onClick: () -> Unit,
 ) {
-  // Theme surface colors rather than a snackbar's inverted ones, so it is dark in the dark theme.
+  // A shade off the screen background, rather than a snackbar's inverted colors, so it sits close to
+  // the app's own background in the light, dark and AMOLED themes; the border sets it apart.
+  val colors = MaterialTheme.colorScheme
   Surface(
     modifier = Modifier
-      .padding(vertical = 4.dp)
+      .padding(vertical = 3.dp)
       .widthIn(max = 560.dp)
       .fillMaxWidth(),
     shape = MaterialTheme.shapes.medium,
-    color = MaterialTheme.colorScheme.surfaceVariant,
-    contentColor = MaterialTheme.colorScheme.onSurface,
-    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-    shadowElevation = 6.dp,
+    color = lerp(colors.background, colors.onBackground, TOAST_TINT),
+    contentColor = colors.onBackground,
+    border = BorderStroke(1.dp, colors.outlineVariant),
+    shadowElevation = 3.dp,
   ) {
     val time = formatTimeFraction(bookmark.time)
     Text(
@@ -125,7 +131,7 @@ private fun BookmarkToast(
           onClickLabel = stringResource(StringsR.string.bookmark_go_to),
           onClick = onClick,
         )
-        .padding(horizontal = 16.dp, vertical = 14.dp),
+        .padding(horizontal = 16.dp, vertical = 9.dp),
       text = dimmedSecondFraction(time, stringResource(StringsR.string.bookmark_added_at, time)),
       style = MaterialTheme.typography.bodyMedium,
     )
