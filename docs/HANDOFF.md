@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-13
 branch: main
-history: [2026-12-13-player-layout-and-speed, 2026-12-13-speed-scaled-times-and-chapter-bookmark-counts, 2026-12-13-bookmark-undo-and-add-dedup]
+history: [2026-12-13-speed-scaled-times-and-chapter-bookmark-counts, 2026-12-13-bookmark-undo-and-add-dedup, 2026-12-13-bookmark-add-dedup-identical-only]
 plan: docs/PLAN.md
 ---
 
@@ -31,7 +31,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
-- Undo on bookmark toasts and no duplicate bookmarks when adding (SPEC R17, AC20); history record 2026-12-13-bookmark-undo-and-add-dedup.
+- Undo on bookmark toasts and no duplicate bookmarks when adding (SPEC R17, AC20); adding now merges identical positions only. History records 2026-12-13-bookmark-undo-and-add-dedup and 2026-12-13-bookmark-add-dedup-identical-only.
 - Listening times scaled by speed, chapter bookmark counts, sleep and speed buttons swapped (SPEC R16, AC19); chapter list lengths now use the mark's duration, not its end. History record 2026-12-13-speed-scaled-times-and-chapter-bookmark-counts.
 - Player: larger portrait cover, speed slider without dots, speeds with a dot (SPEC R15, AC18), emulator-checked.
 - Bookmark toasts in the player (SPEC R14, AC17); decisions in history record 2026-12-13-bookmark-toasts.

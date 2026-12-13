@@ -11,11 +11,11 @@ import kotlin.math.abs
 const val IMPORT_DUPLICATE_WINDOW_MS = 2_000L
 
 /**
- * How close a bookmark added in the app must be to another to be the same one: the precision
- * positions are shown at (a tenth of a second), so taps that would read the same merge while
- * deliberate quick taps a moment apart still add bookmarks.
+ * How close a bookmark added in the app must be to another to be the same one: only the identical
+ * position, as from repeat taps while paused. Bookmarks even a few milliseconds apart are kept, since
+ * the owner can hear differences finer than the tenth of a second positions are shown at.
  */
-const val ADD_DUPLICATE_WINDOW_MS = 100L
+const val ADD_DUPLICATE_WINDOW_MS = 0L
 
 /**
  * Whether a bookmark at [position] named [title] is the same as one at [otherPosition] named

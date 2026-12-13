@@ -39,8 +39,8 @@ class BookmarkRepo
   private val addLock = Mutex()
 
   /**
-   * Adds a bookmark at [book]'s position, unless one there already counts as the same by
-   * [isDuplicateBookmark] within [ADD_DUPLICATE_WINDOW_MS]; then returns that one, not added.
+   * Adds a bookmark at [book]'s position, unless one at that exact position already counts as the
+   * same by [isDuplicateBookmark] (window [ADD_DUPLICATE_WINDOW_MS]); then returns that one, not added.
    */
   suspend fun addBookmarkAtBookPosition(
     book: Book,

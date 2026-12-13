@@ -9,7 +9,6 @@ import org.junit.After
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import voice.data.ADD_DUPLICATE_WINDOW_MS
 import voice.data.book
 import voice.data.repo.internals.AppDb
 
@@ -30,24 +29,18 @@ class BookmarkRepoTest {
     val book = book(time = 4_600)
     val first = repo.addBookmarkAtBookPosition(book, title = null, setBySleepTimer = false)
     val again = repo.addBookmarkAtBookPosition(book, title = null, setBySleepTimer = false)
-    val withinWindow = repo.addBookmarkAtBookPosition(
-      book.copy(content = book.content.copy(positionInChapter = 4_600 + ADD_DUPLICATE_WINDOW_MS)),
-      title = null,
-      setBySleepTimer = false,
-    )
 
     first.added shouldBe true
     again shouldBe first.copy(added = false)
-    withinWindow shouldBe first.copy(added = false)
     repo.bookmarks(book.content).size shouldBe 1
   }
 
   @Test
-  fun aMomentLaterAddsAnotherBookmark() = runTest {
+  fun aMillisecondLaterAddsAnotherBookmark() = runTest {
     val book = book(time = 4_600)
     repo.addBookmarkAtBookPosition(book, title = null, setBySleepTimer = false)
     val later = repo.addBookmarkAtBookPosition(
-      book.copy(content = book.content.copy(positionInChapter = 4_600 + ADD_DUPLICATE_WINDOW_MS + 1)),
+      book.copy(content = book.content.copy(positionInChapter = 4_601)),
       title = null,
       setBySleepTimer = false,
     )
