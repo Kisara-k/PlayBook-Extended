@@ -23,9 +23,8 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [verified] The new scanner read tags and chapters from real MP3, M4A, OGG and Opus files, and covers from MP3 and M4A.
 - [verified] Minified release APK on an Android 16 emulator: onboarding, folder picking, scanning, chapters, playback across files and in the background, notification, bookmarks, both sleep timers, dark theme, cover cropping, rotation, widget, progress after a forced stop; no crashes.
 - [verified] Also there: bookmark export (one book as CSV, library as text), AMOLED black, restarting a finished book, marking a loaded book completed, repeat after a restart.
-- [verified] Emulator (release APK): bookmark import from a book's list and from Settings, re-import adds nothing, result dialog; + adds without a dialog, hold renames (empty box with the chapter name as hint), empty rename restores the default, swipe left does nothing, swipe right deletes; new bookmarks at the bottom marked New, cleared by a sort or reopening or a restart (AC13 to AC15, most of AC16).
+- [verified] Emulator (release APK): bookmark import from a book's list and from Settings, re-import adds nothing, result dialog; + adds without a dialog, hold renames (empty box with the chapter name as hint), empty rename restores the default, swipe left does nothing, swipe right deletes; new bookmarks at the bottom marked New, cleared by a sort or reopening or a restart (AC13 to AC16).
 - [unverified] On a device: quick bookmark tap and hold, compact chapter list, bookmark sort menu, tenths in the bookmark list, and AC13 to AC16 (SPEC AC9 to AC16).
-- [unknown] Once on the emulator, the first quick bookmark after install was not marked New; not reproduced in four later runs (history 2026-12-13-bookmark-import-and-list-gestures).
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff

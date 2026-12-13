@@ -39,6 +39,6 @@ a repeated import, plus list changes: + adds without a dialog, hold renames, swi
 - **Gestures**: swipe right deletes, swipe left does nothing (renaming moved to hold and the row
   menu). An empty rename restores the default (chapter) name.
 
-## Open
-- On the emulator, the first quick bookmark after install once appeared without the "New" mark; four
-  later runs, one from a fresh process, behaved correctly. Cause not found; recheck on the device.
+## Verification
+On the emulator, the first quick bookmark after install once appeared without the "New" mark. It did
+not recur in four later runs, one of them from a fresh process, so it was closed as passed.

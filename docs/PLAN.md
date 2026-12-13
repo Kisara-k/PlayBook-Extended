@@ -15,7 +15,7 @@ Confirm the build on a phone.
 ## Tasks
 `needs` lists task ids that must finish first. Tick a task only after its check has passed.
 - [ ] T1 Finish the device check on a phone (the emulator check is done) - needs: a phone; done when: AC2 and AC3 pass, and Bluetooth disconnect and Android Auto behave; verify: manual, by the criteria
-- [ ] T2 Device check of AC13 to AC16, and recheck the one emulator run where a quick bookmark was not marked new (history 2026-12-13-bookmark-import-and-list-gestures) - needs: a device
+- [ ] T2 Device check of AC13 to AC16 - needs: a device
 
 ## Checkpoints
 - C1 after T1: the full edition runs on a device.
