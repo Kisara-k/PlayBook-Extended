@@ -10,7 +10,6 @@
     <string name="bookmark">Marcapagina</string>
     <string name="bookmark_edit_title">Modificar marcapagina</string>
     <string name="bookmark_edit_hint">Nom del marcapagina</string>
-    <string name="bookmark_added">Marcapagina apondut</string>
     <string name="action_settings">Preferéncias</string>
     <plurals name="seconds">
         <item quantity="one">%d segonda</item>

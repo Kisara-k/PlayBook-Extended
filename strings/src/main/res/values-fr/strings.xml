@@ -25,7 +25,6 @@
     <string name="bookmark">Marque-page</string>
     <string name="bookmark_edit_title">Modifier le marque-page</string>
     <string name="bookmark_edit_hint">Nom du marque-page</string>
-    <string name="bookmark_added">Marque-page ajouté</string>
     <string name="action_settings">Préférences</string>
     <plurals name="seconds">
         <item quantity="one">%d seconde</item>

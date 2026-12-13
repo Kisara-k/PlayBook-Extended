@@ -25,7 +25,6 @@
     <string name="bookmark">Zakładka</string>
     <string name="bookmark_edit_title">Edytuj zakładkę</string>
     <string name="bookmark_edit_hint">Nazwa zakładki</string>
-    <string name="bookmark_added">Zakładka dodana</string>
     <string name="action_settings">Preferencje</string>
     <plurals name="seconds">
         <item quantity="one">%d sekunda</item>

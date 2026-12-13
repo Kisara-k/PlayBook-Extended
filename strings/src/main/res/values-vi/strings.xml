@@ -20,7 +20,6 @@
     <string name="bookmark">Đánh dấu</string>
     <string name="bookmark_edit_title">Chỉnh sửa đánh dấu</string>
     <string name="bookmark_edit_hint">Tên</string>
-    <string name="bookmark_added">Đánh dấu đã được thêm vào</string>
     <string name="action_settings">Tùy chọn</string>
     <plurals name="seconds">
         <item quantity="other">%dgiây</item>

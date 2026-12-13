@@ -23,7 +23,6 @@
     <string name="bookmark">Könyvjelző</string>
     <string name="bookmark_edit_title">Könyvjelző szerkesztése</string>
     <string name="bookmark_edit_hint">Könyvjelző neve</string>
-    <string name="bookmark_added">Könyvjelző hozzáadva</string>
     <string name="action_settings">Beállítások</string>
     <plurals name="seconds">
         <item quantity="one">%dmásodperc</item>

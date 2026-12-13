@@ -25,7 +25,6 @@
     <string name="bookmark">书签</string>
     <string name="bookmark_edit_title">编辑书签</string>
     <string name="bookmark_edit_hint">书签名</string>
-    <string name="bookmark_added">已添加书签</string>
     <string name="action_settings">偏好设置</string>
     <plurals name="seconds">
         <item quantity="other">%d 秒</item>

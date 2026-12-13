@@ -30,6 +30,7 @@ import voice.common.navigation.Destination
 import voice.common.navigation.Navigator
 import voice.common.pref.CurrentBook
 import voice.common.pref.PrefKeys
+import voice.data.Bookmark
 import voice.data.durationMs
 import voice.data.markForPosition
 import voice.data.repo.BookRepository
@@ -401,7 +402,16 @@ class BookPlayViewModel
       )
       // the bookmark list shows it at the bottom the next time it opens
       newBookmarks.add(bookmark)
-      _viewEffects.tryEmit(BookPlayViewEffect.BookmarkAdded)
+      _viewEffects.emit(BookPlayViewEffect.BookmarkAdded(bookmark))
+    }
+  }
+
+  /** Goes to the start of a just-added bookmark, as tapping it in the bookmark list does. */
+  fun onBookmarkToastClick(bookmark: Bookmark) {
+    val wasPlaying = playStateManager.playState == PlayStateManager.PlayState.Playing
+    player.setPosition(bookmark.time, bookmark.chapterId)
+    if (wasPlaying) {
+      player.play()
     }
   }
 

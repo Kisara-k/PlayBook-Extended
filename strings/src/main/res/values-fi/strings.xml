@@ -40,7 +40,6 @@
     <string name="bookmark_edit_hint">Kirjanmerkin nimi</string>
     <string name="pick_book_cover">Kansi tiedostojärjestelmästä</string>
     <string name="dialog_cancel">Peruuta</string>
-    <string name="bookmark_added">Kirjanmerkki lisätty</string>
     <string name="battery_optimization_action">Päivitä</string>
     <string name="media_session_recent">Viimeisin</string>
     <string name="media_session_root">Kaikki äänikirjat</string>

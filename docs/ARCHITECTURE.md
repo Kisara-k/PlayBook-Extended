@@ -29,6 +29,7 @@ Metro for dependency injection. Versions are in `gradle/libs.versions.toml`, sha
 - Room database schemas in `data/schemas/`: existing libraries must keep migrating.
 - The full edition is unconditional; there is no edition switch.
 - Bookmark files: `bookmark/.../export/BookmarkFile.kt` writes the text and CSV formats and `BookmarkFileReader.kt` reads them back; a format change must keep both and `BookmarkImportTest` in step. `BookmarkMerge.kt` holds the pure book matching, duplicate rules and fit checks (`ImportIssue`), `BookmarkImporter` the I/O; it returns an `ImportResult` with counts, unmatched books and issues.
+- Bookmark positions are shown with `formatTimeFraction` and faded by `dimmedSecondFraction` (`common/.../compose/SecondFraction.kt`), in the bookmark list and the player's toasts. The toasts (`playbackScreen/.../view/BookmarkToasts.kt`) are a stack beside the snackbar host, one per bookmark with its own timer; tapping one seeks through `BookPlayViewModel.onBookmarkToastClick`.
 - `NewBookmarks` (`data`, app-scoped, in memory) carries bookmarks added from the player to the bookmark list, which takes them once on opening.
 
 ## Design decisions

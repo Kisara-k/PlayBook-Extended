@@ -24,7 +24,6 @@
     <string name="bookmark">Закладка</string>
     <string name="bookmark_edit_title">Редактировать закладку</string>
     <string name="bookmark_edit_hint">Имя закладки</string>
-    <string name="bookmark_added">Закладка добавлена</string>
     <string name="action_settings">Настройки</string>
     <plurals name="seconds">
         <item quantity="one">%d секунда</item>

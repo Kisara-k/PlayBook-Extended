@@ -19,7 +19,6 @@
     <string name="bookmark">Отметка</string>
     <string name="bookmark_edit_title">Редактиране на отметка</string>
     <string name="bookmark_edit_hint">Име на отметката</string>
-    <string name="bookmark_added">Отметката бе добавена</string>
     <string name="action_settings">Настройки</string>
     <plurals name="seconds">
         <item quantity="one">%d секунда</item>

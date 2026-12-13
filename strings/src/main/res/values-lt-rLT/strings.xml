@@ -24,7 +24,6 @@
     <string name="bookmark">Žymelės</string>
     <string name="bookmark_edit_title">Redaguoti žymelę</string>
     <string name="bookmark_edit_hint">Žymelės pavadinimas</string>
-    <string name="bookmark_added">Žymelė išsaugota</string>
     <string name="action_settings">Nustatymai</string>
     <plurals name="seconds">
         <item quantity="one">%d sekundė</item>

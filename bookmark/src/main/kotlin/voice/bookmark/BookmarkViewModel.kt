@@ -114,7 +114,8 @@ class BookmarkViewModel
         val currentChapterNumber = chapters.indexOf(currentChapter) + 1
         val chaptersSize = chapters.size
         val justNowThreshold = 1.minutes
-        val date = if (ChronoUnit.MILLIS.between(bookmark.addedAt, Instant.now()).milliseconds < justNowThreshold) {
+        val isJustNow = ChronoUnit.MILLIS.between(bookmark.addedAt, Instant.now()).milliseconds < justNowThreshold
+        val date = if (isJustNow) {
           context.getString(R.string.bookmark_just_now)
         } else {
           DateUtils.getRelativeDateTimeString(
@@ -134,6 +135,7 @@ class BookmarkViewModel
           isNew = bookmark.id in newIds,
           chapterNumber = "$currentChapterNumber/$chaptersSize",
           date = date,
+          isJustNow = isJustNow,
           useGestures = useGestures,
           useHapticFeedback= useHapticFeedback,
         )

@@ -20,7 +20,6 @@
     <string name="bookmark">Segnalibro</string>
     <string name="bookmark_edit_title">Modifica segnalibro</string>
     <string name="bookmark_edit_hint">Nome segnalibro</string>
-    <string name="bookmark_added">Segnalibro aggiunto</string>
     <string name="action_settings">Preferenze</string>
     <plurals name="seconds">
         <item quantity="one">%d secondo</item>

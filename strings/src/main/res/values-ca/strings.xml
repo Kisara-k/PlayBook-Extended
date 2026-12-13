@@ -29,7 +29,6 @@
     <string name="pref_report_issue">Informeu d\'un problema</string>
     <string name="bookmark_edit_title">Canvia el punt de llibre</string>
     <string name="bookmark_edit_hint">Nom del punt de llibre</string>
-    <string name="bookmark_added">S\'ha afegit el punt de llibre</string>
     <string name="pref_app_version">Versió de l\'aplicació</string>
     <string name="popup_edit">Edita</string>
     <string name="remove">Suprimeix</string>

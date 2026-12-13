@@ -31,7 +31,8 @@
     <string name="bookmark">Bookmark</string>
     <string name="bookmark_edit_title">Edit bookmark</string>
     <string name="bookmark_edit_hint">Bookmark name</string>
-    <string name="bookmark_added">Bookmark added</string>
+    <string name="bookmark_added_at">Bookmarked %1$s</string>
+    <string name="bookmark_go_to">Go to bookmark</string>
     <string name="action_settings">Preferences</string>
     <plurals name="seconds">
         <item quantity="one">%d second</item>

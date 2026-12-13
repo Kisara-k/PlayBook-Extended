@@ -19,7 +19,6 @@
     <string name="bookmark">نشان‌گذاری</string>
     <string name="bookmark_edit_title">ویرایش نشانه </string>
     <string name="bookmark_edit_hint">نام گذاری نشانه</string>
-    <string name="bookmark_added">نشانه‌گذاری انجام شد</string>
     <string name="action_settings">تنظیمات</string>
     <plurals name="seconds">
         <item quantity="one">%d ثانیه</item>

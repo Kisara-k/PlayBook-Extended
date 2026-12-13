@@ -46,7 +46,6 @@
     <string name="mark_as_current">Marker som pågående</string>
     <string name="mark_as_not_started">Marker som ikke startet enda</string>
     <string name="bookmark_edit_title">Rediger bokmerke</string>
-    <string name="bookmark_added">Bokmerke lagt til</string>
     <string name="action_settings">Innstillinger</string>
     <string name="pref_report_issue">Rapporter problem</string>
     <string name="bookmark_just_now">Akkurat nå</string>

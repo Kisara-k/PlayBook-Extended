@@ -2,6 +2,7 @@ package voice.app.misc
 
 import io.kotest.matchers.shouldBe
 import org.junit.Test
+import voice.common.compose.secondFractionRange
 import voice.common.formatTime
 import voice.common.formatTimeFraction
 import java.util.concurrent.TimeUnit
@@ -52,6 +53,18 @@ class FormatTimeKtTest {
   @Test
   fun fraction_millisecondsWithHours() {
     formatTimeFraction(ms(1, 2, 3) + 45, fractionDigits = 3) shouldBe "1:02:03.045"
+  }
+
+  @Test
+  fun secondFraction_foundInsideSentence() {
+    secondFractionRange("Bookmarked 4:58.3", "4:58.3") shouldBe 15..16
+    secondFractionRange("1:02:03.045", "1:02:03.045") shouldBe 7..10
+  }
+
+  @Test
+  fun secondFraction_missing() {
+    secondFractionRange("Bookmarked 4:58", "4:58") shouldBe null
+    secondFractionRange("Bookmarked", "4:58.3") shouldBe null
   }
 
   private fun ms(

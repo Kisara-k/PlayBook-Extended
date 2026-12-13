@@ -67,6 +67,7 @@ import voice.bookmark.export.rememberBookmarkExport
 import voice.bookmark.export.rememberBookmarkImport
 import voice.common.AppScope
 import voice.common.BookId
+import voice.common.compose.dimmedSecondFraction
 import voice.common.compose.rememberScoped
 import voice.common.constants.MINI_PLAYER_ROUND_BUTTON
 import voice.common.constants.SORTING_BOOKMARK_LAST
@@ -408,7 +409,7 @@ internal fun BookmarkItem(
                 )
               Spacer(modifier = Modifier.size(16.dp))
               Text(
-                text = bookmark.subtitle,
+                text = dimmedSecondFraction(bookmark.subtitle),
                 fontSize = 12.sp,
                 )
             }
@@ -425,6 +426,7 @@ internal fun BookmarkItem(
               Text(
                 text = bookmark.date,
                 fontSize = 12.sp,
+                color = if (bookmark.isJustNow) MaterialTheme.colorScheme.primary else Color.Unspecified,
               )
             }
           }
@@ -507,6 +509,7 @@ private fun BookmarkItemPreview() {
       isNew = true,
       chapterNumber = "2/5",
       date = "Just now",
+      isJustNow = true,
       useGestures = true,
       useHapticFeedback = true,
     ),

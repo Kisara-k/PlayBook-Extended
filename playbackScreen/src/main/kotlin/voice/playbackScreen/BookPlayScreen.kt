@@ -18,12 +18,15 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.core.net.toUri
 import dev.zacsweers.metro.ContributesTo
+import kotlinx.coroutines.launch
 import voice.common.AppScope
 import voice.common.BookId
 import voice.common.compose.rememberScoped
 import voice.common.rootComponentAs
 import voice.logging.core.Logger
 import voice.playbackScreen.view.BookPlayView
+import voice.playbackScreen.view.BookmarkToastHost
+import voice.playbackScreen.view.BookmarkToastState
 import voice.playbackScreen.view.jumpToPosition.JumpToPosition
 import voice.sleepTimer.SleepTimerDialog
 import voice.strings.R as StringsR
@@ -42,6 +45,7 @@ fun BookPlayScreen(
   val isPhone = screenSize <= Configuration.SCREENLAYOUT_SIZE_NORMAL
 
   val snackbarHostState = remember { SnackbarHostState() }
+  val bookmarkToastState = remember { BookmarkToastState() }
   val dialogState = viewModel.dialogState.value
   val viewState = viewModel.viewState()
     ?: return
@@ -52,18 +56,21 @@ fun BookPlayScreen(
   LaunchedEffect(viewModel) {
     viewModel.viewEffects.collect { viewEffect ->
       when (viewEffect) {
-        BookPlayViewEffect.BookmarkAdded -> {
-          snackbarHostState.showSnackbar(message = context.getString(StringsR.string.bookmark_added))
+        is BookPlayViewEffect.BookmarkAdded -> {
+          bookmarkToastState.show(viewEffect.bookmark)
         }
 
         BookPlayViewEffect.RequestIgnoreBatteryOptimization -> {
-          val result = snackbarHostState.showSnackbar(
-            message = context.getString(StringsR.string.battery_optimization_rationale),
-            duration = SnackbarDuration.Long,
-            actionLabel = context.getString(StringsR.string.battery_optimization_action),
-          )
-          if (result == SnackbarResult.ActionPerformed) {
-            context.toBatteryOptimizations()
+          // in its own coroutine, so bookmark toasts are not held back while it shows
+          launch {
+            val result = snackbarHostState.showSnackbar(
+              message = context.getString(StringsR.string.battery_optimization_rationale),
+              duration = SnackbarDuration.Long,
+              actionLabel = context.getString(StringsR.string.battery_optimization_action),
+            )
+            if (result == SnackbarResult.ActionPerformed) {
+              context.toBatteryOptimizations()
+            }
           }
         }
       }
@@ -95,6 +102,9 @@ fun BookPlayScreen(
     isNotLong = aspectRatio < 2, //LocalConfiguration.current.screenLayout and Configuration.SCREENLAYOUT_SIZE_MASK < SCREENLAYOUT_SIZE_LARGE,
     isSmallScreen = isPhone && aspectRatio < 1.5,
     snackbarHostState = snackbarHostState,
+    toastHost = {
+      BookmarkToastHost(state = bookmarkToastState, onClick = viewModel::onBookmarkToastClick)
+    },
     onCurrentTimeClick = viewModel::onCurrentTimeClick,
     onChapterClick = viewModel::onChapterClick,
   )

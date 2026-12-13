@@ -85,7 +85,6 @@
     <string name="cover_search.author">लेखक</string>
     <string name="voice_intro_first_book">तपाईंको अडियोबूक फोल्डर थप्नुहोस् ताकि तपाईं सुन्न सुरु गर्न सक्नुहुन्छ!</string>
     <string name="migration_hint_title">पुरानो पुस्तक ठाउँहरू पहुँच गर्दै</string>
-    <string name="bookmark_added">पुस्तकचिनो राखियो</string>
     <string name="migration_detail_content_position_current_chapter_title">हालको अध्याय</string>
     <string name="migration_detail_content_position_current_chapter_position">अध्यायमा ठाउँ</string>
     <string name="generic_error_message">केही गडबड भयो 😢</string>

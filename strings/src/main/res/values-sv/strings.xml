@@ -25,7 +25,6 @@
     <string name="bookmark">Bokmärke</string>
     <string name="bookmark_edit_title">Redigera bokmärke</string>
     <string name="bookmark_edit_hint">Namn på bokmärke</string>
-    <string name="bookmark_added">Bokmärke tillagt</string>
     <string name="action_settings">Inställningar</string>
     <plurals name="seconds">
         <item quantity="one">%d sekund</item>

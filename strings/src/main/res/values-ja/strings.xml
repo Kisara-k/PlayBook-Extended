@@ -25,7 +25,6 @@
     <string name="bookmark">ブックマーク</string>
     <string name="bookmark_edit_title">ブックマークを編集</string>
     <string name="bookmark_edit_hint">ブックマーク名</string>
-    <string name="bookmark_added">ブックマークを追加しました</string>
     <string name="action_settings">設定</string>
     <plurals name="seconds">
         <item quantity="other">%d 秒</item>

@@ -8,6 +8,8 @@ import io.mockk.mockk
 import io.mockk.verify
 import io.mockk.verifyOrder
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -23,6 +25,8 @@ import voice.data.BookContent
 import voice.data.Bookmark
 import voice.data.Chapter
 import voice.data.ChapterId
+import voice.playback.PlayerController
+import voice.playback.playstate.PlayStateManager
 import voice.pref.inmemory.InMemoryPref
 import voice.sleepTimer.SleepTimer
 import voice.sleepTimer.SleepTimerViewState
@@ -75,18 +79,20 @@ class BookPlayViewModelTest {
     )
   }
   private val newBookmarks = NewBookmarks()
+  private val player = mockk<PlayerController>(relaxUnitFun = true) {
+    coEvery { withLivePosition(any()) } answers { firstArg() }
+  }
+  private val playStateManager = mockk<PlayStateManager>()
   private val viewModel = BookPlayViewModel(
     bookRepository = mockk {
       coEvery { get(book.id) } returns book
     },
-    player = mockk {
-      coEvery { withLivePosition(any()) } answers { firstArg() }
-    },
+    player = player,
     sleepTimer = sleepTimer,
     autoSleepTimerPref = autoSleepTimerPref,
     autoSleepTimerStart = autoSleepTimeStartPref,
     autoSleepTimerEnd = autoSleepTimeEndPref,
-    playStateManager = mockk(),
+    playStateManager = playStateManager,
     currentBookId = mockk(),
     navigator = navigator,
     bookmarkRepository = bookmarkRepository,
@@ -175,6 +181,36 @@ class BookPlayViewModelTest {
     verify(exactly = 0) { navigator.goTo(any()) }
     newBookmarks.take(book.id).size shouldBe 1
     newBookmarks.take(book.id).size shouldBe 0
+  }
+
+  @Test
+  fun bookmarkTapAnnouncesEachBookmark() = scope.runTest {
+    val effects = mutableListOf<BookPlayViewEffect>()
+    backgroundScope.launch { viewModel.viewEffects.toList(effects) }
+    runCurrent()
+    repeat(3) { viewModel.onBookmarkClick() }
+    runCurrent()
+    effects.filterIsInstance<BookPlayViewEffect.BookmarkAdded>().size shouldBe 3
+  }
+
+  @Test
+  fun bookmarkToastTapGoesToBookmarkAndKeepsPlaying() {
+    every { playStateManager.playState } returns PlayStateManager.PlayState.Playing
+    val bookmark = Bookmark(
+      bookId = book.id,
+      chapterId = book.currentChapter.id,
+      addedAt = Instant.now(),
+      setBySleepTimer = false,
+      id = Bookmark.Id(UUID.randomUUID()),
+      time = 12_345L,
+      title = null,
+    )
+    viewModel.onBookmarkToastClick(bookmark)
+    verifyOrder {
+      player.setPosition(12_345L, book.currentChapter.id)
+      player.play()
+    }
+    verify(exactly = 0) { navigator.goTo(any()) }
   }
 
   @Test

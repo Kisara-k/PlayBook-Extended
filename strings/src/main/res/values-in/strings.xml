@@ -29,7 +29,6 @@
     <string name="cover_search_template_with_author">%1$s oleh %2$s sampul buku audio</string>
     <string name="bookmark_edit_title">Edit markah</string>
     <string name="bookmark_edit_hint">Nama markah</string>
-    <string name="bookmark_added">Markah ditambahkan</string>
     <string name="action_settings">Preferensi</string>
     <plurals name="seconds">
         <item quantity="other">%d detik</item>

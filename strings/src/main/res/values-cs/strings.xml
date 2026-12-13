@@ -25,7 +25,6 @@
     <string name="bookmark">Záložka</string>
     <string name="bookmark_edit_title">Upravit záložku</string>
     <string name="bookmark_edit_hint">Název záložky</string>
-    <string name="bookmark_added">Záložka přidána</string>
     <string name="action_settings">Nastavení</string>
     <plurals name="seconds">
         <item quantity="one">%d sekunda</item>

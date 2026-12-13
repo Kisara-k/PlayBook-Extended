@@ -19,7 +19,6 @@
     <string name="bookmark">Zaznamek</string>
     <string name="bookmark_edit_title">Uredi zaznamek</string>
     <string name="bookmark_edit_hint">Ime zaznamka</string>
-    <string name="bookmark_added">Zaznamek dodan</string>
     <string name="action_settings">Nastavitve</string>
     <plurals name="seconds">
         <item quantity="one">%d sekundo</item>

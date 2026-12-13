@@ -10,6 +10,8 @@ data class BookmarkItemViewState(
   val isNew: Boolean,
   val chapterNumber: String,
   val date: String,
+  /** [date] says "Just now". */
+  val isJustNow: Boolean,
   val useGestures: Boolean,
   val useHapticFeedback: Boolean,
 )

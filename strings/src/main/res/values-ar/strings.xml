@@ -25,7 +25,6 @@
     <string name="bookmark">العلامات المرجعية</string>
     <string name="bookmark_edit_title">حرر العلامات</string>
     <string name="bookmark_edit_hint">اسم العلامة</string>
-    <string name="bookmark_added">أضيفت علامة مرجعية</string>
     <string name="action_settings">التفضيلات</string>
     <plurals name="seconds">
         <item quantity="zero">%d ثانية</item>

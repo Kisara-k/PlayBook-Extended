@@ -111,6 +111,8 @@ internal fun BookPlayView(
   //onCurrentChapterClick: () -> Unit,
   onCurrentTimeClick: () -> Unit,
   snackbarHostState: SnackbarHostState = remember { SnackbarHostState() },
+  // shown above the snackbar, such as the bookmark toasts
+  toastHost: @Composable () -> Unit = {},
   onChapterClick: (Int) -> Unit,
 ) {
   Box(Modifier.background(MaterialTheme.colorScheme.background)) {
@@ -375,7 +377,10 @@ internal fun BookPlayView(
       containerColor = Color.Transparent,
       contentColor = contentColorFor(MaterialTheme.colorScheme.background),
       snackbarHost = {
-        SnackbarHost(hostState = snackbarHostState)
+        Column {
+          toastHost()
+          SnackbarHost(hostState = snackbarHostState)
+        }
       },
       topBar = {
         if (!useLandscapeLayout) Column {
