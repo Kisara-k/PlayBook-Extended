@@ -28,7 +28,10 @@ Metro for dependency injection. Versions are in `gradle/libs.versions.toml`, sha
 ## Interfaces
 - Room database schemas in `data/schemas/`: existing libraries must keep migrating.
 - The full edition is unconditional; there is no edition switch.
+- Bookmark files: `bookmark/.../export/BookmarkFile.kt` writes the text and CSV formats and `BookmarkFileReader.kt` reads them back; a format change must keep both and `BookmarkImportTest` in step. `BookmarkMerge.kt` holds the pure book matching and duplicate rules, `BookmarkImporter` the I/O.
+- `NewBookmarks` (`data`, app-scoped, in memory) carries bookmarks added from the player to the bookmark list, which takes them once on opening.
 
 ## Design decisions
 - D1: Work from the published GPL source at tag 4.1.1, not a decompile of the APK (history: see index).
 - D2: Current toolchain and libraries, following upstream Voice 26.12.4 (history: see index).
+- D3: Bookmark import matches books by title and merges by position; new bookmarks are tracked in memory only (history: 2026-12-13-bookmark-import-and-list-gestures).

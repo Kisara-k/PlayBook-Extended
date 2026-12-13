@@ -34,6 +34,7 @@ import voice.data.durationMs
 import voice.data.markForPosition
 import voice.data.repo.BookRepository
 import voice.data.repo.BookmarkRepo
+import voice.data.repo.NewBookmarks
 import voice.logging.core.Logger
 import voice.playback.PlayerController
 import voice.playback.misc.Decibel
@@ -94,6 +95,7 @@ class BookPlayViewModel
   private val currentBookId: DataStore<BookId?>,
   private val navigator: Navigator,
   private val bookmarkRepository: BookmarkRepo,
+  private val newBookmarks: NewBookmarks,
   private val volumeGainFormatter: VolumeGainFormatter,
   private val batteryOptimization: BatteryOptimization,
   private val audioVolume: AudioVolume,
@@ -392,11 +394,13 @@ class BookPlayViewModel
   fun onBookmarkClick() {
     scope.launch {
       val book = player.withLivePosition(bookRepository.get(bookId) ?: return@launch)
-      bookmarkRepository.addBookmarkAtBookPosition(
+      val bookmark = bookmarkRepository.addBookmarkAtBookPosition(
         book = book,
         title = null,
         setBySleepTimer = false,
       )
+      // the bookmark list shows it at the bottom the next time it opens
+      newBookmarks.add(bookmark)
       _viewEffects.tryEmit(BookPlayViewEffect.BookmarkAdded)
     }
   }

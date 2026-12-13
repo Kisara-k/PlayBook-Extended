@@ -72,6 +72,27 @@
         <item quantity="one">%d bookmark exported</item>
         <item quantity="other">%d bookmarks exported</item>
     </plurals>
+    <string name="bookmark_import">Import bookmarks</string>
+    <string name="bookmark_import_all_summary">Add bookmarks from an exported file to the books with the same titles</string>
+    <string name="bookmark_import_none">No bookmarks found in this file</string>
+    <string name="bookmark_import_failed">The bookmarks could not be read</string>
+    <plurals name="bookmark_import_added">
+        <item quantity="one">%d bookmark imported</item>
+        <item quantity="other">%d bookmarks imported</item>
+    </plurals>
+    <plurals name="bookmark_import_renamed">
+        <item quantity="one">%d existing bookmark named</item>
+        <item quantity="other">%d existing bookmarks named</item>
+    </plurals>
+    <plurals name="bookmark_import_duplicates">
+        <item quantity="one">%d already there</item>
+        <item quantity="other">%d already there</item>
+    </plurals>
+    <plurals name="bookmark_import_unmatched">
+        <item quantity="one">%d for a book not in the library</item>
+        <item quantity="other">%d for books not in the library</item>
+    </plurals>
+    <string name="bookmark_new">New</string>
     <string name="bookmark_just_now">Just now</string>
     <string name="voice_intro_first_book">Let\'s add your audiobook folder so you can start listening!</string>
     <string name="migration_hint_title">Accessing old Book positions</string>

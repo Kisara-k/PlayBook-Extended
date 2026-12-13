@@ -35,6 +35,7 @@ internal fun EditBookmarkDialog(
   onEditBookmark: (Bookmark.Id, String) -> Unit,
   bookmarkId: Bookmark.Id,
   initialTitle: String,
+  defaultName: String?,
 ) {
   var bookmarkTitle by remember {
     mutableStateOf(
@@ -55,6 +56,8 @@ internal fun EditBookmarkDialog(
           value = bookmarkTitle,
           onValueChange = { bookmarkTitle = it },
           label = { Text(stringResource(StringsR.string.bookmark_edit_hint)) },
+          // empty keeps or restores the default name, shown here
+          placeholder = defaultName?.let { { Text(it) } },
           modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp)
@@ -67,10 +70,8 @@ internal fun EditBookmarkDialog(
           ),
           keyboardActions = KeyboardActions(
             onDone = {
-              if (bookmarkTitle.text.isNotEmpty()) {
-                onEditBookmark(bookmarkId, bookmarkTitle.text)
-                onDismissRequest()
-              }
+              onEditBookmark(bookmarkId, bookmarkTitle.text)
+              onDismissRequest()
             },
           ),
           singleLine = true,
@@ -80,12 +81,9 @@ internal fun EditBookmarkDialog(
     confirmButton = {
       Button(
         onClick = {
-          if (bookmarkTitle.text.isNotEmpty()) {
-            onEditBookmark(bookmarkId, bookmarkTitle.text)
-            onDismissRequest()
-          }
+          onEditBookmark(bookmarkId, bookmarkTitle.text)
+          onDismissRequest()
         },
-        enabled = bookmarkTitle.text.isNotEmpty(),
       ) {
         Text(stringResource(StringsR.string.dialog_confirm))
       }

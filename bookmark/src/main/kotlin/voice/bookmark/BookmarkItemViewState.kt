@@ -7,6 +7,7 @@ data class BookmarkItemViewState(
   val subtitle: String,
   val id: Bookmark.Id,
   val showSleepIcon: Boolean,
+  val isNew: Boolean,
   val chapterNumber: String,
   val date: String,
   val useGestures: Boolean,
@@ -24,9 +25,9 @@ data class BookmarkViewState(
 
 sealed interface BookmarkDialogViewState {
   data object None : BookmarkDialogViewState
-  data object AddBookmark : BookmarkDialogViewState
   data class EditBookmark(
     val id: Bookmark.Id,
     val title: String?,
+    val defaultName: String?,
   ) : BookmarkDialogViewState
 }

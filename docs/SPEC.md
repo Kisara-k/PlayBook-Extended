@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-11
+updated: 2026-12-13
 ---
 
 # Specification: playbook-app
@@ -25,6 +25,9 @@ changed from source to fix bugs and add features.
 - R8 (P2): Tapping the player's bookmark button must add an untitled bookmark at once; holding it must open the bookmark list.
 - R9 (P2): Bookmarks must record the position to the millisecond, show it to a tenth of a second, and export it to the millisecond.
 - R10 (P2): The bookmark sort menu must show the chosen order as soon as it is picked.
+- R11 (P2): Bookmark files exported by this app (text or CSV) must be importable, from a book's bookmark list or for the whole library from Settings, matched to books by title. Importing the same bookmarks again must not create duplicates.
+- R12 (P2): In the bookmark list, the add button must add an untitled bookmark at once; holding a bookmark must open renaming, with its current name or an empty box if it was never named; swiping right must delete it and swiping left must do nothing.
+- R13 (P2): Bookmarks added since the bookmark list was last open, from its add button or the player's bookmark button, must appear at the bottom of the list and be marked new, until the list is reopened or re-sorted. Bookmarks added from the player stop counting as new once their list has been shown or the app process ends.
 
 ## Constraints
 - GPL-3.0 (`LICENSE.md`): keep the license and notices; any copy given to others needs its source and a note that it was modified.
@@ -48,3 +51,7 @@ after the check has been run.
 - [ ] AC10 (R8): Given the player, when the bookmark button is tapped, then a bookmark is added and a message confirms it, with no dialog; when held, the bookmark list opens. Check: `BookPlayViewModelTest` (passed) and device.
 - [ ] AC11 (R9): Given a bookmark, then the list shows its position as m:ss.t and both export formats as h:mm:ss.mmm. Check: `FormatTimeKtTest`, `BookmarkFileTest` (passed) and device.
 - [ ] AC12 (R10): Given the bookmark list, when a sort order is picked, then the menu marks it and the list reorders without leaving the screen. Check: device.
+- [x] AC13 (R11): Given a text or CSV file exported by this app, when imported in Settings, then each bookmark is added to the library book with the same title (ignoring case and spacing; the author breaks ties) at the same position, and books not in the library are counted as skipped. When imported from a book's list, its entries for that book are added, or every entry when the file holds a single book. Check: `BookmarkImportTest` and emulator.
+- [x] AC14 (R11): Given a file already imported, when imported again, then no bookmark is added. A bookmark within 2 seconds of an existing one in the same book, with the same name ignoring case or with either untitled, counts as a duplicate; an untitled existing bookmark takes the imported name. A message reports added, renamed and skipped counts. Check: `BookmarkImportTest` and emulator.
+- [x] AC15 (R12): Given the bookmark list, when + is tapped, then a bookmark is added with no dialog; when a bookmark is held, then a rename dialog opens with its name, or empty with the chapter name as a hint if never named, and confirming an empty box restores the default name; swiping right deletes, swiping left does nothing. Check: emulator.
+- [ ] AC16 (R13): Given bookmarks added from the player since the list was last shown, when the list opens, then they are at the bottom, marked new, scrolled into view; after leaving and reopening, or picking a sort order, they are in sorted order. Same for bookmarks added with +. Check: `NewBookmarksTest`, `BookmarkOrderTest` and device.

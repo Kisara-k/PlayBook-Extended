@@ -17,8 +17,6 @@ import kotlinx.coroutines.MainScope
 import kotlinx.coroutines.launch
 import voice.common.BookId
 import voice.common.constants.MINI_PLAYER_PLAYER
-import voice.common.constants.SORTING_BOOKMARK_NAME
-import voice.common.constants.SORTING_BOOKMARK_TIME
 import voice.common.formatTimeFraction
 import voice.common.navigation.Navigator
 import voice.common.pref.CurrentBook
@@ -26,6 +24,7 @@ import voice.common.pref.PrefKeys
 import voice.data.Bookmark
 import voice.data.Chapter
 import voice.data.markForPosition
+import voice.data.repo.NewBookmarks
 import voice.data.repo.BookRepository
 import voice.data.repo.BookmarkRepo
 import voice.playback.PlayerController
@@ -45,6 +44,7 @@ class BookmarkViewModel
   private val currentBook: DataStore<BookId?>,
   private val repo: BookRepository,
   private val bookmarkRepo: BookmarkRepo,
+  newBookmarks: NewBookmarks,
   private val playStateManager: PlayStateManager,
   private val playerController: PlayerController,
   private val navigator: Navigator,
@@ -70,16 +70,18 @@ class BookmarkViewModel
   // Compose state, so the sort menu redraws even when re-sorting leaves the list unchanged.
   private var sorting by mutableStateOf(sortingBookmarkPref.value)
 
+  // Added since the list opened (here or from the player); shown at the bottom until it is re-sorted.
+  // Taken once per screen, so a rotation keeps them and the next visit shows them sorted.
+  private var newIds by mutableStateOf(newBookmarks.take(bookId).toList())
+
   private var shouldScrollTo by mutableStateOf<Bookmark.Id?>(null)
   private var dialogViewState: BookmarkDialogViewState by mutableStateOf(BookmarkDialogViewState.None)
 
   @Composable
   fun viewState(): BookmarkViewState {
     LaunchedEffect(bookId) {
-      val book = repo.get(bookId)
-      if (book != null) {
-        chapters = book.chapters
-        bookmarks = bookmarkRepo.bookmarks(book.content).sorted(sorting)
+      if (load()) {
+        shouldScrollTo = bookmarks.firstOrNull { it.id in newIds }?.id
       }
     }
     val paddings by remember { paddingPref.flow }.collectAsState(initial = "0;0;0;0")
@@ -129,6 +131,7 @@ class BookmarkViewModel
           subtitle = formatTimeFraction(bookmark.time),
           id = bookmark.id,
           showSleepIcon = bookmark.setBySleepTimer,
+          isNew = bookmark.id in newIds,
           chapterNumber = "$currentChapterNumber/$chaptersSize",
           date = date,
           useGestures = useGestures,
@@ -174,10 +177,12 @@ class BookmarkViewModel
   ) {
     scope.launch {
       bookmarks.find { it.id == id }?.let {
-        val withNewTitle = it.copy(
-          title = newTitle,
-          setBySleepTimer = false,
-        )
+        // an empty name goes back to the default one
+        val withNewTitle = if (newTitle.isBlank()) {
+          it.copy(title = null)
+        } else {
+          it.copy(title = newTitle.trim(), setBySleepTimer = false)
+        }
         bookmarkRepo.addBookmark(withNewTitle)
         val index = bookmarks.indexOfFirst { bookmarkId -> bookmarkId.id == id }
         bookmarks = bookmarks.toMutableList().apply {
@@ -187,16 +192,18 @@ class BookmarkViewModel
     }
   }
 
-  fun addBookmark(name: String) {
+  /** Adds an untitled bookmark at the live position; hold it to name it. */
+  fun addBookmark() {
     scope.launch {
       val book = playerController.withLivePosition(repo.get(bookId) ?: return@launch)
       val newBookmark = bookmarkRepo.addBookmarkAtBookPosition(
         book = book,
-        title = name,
+        title = null,
         setBySleepTimer = false,
       )
       chapters = book.chapters
-      bookmarks = (bookmarks + newBookmark).sorted(sorting)
+      newIds = newIds + newBookmark.id
+      bookmarks = (bookmarks + newBookmark).sorted()
       shouldScrollTo = newBookmark.id
     }
   }
@@ -204,22 +211,24 @@ class BookmarkViewModel
   fun sortBookmarks(sorting: Int) {
     sortingBookmarkPref.value = sorting
     this.sorting = sorting
-    bookmarks = bookmarks.sorted(sorting)
+    newIds = emptyList()
+    bookmarks = bookmarks.sorted()
     shouldScrollTo = bookmarks.firstOrNull()?.id
   }
 
-  private fun List<Bookmark>.sorted(sorting: Int): List<Bookmark> {
-    val byPosition = compareBy<Bookmark>({ bookmark -> chapters.indexOfFirst { it.id == bookmark.chapterId } }, { it.time })
-    return when (sorting) {
-      SORTING_BOOKMARK_TIME -> sortedWith(byPosition)
-      // by the name the list shows: untitled bookmarks show their chapter's name
-      SORTING_BOOKMARK_NAME -> sortedWith(compareBy<Bookmark> { shownName(it)?.lowercase() }.then(byPosition))
-      else -> sortedByDescending { it.addedAt }
-    }
+  /** Reads the bookmarks again, after an import. */
+  fun reload() {
+    scope.launch { load() }
   }
 
-  private fun shownName(bookmark: Bookmark): String? = bookmark.title?.takeUnless { it.isEmpty() }
-    ?: chapters.find { it.id == bookmark.chapterId }?.markForPosition(bookmark.time)?.name
+  private suspend fun load(): Boolean {
+    val book = repo.get(bookId) ?: return false
+    chapters = book.chapters
+    bookmarks = bookmarkRepo.bookmarks(book.content).sorted()
+    return true
+  }
+
+  private fun List<Bookmark>.sorted(): List<Bookmark> = orderBookmarks(this, chapters, sorting, newIds)
 
   fun onScrollConfirm() {
     shouldScrollTo = null
@@ -229,13 +238,13 @@ class BookmarkViewModel
     dialogViewState = BookmarkDialogViewState.None
   }
 
-  fun onAddClick() {
-    dialogViewState = BookmarkDialogViewState.AddBookmark
-  }
-
   fun onEditClick(id: Bookmark.Id) {
     val bookmark = bookmarks.find { it.id == id } ?: return
-    dialogViewState = BookmarkDialogViewState.EditBookmark(id, bookmark.title)
+    dialogViewState = BookmarkDialogViewState.EditBookmark(
+      id = id,
+      title = bookmark.title,
+      defaultName = defaultName(bookmark, chapters),
+    )
   }
 
   fun closeScreen() {

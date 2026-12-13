@@ -17,6 +17,7 @@ import voice.common.DispatcherProvider
 import voice.common.navigation.Destination
 import voice.common.navigation.Navigator
 import voice.data.repo.BookmarkRepo
+import voice.data.repo.NewBookmarks
 import voice.data.Book
 import voice.data.BookContent
 import voice.data.Bookmark
@@ -73,6 +74,7 @@ class BookPlayViewModelTest {
       title = null,
     )
   }
+  private val newBookmarks = NewBookmarks()
   private val viewModel = BookPlayViewModel(
     bookRepository = mockk {
       coEvery { get(book.id) } returns book
@@ -88,6 +90,7 @@ class BookPlayViewModelTest {
     currentBookId = mockk(),
     navigator = navigator,
     bookmarkRepository = bookmarkRepository,
+    newBookmarks = newBookmarks,
     volumeGainFormatter = mockk(),
     batteryOptimization = mockk(),
     sleepTimePref = sleepTimerPref,
@@ -170,6 +173,8 @@ class BookPlayViewModelTest {
       bookmarkRepository.addBookmarkAtBookPosition(book, null, false)
     }
     verify(exactly = 0) { navigator.goTo(any()) }
+    newBookmarks.take(book.id).size shouldBe 1
+    newBookmarks.take(book.id).size shouldBe 0
   }
 
   @Test

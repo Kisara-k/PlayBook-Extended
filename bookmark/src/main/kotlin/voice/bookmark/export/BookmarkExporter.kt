@@ -17,6 +17,7 @@ import java.time.ZoneId
 @ContributesTo(AppScope::class)
 interface BookmarkExportComponent {
   val bookmarkExporter: BookmarkExporter
+  val bookmarkImporter: BookmarkImporter
 }
 
 class BookmarkExporter

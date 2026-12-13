@@ -1,7 +1,7 @@
 package voice.bookmark
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -22,8 +22,8 @@ import androidx.compose.material.icons.filled.Add
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.rounded.ArrowBackIosNew
-import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.FileDownload
+import androidx.compose.material.icons.rounded.FileUpload
 import androidx.compose.material.icons.rounded.MoreTime
 import androidx.compose.material.icons.rounded.SortByAlpha
 import androidx.compose.material3.DropdownMenu
@@ -62,9 +62,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import dev.zacsweers.metro.ContributesTo
-import voice.bookmark.dialogs.AddBookmarkDialog
 import voice.bookmark.dialogs.EditBookmarkDialog
 import voice.bookmark.export.rememberBookmarkExport
+import voice.bookmark.export.rememberBookmarkImport
 import voice.common.AppScope
 import voice.common.BookId
 import voice.common.compose.rememberScoped
@@ -93,16 +93,16 @@ fun BookmarkScreen(bookId: BookId) {
   BookmarkScreen(
     viewState = viewState,
     onClose = viewModel::closeScreen,
-    onAdd = viewModel::onAddClick,
+    onAdd = viewModel::addBookmark,
     onDelete = viewModel::deleteBookmark,
     onEdit = viewModel::onEditClick,
     onScrollConfirm = viewModel::onScrollConfirm,
     onClick = viewModel::selectBookmark,
-    onNewBookmarkNameChoose = viewModel::addBookmark,
     onCloseDialog = viewModel::closeDialog,
     onEditBookmark = viewModel::editBookmark,
     onSortBookmarks = viewModel::sortBookmarks,
     onExport = rememberBookmarkExport(bookId),
+    onImport = rememberBookmarkImport(bookId, onImported = viewModel::reload),
   )
 }
 
@@ -116,10 +116,10 @@ internal fun BookmarkScreen(
   onScrollConfirm: () -> Unit,
   onClick: (Bookmark.Id) -> Unit,
   onCloseDialog: () -> Unit,
-  onNewBookmarkNameChoose: (String) -> Unit,
   onEditBookmark: (Bookmark.Id, String) -> Unit,
   onSortBookmarks: (Int) -> Unit,
   onExport: () -> Unit,
+  onImport: () -> Unit,
   modifier: Modifier = Modifier,
 ) {
   val snackbarHostState = remember { SnackbarHostState() }
@@ -148,6 +148,12 @@ internal fun BookmarkScreen(
           }
         },
         actions = {
+          IconButton(onClick = onImport) {
+            Icon(
+              imageVector = Icons.Rounded.FileUpload,
+              contentDescription = stringResource(id = StringsR.string.bookmark_import),
+            )
+          }
           if (viewState.bookmarks.isNotEmpty()) {
             IconButton(onClick = onExport) {
               Icon(
@@ -303,12 +309,6 @@ internal fun BookmarkScreen(
   }
 
   when (viewState.dialogViewState) {
-    BookmarkDialogViewState.AddBookmark -> {
-      AddBookmarkDialog(
-        onDismissRequest = onCloseDialog,
-        onBookmarkNameChoose = onNewBookmarkNameChoose,
-      )
-    }
     BookmarkDialogViewState.None -> {
     }
     is BookmarkDialogViewState.EditBookmark -> {
@@ -317,6 +317,7 @@ internal fun BookmarkScreen(
         onEditBookmark = onEditBookmark,
         bookmarkId = viewState.dialogViewState.id,
         initialTitle = viewState.dialogViewState.title ?: "",
+        defaultName = viewState.dialogViewState.defaultName,
       )
     }
   }
@@ -332,19 +333,16 @@ internal fun BookmarkItem(
 ) {
   var expanded by remember { mutableStateOf(false) }
   val haptic = LocalHapticFeedback.current
+  // Only a swipe to the right deletes: a swipe to the left is too easily a back gesture.
   val swipeToDismissState = rememberSwipeToDismissBoxState(
     confirmValueChange = {
       when (it) {
         SwipeToDismissBoxValue.StartToEnd -> {
-          onEdit(bookmark.id)
-          if (bookmark.useHapticFeedback) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-          false
-        }
-        SwipeToDismissBoxValue.EndToStart -> {
           onDelete(bookmark.id)
           if (bookmark.useHapticFeedback) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
           true
         }
+        SwipeToDismissBoxValue.EndToStart,
         SwipeToDismissBoxValue.Settled,
           -> false
       }
@@ -356,15 +354,19 @@ internal fun BookmarkItem(
     state = swipeToDismissState,
     backgroundContent = { SwipeToDismissBackground(swipeToDismissState)},
     enableDismissFromStartToEnd = bookmark.useGestures,
-    enableDismissFromEndToStart = bookmark.useGestures,
+    enableDismissFromEndToStart = false,
     content = {
       Row(
         modifier = Modifier
           .fillMaxWidth()
           .background(color = MaterialTheme.colorScheme.surface)
-          .clickable {
-            onClick(bookmark.id)
-          },
+          .combinedClickable(
+            onClick = { onClick(bookmark.id) },
+            onLongClick = {
+              if (bookmark.useHapticFeedback) haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+              onEdit(bookmark.id)
+            },
+          ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
@@ -411,10 +413,20 @@ internal fun BookmarkItem(
                 )
             }
             Spacer(modifier = Modifier.size(16.dp))
-            Text(
-              text = bookmark.date,
-              fontSize = 12.sp,
+            Row(verticalAlignment = Alignment.CenterVertically) {
+              if (bookmark.isNew) {
+                Text(
+                  modifier = Modifier.padding(end = 8.dp),
+                  text = stringResource(StringsR.string.bookmark_new),
+                  fontSize = 12.sp,
+                  color = MaterialTheme.colorScheme.primary,
+                )
+              }
+              Text(
+                text = bookmark.date,
+                fontSize = 12.sp,
               )
+            }
           }
         }
 
@@ -462,9 +474,10 @@ internal fun BookmarkItem(
 @Composable
 fun SwipeToDismissBackground(dismissState: SwipeToDismissBoxState) {
   val color = when (dismissState.dismissDirection) {
-    SwipeToDismissBoxValue.StartToEnd -> Color(0xFF0D81DE)
-    SwipeToDismissBoxValue.EndToStart -> Color(0xFFEB5545)
-    SwipeToDismissBoxValue.Settled -> Color.Transparent
+    SwipeToDismissBoxValue.StartToEnd -> Color(0xFFEB5545)
+    SwipeToDismissBoxValue.EndToStart,
+    SwipeToDismissBoxValue.Settled,
+      -> Color.Transparent
   }
   Box(
     modifier = Modifier
@@ -475,14 +488,6 @@ fun SwipeToDismissBackground(dismissState: SwipeToDismissBoxState) {
       modifier = Modifier
         .padding(start = 16.dp)
         .align(Alignment.CenterStart),
-      imageVector = Icons.Rounded.Edit,
-      contentDescription = stringResource(id = StringsR.string.popup_edit),
-      tint = Color.White,
-    )
-    Icon(
-      modifier = Modifier
-        .padding(end = 16.dp)
-        .align(Alignment.CenterEnd),
       imageVector = Icons.Outlined.Delete,
       contentDescription = stringResource(id = StringsR.string.delete),
       tint = Color.White,
@@ -499,6 +504,7 @@ private fun BookmarkItemPreview() {
       subtitle = "10:10:10 / 12:12:12",
       id = Bookmark.Id(UUID.randomUUID()),
       showSleepIcon = true,
+      isNew = true,
       chapterNumber = "2/5",
       date = "Just now",
       useGestures = true,

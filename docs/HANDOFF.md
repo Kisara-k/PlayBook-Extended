@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-13
 branch: main
-history: [2026-12-11-restart-version, 2026-12-12-bookmarks-use-live-position, 2026-12-12-bookmark-sort-menu-not-updating, 2026-12-13-desktop-version-approach]
+history: [2026-12-12-bookmarks-use-live-position, 2026-12-12-bookmark-sort-menu-not-updating, 2026-12-13-desktop-version-approach, 2026-12-13-bookmark-import-and-list-gestures]
 plan: docs/PLAN.md
 ---
 
@@ -23,12 +23,13 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [verified] The new scanner read tags and chapters from real MP3, M4A, OGG and Opus files, and covers from MP3 and M4A.
 - [verified] Minified release APK on an Android 16 emulator: onboarding, folder picking, scanning, chapters, playback across files and in the background, notification, bookmarks, both sleep timers, dark theme, cover cropping, rotation, widget, progress after a forced stop; no crashes.
 - [verified] Also there: bookmark export (one book as CSV, library as text), AMOLED black, restarting a finished book, marking a loaded book completed, repeat after a restart.
-- [unverified] On a device: quick bookmark tap and hold, compact chapter list, bookmark sort menu, tenths in the bookmark list (SPEC AC9 to AC12).
+- [verified] Emulator (release APK): bookmark import from a book's list and from Settings, re-import adds nothing, result dialog; + adds without a dialog, hold renames (empty box with the chapter name as hint), empty rename restores the default, swipe left does nothing, swipe right deletes; new bookmarks at the bottom marked New, cleared by a sort or reopening or a restart (AC13 to AC15, most of AC16).
+- [unverified] On a device: quick bookmark tap and hold, compact chapter list, bookmark sort menu, tenths in the bookmark list, and AC13 to AC16 (SPEC AC9 to AC16).
+- [unknown] Once on the emulator, the first quick bookmark after install was not marked New; not reproduced in four later runs (history 2026-12-13-bookmark-import-and-list-gestures).
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
-- Assessed a desktop version; proposal (shared KMP core, libVLC desktop playback) in history record 2026-12-13-desktop-version-approach. No code changed.
-- Tap on the bookmark button adds a bookmark, hold opens the list; bookmarks use the live player position with milliseconds, shown to a tenth and exported to the millisecond; compact chapter list; bookmark sort menu updates at once.
+- Bookmark import (text and CSV exports, matched by title, duplicates merged) from the bookmark list and Settings; bookmark list gestures and new-bookmark placement (SPEC R11 to R13). Decisions in history record 2026-12-13-bookmark-import-and-list-gestures.
 
 ## In progress
 - Nothing.
@@ -37,7 +38,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - Branch `main`, tracking `origin/main` on the public fork. Local tag `backup/pre-1.0.0` holds the history before its rewrite; do not push it.
 
 ## Next steps
-1. Check SPEC AC9 to AC12 on the device, then PLAN.md T1.
+1. Check SPEC AC9 to AC16 on the device (PLAN.md T2), then PLAN.md T1.
 2. Ask the owner whether the known issues in PLAN.md matter.
 3. If the owner approves the desktop proposal: plan it (feature-planning), starting with the desktop playback spike.
 
