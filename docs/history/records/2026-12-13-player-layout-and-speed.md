@@ -25,3 +25,6 @@ and the speed dialog's preset buttons read "1,0x" (hardcoded commas from upstrea
 - `MySlider` never draws step ticks (`drawTick` is a no-op); steps still snap.
 - Speeds use `speedFormat` (`DecimalFormat` with `Locale.ROOT` symbols) in the dialog, the bottom
   bar and the remaining time, and the preset buttons read 1.0x, 1.5x, 2.0x.
+- The repeat button uses the Material icons `Repeat`, `RepeatOn` (all) and `RepeatOneOn` (one), as
+  Media3's own repeat button does; the upstream drawables were wide ovals. A redrawn round version was
+  rejected by the owner as looking like a plain circle.

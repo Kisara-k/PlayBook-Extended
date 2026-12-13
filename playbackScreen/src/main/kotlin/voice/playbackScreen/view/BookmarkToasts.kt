@@ -6,7 +6,6 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.core.MutableTransitionState
 import androidx.compose.animation.shrinkVertically
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -38,7 +37,7 @@ import voice.strings.R as StringsR
 private const val TOAST_MILLIS = 4000L
 
 /** How far the toast is tinted from the screen background toward the text color. */
-private const val TOAST_TINT = 0.08f
+private const val TOAST_TINT = 0.1f
 
 /** Older toasts give way beyond this many. */
 private const val MAX_TOASTS = 4
@@ -110,7 +109,7 @@ private fun BookmarkToast(
   onClick: () -> Unit,
 ) {
   // A shade off the screen background, rather than a snackbar's inverted colors, so it sits close to
-  // the app's own background in the light, dark and AMOLED themes; the border sets it apart.
+  // the app's own background in the light, dark and AMOLED themes. No border: the tint sets it apart.
   val colors = MaterialTheme.colorScheme
   Surface(
     modifier = Modifier
@@ -120,7 +119,6 @@ private fun BookmarkToast(
     shape = MaterialTheme.shapes.medium,
     color = lerp(colors.background, colors.onBackground, TOAST_TINT),
     contentColor = colors.onBackground,
-    border = BorderStroke(1.dp, colors.outlineVariant),
     shadowElevation = 3.dp,
   ) {
     val time = formatTimeFraction(bookmark.time)

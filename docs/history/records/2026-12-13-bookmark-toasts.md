@@ -23,11 +23,11 @@ the dark theme) and could not be tapped.
   (4 s, lengthened by the accessibility timeout setting); beyond four, the oldest give way.
 - Text "Bookmarked m:ss.t" (string `bookmark_added_at`). Tapping seeks to the bookmark and resumes
   playback if it was playing, as tapping it in the bookmark list does; the toast stays until its time.
-- Colors: the screen background tinted 8% toward the text color, with an `outlineVariant` border,
-  so the toast sits close to the app background in the light, dark and AMOLED themes. Derived rather
-  than `surfaceContainer*`, which the custom scheme leaves at Material defaults. First tried
-  `surfaceVariant`; the owner found it too far from the background and too tall (9 dp vertical
-  padding now, was 14).
+- Colors: the screen background tinted 10% toward the text color, no border, so the toast sits
+  close to the app background in the light, dark and AMOLED themes. Derived rather than
+  `surfaceContainer*`, which the custom scheme leaves at Material defaults. Tried first and
+  replaced at the owner's request: `surfaceVariant` (too far from the background, too tall at 14 dp
+  vertical padding, now 9), then an `outlineVariant` border (too distinct).
 - The tenth of a second is drawn at 40% alpha of the text color, by one shared helper used by the
   list and the toast. "Darker" is read as "less prominent": in the light theme it is lighter.
 - The bookmark effect is sent with `emit`, and the battery snackbar runs in its own coroutine, so

@@ -12,6 +12,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.BookmarkBorder
+import androidx.compose.material.icons.rounded.Repeat
+import androidx.compose.material.icons.rounded.RepeatOn
+import androidx.compose.material.icons.rounded.RepeatOneOn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
@@ -90,11 +93,12 @@ internal fun BookPlayBottomBar(
           .weight(1F)
       ) {
         val repeatMode = if (true) viewState.repeatModeBook else prefViewState.repeatMode
+        // the standard Material repeat icons; the filled "on" forms mark an active mode
         Icon(
-          painter = when (repeatMode) {
-            1 -> painterResource(id = voice.common.R.drawable.ic_repeat_one)
-            2 -> painterResource(id = voice.common.R.drawable.ic_repeat_all)
-            else -> painterResource(id = voice.common.R.drawable.ic_repeat_off)
+          imageVector = when (repeatMode) {
+            1 -> Icons.Rounded.RepeatOneOn
+            2 -> Icons.Rounded.RepeatOn
+            else -> Icons.Rounded.Repeat
           },
           contentDescription = stringResource(id = voice.common.R.string.repeat),
         )
