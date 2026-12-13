@@ -1,7 +1,7 @@
 ---
 updated: 2026-12-13
 branch: main
-history: [2026-12-13-desktop-version-approach, 2026-12-13-bookmark-import-and-list-gestures, 2026-12-13-bookmark-toasts]
+history: [2026-12-13-bookmark-import-and-list-gestures, 2026-12-13-bookmark-toasts, 2026-12-13-player-layout-and-speed]
 plan: docs/PLAN.md
 ---
 
@@ -29,6 +29,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - [unverified] Audible sound, Bluetooth, Android Auto, shake to reset, color picker, migration of an old library, real audiobooks, and any physical phone.
 
 ## Done since last handoff
+- Player: larger portrait cover, speed slider without dots, speeds with a dot (SPEC R15, AC18), emulator-checked.
 - Bookmark toasts in the player (SPEC R14, AC17); decisions in history record 2026-12-13-bookmark-toasts.
 - Bookmark import (text and CSV exports, matched by title, duplicates merged) from the bookmark list and Settings; its result lists unmatched books and bookmarks that do not fit their matched book (emulator-checked); bookmark list gestures and new-bookmark placement (SPEC R11 to R13). Decisions in history record 2026-12-13-bookmark-import-and-list-gestures.
 
@@ -39,7 +40,7 @@ Deliver what [SPEC.md](SPEC.md) specifies. Next: checkpoint C1 in [PLAN.md](PLAN
 - Branch `main`, tracking `origin/main` on the public fork. Local tag `backup/pre-1.0.0` holds the history before its rewrite; do not push it.
 
 ## Next steps
-1. Check SPEC AC9 to AC17 on the device (PLAN.md T2), then PLAN.md T1.
+1. Check SPEC AC9 to AC18 on the device (PLAN.md T2), then PLAN.md T1.
 2. Ask the owner whether the known issues in PLAN.md matter.
 3. If the owner approves the desktop proposal: plan it (feature-planning), starting with the desktop playback spike.
 

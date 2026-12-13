@@ -1,5 +1,6 @@
 package voice.playbackScreen.view
 
+import voice.playbackScreen.speedFormat
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsDraggedAsState
@@ -29,7 +30,6 @@ import voice.common.compose.MySlider
 import voice.common.formatTime
 import voice.common.formatTimeMinutes
 import voice.playbackScreen.BookPlayViewState
-import java.text.DecimalFormat
 import kotlin.time.Duration
 
 @Composable
@@ -97,7 +97,7 @@ internal fun SliderRow(
       Spacer(modifier = Modifier.weight(1f))
       val playbackSpeed = viewState.playbackSpeed
       val remainingTime = (viewState.remainingTimeInMs / playbackSpeed).toLong()
-      var textSpeed = DecimalFormat("0.00").format(playbackSpeed)
+      var textSpeed = speedFormat("0.00").format(playbackSpeed)
       if (textSpeed[3].toString() == "0") textSpeed = textSpeed.removeRange(3..3)
       val remainingText = if (playbackSpeed == 1.0.toFloat()) stringResource(id = R.string.left, formatTimeMinutes(LocalContext.current, remainingTime))
                   else stringResource(id = R.string.left, formatTimeMinutes(LocalContext.current, remainingTime)) + " (x$textSpeed)"

@@ -27,8 +27,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import voice.playbackScreen.BookPlayViewState
 import voice.playbackScreen.PrefViewState
+import voice.playbackScreen.speedFormat
 import voice.strings.R
-import java.text.DecimalFormat
 import kotlin.time.Duration
 
 @Composable
@@ -68,7 +68,7 @@ internal fun BookPlayBottomBar(
         modifier = Modifier
           .weight(1F)
       ) {
-        var textSpeed = DecimalFormat("0.00x").format(viewState.playbackSpeed)
+        var textSpeed = speedFormat("0.00x").format(viewState.playbackSpeed)
         if (textSpeed[3].toString() == "0") textSpeed = textSpeed.removeRange(3..3)
         //else if (textSpeed[3].toString() != "0") textSpeed = textSpeed.removeSuffix("x")
         Text(

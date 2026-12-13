@@ -26,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import voice.common.compose.MySlider
-import java.text.DecimalFormat
 import voice.strings.R as StringsR
 
 @Composable
@@ -34,7 +33,7 @@ internal fun SpeedDialog(
   dialogState: BookPlayDialogViewState.SpeedDialog,
   viewModel: BookPlayViewModel,
 ) {
-  val speedFormatter = remember { DecimalFormat("0.00 x") }
+  val speedFormatter = remember { speedFormat("0.00 x") }
 
   AlertDialog(
     onDismissRequest = { viewModel.dismissDialog() },
@@ -84,7 +83,7 @@ internal fun SpeedDialog(
             onClick = { viewModel.onPlaybackSpeedChanged(1.0F) },
             contentPadding = PaddingValues(0.dp)
           ){
-            Text("1,0x")
+            Text("1.0x")
           }
           Spacer(modifier = Modifier.size(3.dp))
           Button(
@@ -92,7 +91,7 @@ internal fun SpeedDialog(
             onClick = { viewModel.onPlaybackSpeedChanged(1.5F) },
             contentPadding = PaddingValues(0.dp)
           ){
-            Text("1,5x")
+            Text("1.5x")
           }
           Spacer(modifier = Modifier.size(3.dp))
           Button(
@@ -100,7 +99,7 @@ internal fun SpeedDialog(
             onClick = { viewModel.onPlaybackSpeedChanged(2.0F) },
             contentPadding = PaddingValues(0.dp)
           ){
-            Text("2,0x")
+            Text("2.0x")
           }
           IconButton(
             modifier = Modifier.weight(1f),

@@ -29,6 +29,9 @@ import voice.playbackScreen.BookPlayViewState
 import voice.playbackScreen.PrefViewState
 import kotlin.time.Duration
 
+/** Share of the portrait player's height for the cover, against 1 for the controls. */
+private const val COVER_WEIGHT = 1.1F
+
 @Composable
 internal fun BookPlayContent(
   contentPadding: PaddingValues,
@@ -271,11 +274,13 @@ internal fun BookPlayContent(
     Column(
       modifier = Modifier.padding(contentPadding),
       horizontalAlignment = Alignment.CenterHorizontally) {
+      // The cover takes a little more than half the height, so on a typical phone it fills the width
+      // up to its margins and the controls below sit closer together.
       if (!isSmallScreen) Row(
         modifier = Modifier
           .fillMaxWidth()
-          .weight(1F)
-          .padding(start = 16.dp, end = 16.dp, top = 16.dp, bottom = 8.dp),
+          .weight(COVER_WEIGHT)
+          .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
       ) {

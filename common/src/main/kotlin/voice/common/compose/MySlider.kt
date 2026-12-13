@@ -101,6 +101,8 @@ fun MySlider(
         modifier = Modifier.height(4.dp),
         thumbTrackGapSize = 0.dp,
         drawStopIndicator = null,
+        // no step dots on the track (the speed slider has dozens of steps)
+        drawTick = { _, _ -> },
       )
     },
   )
