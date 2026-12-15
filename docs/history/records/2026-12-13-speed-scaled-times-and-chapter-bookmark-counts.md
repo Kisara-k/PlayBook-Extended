@@ -32,3 +32,6 @@ and the sleep timer button where the speed button was.
 - The count sits in a 20 dp slot replacing the row's 16 dp start padding (names lose about 6 dp),
   faded with the same alpha as a bookmark's tenths (`FRACTION_ALPHA`, now public); rows without
   bookmarks show nothing.
+- Who chose what: the owner asked for speed-scaled times; keeping bookmark positions and the dialogs
+  in audio time, and how counts are shown, were the agent's choices.
+

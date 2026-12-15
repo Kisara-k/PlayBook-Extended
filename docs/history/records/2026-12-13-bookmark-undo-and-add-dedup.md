@@ -32,6 +32,8 @@ bookmarked (for example while paused) created identical bookmarks.
   taps cannot both miss each other.
 - A tap that finds an existing bookmark shows "Already bookmarked" with no Undo, since undoing would
   delete a bookmark the tap did not make. The bookmark list's + scrolls to the existing one.
+- Who chose what: the owner chose Undo and deduplication on add; the 100 ms window and the details of
+  the duplicate rule were the agent's, which the owner left open ("as appropriate").
 
 ## Rejected
 - Changing the import window to a tenth of a second: exports round positions, and re-imports
