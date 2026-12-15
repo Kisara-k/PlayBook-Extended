@@ -5,6 +5,7 @@ date: 2026-12-13
 kind: decision
 summary: Portrait cover gets 1.1 of the height against 1 for the controls and 24 dp margins; slider ticks hidden; speeds formatted with Locale.ROOT.
 tags: [player, ui, layout]
+decided-by: agent
 supersedes: []
 related: [2026-12-13-bookmark-toasts]
 commits: []
@@ -16,6 +17,7 @@ commits: []
 The owner compared the player with a screenshot of another build: there the cover filled more of the
 width and the controls sat closer together. The speed slider (0.05 steps) drew dozens of tick dots,
 and the speed dialog's preset buttons read "1,0x" (hardcoded commas from upstream).
+On the layout they wrote "But not exactly that. Use your discretion."
 
 ## Decision
 - Portrait player: the cover row has weight 1.1 against 1 for the controls, with 24 dp side and 8 dp

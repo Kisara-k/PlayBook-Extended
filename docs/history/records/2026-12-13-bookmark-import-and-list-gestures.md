@@ -5,6 +5,7 @@ date: 2026-12-13
 kind: decision
 summary: Import reads our own text and CSV exports, matches books by normalized title and merges by position within 2 s; swipe right deletes, hold renames, new bookmarks sit at the bottom until re-sort or reopen.
 tags: [bookmarks, import, ui]
+decided-by: agent
 supersedes: []
 related: [2026-12-12-bookmarks-use-live-position, 2026-12-12-bookmark-sort-menu-not-updating]
 commits: []
@@ -13,8 +14,8 @@ commits: []
 # Bookmark import, duplicate rules and list gestures
 
 ## Context
-The owner asked for bookmark import that matches books by title and does not duplicate bookmarks on
-a repeated import, plus list changes: + adds without a dialog, hold renames, swipe right deletes
+The owner asked for bookmark import that does not duplicate bookmarks on a repeated import (matching
+by title was their suggestion, left to the agent), plus list changes: + adds without a dialog, hold renames, swipe right deletes
 (a left swipe was deleting bookmarks during the back gesture), and new bookmarks shown at the bottom.
 
 ## Decisions
@@ -45,6 +46,8 @@ a repeated import, plus list changes: + adds without a dialog, hold renames, swi
   after the app was closed, per the owner's request.
 - **Gestures**: swipe right deletes, swipe left does nothing (renaming moved to hold and the row
   menu). An empty rename restores the default (chapter) name.
+
+Correction (2026-12-16): matching by title was the owner's suggestion, not their decision.
 
 ## Verification
 On the emulator, the first quick bookmark after install once appeared without the "New" mark. It did

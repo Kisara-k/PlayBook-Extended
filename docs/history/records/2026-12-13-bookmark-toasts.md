@@ -5,6 +5,8 @@ date: 2026-12-13
 kind: decision
 summary: The player's "Bookmark added" snackbar became a themed toast per bookmark with its position, tap to go there; faded tenths shared with the list.
 tags: [bookmarks, ui, player]
+decided-by: owner
+owner-words: "It should show for as many bookmarks that are added individually, and also it should match the light or dark theme appropriately." (2026-12-13)
 supersedes: []
 related: [2026-12-12-bookmarks-use-live-position, 2026-12-13-bookmark-import-and-list-gestures]
 commits: []

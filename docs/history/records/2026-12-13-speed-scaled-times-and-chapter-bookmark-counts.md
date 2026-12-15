@@ -5,6 +5,8 @@ date: 2026-12-13
 kind: decision
 summary: Listening times divide by the book's speed (positions stay in audio time); chapter list shows per-chapter bookmark counts in the start margin; sleep and speed buttons swapped.
 tags: [player, ui, bookmarks, speed]
+decided-by: owner
+owner-words: "to match the time when playback speed is applied (to be based on that speed)" (2026-12-13)
 supersedes: []
 related: [2026-12-13-player-layout-and-speed, 2026-12-13-bookmark-toasts]
 commits: []
