@@ -5,6 +5,7 @@ date: 2026-12-10
 kind: decision
 summary: Gradle 9.9, JDK 25, Kotlin 2.5; Metro, Media3 scanner, Navigation3 and Coil 3 replace retired libraries; billing removed; own application id.
 tags: [build, dependencies, edition]
+decided-by: agent
 ---
 
 # Migrate the toolchain and retired libraries
@@ -12,6 +13,7 @@ tags: [build, dependencies, edition]
 ## Context
 4.1.1 could not be built: ffmpeg-kit-audio 6.0-2 and the RuStore billing 5.1.1 artifacts return 404.
 The owner asked to migrate first, then build the full edition.
+Their note on frameworks left the choice open: "If appropriate, you may migrate to better frameworks".
 
 ## Decision
 Take the versions upstream Voice 26.12.4 ships together, and its replacements where the code matches:

@@ -5,6 +5,8 @@ date: 2026-12-13
 kind: decision
 summary: Toast gets an Undo text button (not X or trash); adding a bookmark within 100 ms of one in the same chapter returns the existing one, using the import duplicate rule with its own window.
 tags: [bookmarks, player, ui]
+decided-by: owner
+owner-words: "So I think an undo would work best. And additionally, also do deduplication on bookmark creation" (2026-12-13)
 supersedes: []
 related: [2026-12-13-bookmark-toasts, 2026-12-13-bookmark-import-and-list-gestures]
 commits: []
@@ -30,6 +32,8 @@ bookmarked (for example while paused) created identical bookmarks.
   taps cannot both miss each other.
 - A tap that finds an existing bookmark shows "Already bookmarked" with no Undo, since undoing would
   delete a bookmark the tap did not make. The bookmark list's + scrolls to the existing one.
+- Who chose what: the owner chose Undo and deduplication on add; the 100 ms window and the details of
+  the duplicate rule were the agent's, which the owner left open ("as appropriate").
 
 ## Rejected
 - Changing the import window to a tenth of a second: exports round positions, and re-imports

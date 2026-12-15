@@ -5,12 +5,14 @@ date: 2026-12-10
 kind: decision
 summary: Build from published GPL source at tag 4.1.1 instead of decompiling; APK is the Lite build, full edition is a source switch.
 tags: [source, edition]
+decided-by: agent
 ---
 
 # Use upstream source, not decompiled APK
 
 ## Context
 The task was to turn `playbook-4-1-1.apk` into editable source. The APK is R8-minified.
+The owner left the route open: "if you are using it directly from the source without decompiling the APK".
 
 ## Decision
 Use https://github.com/Goodwy/PlayBook at tag `4.1.1` (commit 650cb7c) with its history. Build the

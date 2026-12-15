@@ -5,6 +5,7 @@ date: 2026-12-12
 kind: decision
 summary: Bookmarks read the position from the MediaController, to the millisecond; the list shows tenths and exports milliseconds.
 tags: [bookmarks, player]
+decided-by: agent
 supersedes: []
 related: []
 commits: []

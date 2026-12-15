@@ -5,6 +5,8 @@ date: 2026-12-13
 kind: decision
 summary: The add duplicate window drops from 100 ms to 0; only a bookmark at the exact same position (same name rule) is not added again.
 tags: [bookmarks]
+decided-by: owner
+owner-words: "then remove this handling only identical this time" (2026-12-13)
 supersedes: [2026-12-13-bookmark-undo-and-add-dedup]
 related: [2026-12-13-bookmark-import-and-list-gestures]
 commits: []
