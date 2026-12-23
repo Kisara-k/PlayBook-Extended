@@ -4,6 +4,7 @@ import androidx.compose.runtime.Immutable
 import voice.common.compose.ImmutableFile
 import voice.data.ChapterMark
 import voice.playback.misc.Decibel
+import voice.playback.player.BookVideo
 import voice.sleepTimer.SleepTimerViewState
 import kotlin.time.Duration
 
@@ -19,6 +20,8 @@ data class BookPlayViewState(
   val duration: Duration,
   val playing: Boolean,
   val cover: ImmutableFile?,
+  // shown instead of the cover
+  val video: BookVideo? = null,
   val skipSilence: Boolean,
   // PlayBooks
   val showChapterNumbers: Boolean,

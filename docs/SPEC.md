@@ -1,6 +1,6 @@
 ---
 status: draft
-updated: 2026-12-13
+updated: 2026-12-23
 ---
 
 # Specification: playbook-app
@@ -32,6 +32,7 @@ changed from source to fix bugs and add features.
 - R15 (P3): In the portrait player the cover must take most of the width on a typical phone. Playback speeds must use a dot as the decimal separator in every locale, and the speed slider must show no step marks.
 - R16 (P2): Times shown for listening must be scaled by the book's playback speed: the player's chapter position and length, the chapter list's lengths, its remaining and total book time, and the library's remaining time. Seeking and bookmark positions stay in audio time. The chapter list must show how many bookmarks each chapter holds, faded like a bookmark's tenths, without narrowing the chapter names noticeably. In the player's bottom bar the sleep timer comes first and the speed third.
 - R17 (P2): Adding a bookmark in the app (player button, bookmark list +, sleep timer) must not create a duplicate: a bookmark at exactly the position of one already in that chapter, by the same rule import uses for names, is not added again; one even a millisecond away is added. The player's toast for a bookmark it added must offer Undo, which deletes that bookmark and closes the toast; a tap that found one already there says so and offers no Undo.
+- R18 (P2): Video files must be treated as audiobooks like audio files, with every player function (speed, seeking, chapters, bookmarks, sleep timer, background playback) unchanged. While a file with video is loaded, the player must show the video instead of the cover, at the top of the cover's space, in its own shape without black bars. A video the device cannot decode must play as sound with the cover.
 
 ## Constraints
 - GPL-3.0 (`LICENSE.md`): keep the license and notices; any copy given to others needs its source and a note that it was modified.
@@ -63,3 +64,4 @@ after the check has been run.
 - [x] AC18 (R15): Given a portrait phone (1080x2400), then the cover spans about 88% of the width with 24 dp margins; the speed dialog's slider has no dots and its buttons, the speed in the bar and the remaining time read 1.0x, 1.5x, 2.0x with dots. Check: emulator.
 - [x] AC19 (R16): Given a 3-minute book of three 1-minute chapters at 2.0x, then the player and the chapter list show each chapter as 0:30, the chapter list header reads remaining / 1:30, and the library halves the remaining time; given bookmarks in a chapter, then the chapter list shows their count in faded text in the start margin, updated when one is added from the player. Check: `FormatTimeKtTest`, `ChapterBookmarkCountsTest` and emulator.
 - [x] AC20 (R17): Given the player paused at a bookmarked position, when the bookmark button is tapped, then no bookmark is added and the toast reads "Already bookmarked" with no Undo; at a new position the toast has Undo, and tapping it closes the toast and the bookmark is gone from the list. A bookmark a millisecond from an existing one is added. Check: `BookmarkRepoTest`, `BookmarkDuplicatesTest`, `BookPlayViewModelTest` and emulator.
+- [x] AC21 (R18): Given a folder book of a wide MP4, a tall MP4 and an MP3, when it is opened, then the first frame shows before play, full width and top anchored; the tall one keeps its shape, and the MP3 shows the cover. At 2.0x picture and position agree within a second; sound goes on in the background, into the next file, and the picture is current on return. A video the device cannot decode plays with the cover. Check: `BookVideoTest`, `MediaAnalyzerTest` and emulator.

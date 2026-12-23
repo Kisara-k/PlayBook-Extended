@@ -6,6 +6,7 @@ import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.common.TrackSelectionParameters.AudioOffloadPreferences
 import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
@@ -23,7 +24,8 @@ import kotlinx.coroutines.launch
 import voice.playback.misc.VolumeGain
 import voice.playback.notification.MainActivityIntentProvider
 import voice.playback.player.DurationInconsistenciesUpdater
-import voice.playback.player.OnlyAudioRenderersFactory
+import voice.playback.player.AudioVideoRenderersFactory
+import voice.playback.player.VideoErrorFallback
 import voice.playback.player.VoicePlayer
 import voice.playback.player.onAudioSessionIdChanged
 import voice.playback.player.onPlaybackSuppressionReasonChanged
@@ -54,12 +56,13 @@ object PlaybackModule {
   @PlaybackScope
   fun player(
     context: Context,
-    onlyAudioRenderersFactory: OnlyAudioRenderersFactory,
+    renderersFactory: AudioVideoRenderersFactory,
     mediaSourceFactory: MediaSource.Factory,
     playStateDelegatingListener: PlayStateDelegatingListener,
     positionUpdater: PositionUpdater,
     volumeGain: VolumeGain,
     durationInconsistenciesUpdater: DurationInconsistenciesUpdater,
+    videoErrorFallback: VideoErrorFallback,
   ): Player {
     val audioAttributes = AudioAttributes.Builder()
       .setContentType(C.AUDIO_CONTENT_TYPE_SPEECH)
@@ -72,20 +75,27 @@ object PlaybackModule {
         .setIsSpeedChangeSupportRequired(true)
         .build()
 
-    return ExoPlayer.Builder(context, onlyAudioRenderersFactory, mediaSourceFactory)
+    return ExoPlayer.Builder(context, renderersFactory, mediaSourceFactory)
       .setAudioAttributes(audioAttributes, true)
       .setHandleAudioBecomingNoisy(true)
       .setWakeMode(C.WAKE_MODE_LOCAL)
+      // keeps the last video keyframe, so turning the video on does not interrupt the sound
+      .setLoadControl(DefaultLoadControl.Builder().setBackBuffer(0, true).build())
       .build()
       .also { player ->
         playStateDelegatingListener.attachTo(player)
         positionUpdater.attachTo(player)
         durationInconsistenciesUpdater.attachTo(player)
+        videoErrorFallback.attachTo(player)
         player.onAudioSessionIdChanged {
           volumeGain.audioSessionId = it
         }
         player.trackSelectionParameters =
-          player.trackSelectionParameters.buildUpon().setAudioOffloadPreferences(audioOffloadPreferences).build()
+          player.trackSelectionParameters.buildUpon()
+            .setAudioOffloadPreferences(audioOffloadPreferences)
+            // only the visible player screen turns video on, see PlayerController.video
+            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
+            .build()
         player.onPlaybackSuppressionReasonChanged {
           val currentPosition = player.currentPosition.takeUnless { it == C.TIME_UNSET }?.milliseconds ?: Duration.ZERO
           if (currentPosition > Duration.ZERO) {

@@ -43,4 +43,14 @@ internal class MediaAnalyzerTest {
       metadata.chapters,
     )
   }
+
+  @Test
+  fun videoFileChapters() {
+    val metadata = parse("video_with_chapters.mov")
+
+    assertEquals(
+      listOf(MarkData(startMs = 0L, name = "First"), MarkData(startMs = 2000L, name = "Second")),
+      metadata.chapters,
+    )
+  }
 }

@@ -25,12 +25,18 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import voice.playback.player.BookVideo
 import voice.playbackScreen.BookPlayViewState
 import voice.playbackScreen.PrefViewState
 import kotlin.time.Duration
 
 /** Share of the portrait player's height for the cover, against 1 for the controls. */
 private const val COVER_WEIGHT = 1.1F
+
+/** As large as fits in the video's own shape, so without bars, at the top of the space. */
+private fun Modifier.topAnchored(video: BookVideo): Modifier = this
+  .wrapContentSize(Alignment.TopCenter)
+  .aspectRatio(video.aspectRatio)
 
 @Composable
 internal fun BookPlayContent(
@@ -64,6 +70,7 @@ internal fun BookPlayContent(
   //val focusRequester = remember { FocusRequester() }
   val top = viewState.paddings.substringBefore(';').toInt()
   val bottom = viewState.paddings.substringAfter(';').substringBefore(';').toInt()
+  val video = viewState.video
   if (useLandscapeLayout) {
     if (isSmallScreen) { //trying to determine window mode or split-screen mode
       Column(
@@ -162,6 +169,8 @@ internal fun BookPlayContent(
         val padding = if (isNotLong) 24.dp else 0.dp
         CoverRow(
           cover = viewState.cover,
+          video = viewState.video,
+          playing = viewState.playing,
           onPlayClick = onPlayClick,
           onSkipToNext = onSkipToNext,
           onSkipToPrevious = onSkipToPrevious,
@@ -176,7 +185,9 @@ internal fun BookPlayContent(
             .fillMaxHeight()
             .weight(1F)
             .padding(start = 32.dp + padding, end = 12.dp, top = 16.dp + top.dp, bottom = 16.dp)
-            .aspectRatio(1f, !isNotLong),
+            .then(
+              if (video != null) Modifier.topAnchored(video) else Modifier.aspectRatio(1f, !isNotLong)
+            ),
         )
         Column(
           modifier = Modifier
@@ -280,7 +291,10 @@ internal fun BookPlayContent(
         modifier = Modifier
           .fillMaxWidth()
           .weight(COVER_WEIGHT)
-          .padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 8.dp),
+          // a video spans the whole width
+          .then(
+            if (video != null) Modifier else Modifier.padding(start = 24.dp, end = 24.dp, top = 8.dp, bottom = 8.dp)
+          ),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.Center,
       ) {
@@ -291,13 +305,22 @@ internal fun BookPlayContent(
           onCloseClick = onCloseClick,
           onCurrentChapterClick = onCurrentChapterClick,
           cover = viewState.cover,
+          video = viewState.video,
+          playing = viewState.playing,
           sleepTime = viewState.sleepTime,
           sleepEoc = viewState.sleepEoc,
           useGestures = viewState.useGestures,
           useHapticFeedback = viewState.useHapticFeedback,
-          modifier = Modifier
-            .wrapContentSize()
-            .aspectRatio(1f, true),
+          cornerRadius = if (video != null) 0.dp else 12.dp,
+          modifier = if (video != null) {
+            Modifier
+              .fillMaxSize()
+              .topAnchored(video)
+          } else {
+            Modifier
+              .wrapContentSize()
+              .aspectRatio(1f, true)
+          },
         )
       }
       Column(

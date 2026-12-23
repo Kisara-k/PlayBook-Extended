@@ -15,20 +15,25 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import voice.common.R
 import voice.common.compose.ImmutableFile
 import voice.common.formatTime
+import voice.playback.player.BookVideo
 import kotlin.time.Duration
 
 @Composable
 internal fun CoverRow(
   cover: ImmutableFile?,
+  video: BookVideo?,
+  playing: Boolean,
   sleepTime: Duration,
   sleepEoc: Boolean,
   useGestures: Boolean,
   useHapticFeedback: Boolean,
   showCloseButton: Boolean = false,
+  cornerRadius: Dp = 12.dp,
   onPlayClick: () -> Unit,
   onSkipToNext: () -> Unit,
   onSkipToPrevious: () -> Unit,
@@ -44,6 +49,9 @@ internal fun CoverRow(
       onDownSwipe = onCloseClick,
       onUpSwipe = onCurrentChapterClick,
       cover = cover,
+      video = video,
+      playing = playing,
+      cornerRadius = cornerRadius,
       useGestures = useGestures,
       useHapticFeedback = useHapticFeedback,
     )

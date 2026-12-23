@@ -15,4 +15,5 @@ dependencies {
   implementation(libs.datastore)
   implementation(libs.coil)
   implementation(libs.material)
+  implementation(libs.media3.session)
 }

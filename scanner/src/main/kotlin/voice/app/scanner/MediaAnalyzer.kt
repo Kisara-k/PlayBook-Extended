@@ -60,7 +60,7 @@ internal constructor(
 
     val fileType = FileTypes.inferFileTypeFromUri(file.uri)
     if (
-      fileType == FileTypes.MP4 || extension == "mp4" || extension == "m4a" || extension == "m4b"
+      fileType == FileTypes.MP4 || extension in setOf("mp4", "m4a", "m4b", "m4v", "mov")
     ) {
       parseMp4Chapters(file, builder)
     }

@@ -8,6 +8,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.datastore.core.DataStore
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import dev.zacsweers.metro.Assisted
 import dev.zacsweers.metro.AssistedFactory
 import dev.zacsweers.metro.AssistedInject
@@ -154,6 +155,8 @@ class BookPlayViewModel
       bookmarkRepository.bookmarksFlow(book.content)
     }.collectAsState(initial = emptyList())
 
+    val video by remember { player.video(bookId) }.collectAsStateWithLifecycle(initialValue = null)
+
     val currentMark = book.currentChapter.markForPosition(book.content.positionInChapter)
     val hasMoreThanOneChapter = book.chapters.sumOf { it.chapterMarks.count() } > 1
     val chapterMarks = book.chapters.flatMap {
@@ -171,6 +174,7 @@ class BookPlayViewModel
       duration = currentMark.durationMs.milliseconds,
       playedTime = (book.content.positionInChapter - currentMark.startMs).milliseconds,
       cover = if (book.content.useChapterCover && scanCoverChapter) book.currentChapter.cover?.let(::ImmutableFile) else book.content.cover?.let(::ImmutableFile),
+      video = video,
       skipSilence = book.content.skipSilence,
       showChapterNumbers = book.content.showChapterNumbers,
       useChapterCover = book.content.useChapterCover,

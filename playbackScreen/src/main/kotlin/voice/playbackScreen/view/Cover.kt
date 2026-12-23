@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import voice.common.R
 import voice.common.compose.ImmutableFile
+import voice.playback.player.BookVideo
 import kotlin.math.abs
 import voice.strings.R as StringsR
 
@@ -38,6 +39,8 @@ internal fun Cover(
   onDownSwipe: () -> Unit = {},
   onUpSwipe: () -> Unit = {},
   cover: ImmutableFile?,
+  video: BookVideo? = null,
+  playing: Boolean = false,
   cornerRadius: Dp = 12.dp,
   elevation: Dp = 16.dp,
   useGestures: Boolean = false,
@@ -46,7 +49,15 @@ internal fun Cover(
   var direction by remember { mutableIntStateOf(-1) }
   val layoutDirection = LocalLayoutDirection.current
   val isRtl = layoutDirection == LayoutDirection.Rtl
-  AsyncImage(
+  if (video != null) {
+    Video(
+      player = video.player,
+      playing = playing,
+      modifier = Modifier
+        .fillMaxSize()
+        .clip(RoundedCornerShape(cornerRadius)),
+    )
+  } else AsyncImage(
     modifier = Modifier
       .fillMaxSize()
       .shadow(

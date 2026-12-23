@@ -3,6 +3,7 @@ package voice.playback
 import android.content.ComponentName
 import android.content.Context
 import androidx.datastore.core.DataStore
+import androidx.media3.common.C
 import androidx.media3.common.Player
 import androidx.media3.session.MediaController
 import androidx.media3.session.SessionToken
@@ -10,19 +11,27 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.guava.asDeferred
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import voice.common.BookId
 import voice.common.pref.CurrentBook
 import voice.data.Book
 import voice.data.BookContent
 import voice.data.ChapterId
 import voice.data.repo.BookRepository
+import voice.data.toUri
 import voice.logging.core.Logger
 import voice.playback.misc.Decibel
+import voice.playback.player.BookVideo
+import voice.playback.player.bookVideo
 import voice.playback.session.CustomCommand
 import voice.playback.session.MediaId
 import voice.playback.session.MediaItemProvider
@@ -152,6 +161,64 @@ class PlayerController
     val (chapterId, position) = livePosition(book.id) ?: return book
     if (book.chapters.none { it.id == chapterId }) return book
     return book.copy(content = book.content.copy(currentChapter = chapterId, positionInChapter = position))
+  }
+
+  /**
+   * The video of [bookId]'s current file, or null while it has none. Video is only decoded while this
+   * is collected, so collect it only while the video can be seen.
+   */
+  fun video(bookId: BookId): Flow<BookVideo?> = callbackFlow {
+    // loading a book writes to the current book, so it has to be this one by then
+    currentBookId.data.first { it == bookId }
+    val controller = awaitConnect()
+    if (controller == null) {
+      close()
+      return@callbackFlow
+    }
+
+    fun update() {
+      when {
+        controller.currentBookId() != bookId -> trySend(null)
+        // not known yet, such as right after a jump to another file: keep showing what is shown
+        controller.currentTracks.isEmpty -> Unit
+        else -> trySend(controller.bookVideo())
+      }
+    }
+
+    val listener = object : Player.Listener {
+      override fun onEvents(player: Player, events: Player.Events) = update()
+    }
+    controller.addListener(listener)
+    controller.setVideoEnabled(true)
+    update()
+    if (controller.currentBookId() != bookId && isVideoFile(bookId)) {
+      // shows the picture before the first play; audio books are loaded by their first action
+      // the other book must not play on into this one, but a play already asked for this one stays
+      if (controller.currentBookId().let { it != null && it != bookId }) controller.pause()
+      maybePrepare(controller)
+    }
+    awaitClose {
+      controller.removeListener(listener)
+      controller.setVideoEnabled(false)
+    }
+  }.distinctUntilChanged()
+
+  private suspend fun isVideoFile(bookId: BookId): Boolean {
+    val book = bookRepository.get(bookId) ?: return false
+    return withContext(Dispatchers.IO) {
+      try {
+        context.contentResolver.getType(book.currentChapter.id.toUri())?.startsWith("video/") == true
+      } catch (e: SecurityException) {
+        Logger.w(e, "Can't read the type of ${book.currentChapter.id}")
+        false
+      }
+    }
+  }
+
+  private fun MediaController.setVideoEnabled(enabled: Boolean) {
+    trackSelectionParameters = trackSelectionParameters.buildUpon()
+      .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, !enabled)
+      .build()
   }
 
   // two actions at once must not both load the book, as the second load undoes the first action
