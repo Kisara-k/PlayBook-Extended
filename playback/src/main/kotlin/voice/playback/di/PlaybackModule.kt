@@ -93,7 +93,7 @@ object PlaybackModule {
         player.trackSelectionParameters =
           player.trackSelectionParameters.buildUpon()
             .setAudioOffloadPreferences(audioOffloadPreferences)
-            // only the visible player screen turns video on, see PlayerController.video
+            // only a visible video turns it on, see PlayerController.video
             .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, true)
             .build()
         player.onPlaybackSuppressionReasonChanged {

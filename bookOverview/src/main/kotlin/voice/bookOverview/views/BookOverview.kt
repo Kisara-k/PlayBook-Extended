@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentHeight
 import androidx.compose.foundation.rememberScrollState
@@ -106,6 +107,8 @@ import voice.common.constants.SORTING_LAST
 import voice.common.constants.SORTING_NAME
 import voice.common.rootComponentAs
 import voice.data.Book
+import voice.playback.player.BookVideo
+import voice.playback.view.Video
 import java.util.UUID
 import kotlin.math.abs
 import kotlin.time.Duration.Companion.seconds
@@ -506,7 +509,8 @@ internal fun BookOverview(
               verticalAlignment = Alignment.CenterVertically,
               horizontalArrangement = Arrangement.Center,
             ) {
-              Cover(cover = viewState.cover)
+              val video = viewState.video
+              if (video != null) VideoCover(video) else Cover(cover = viewState.cover)
               Column(
                 modifier = Modifier
                   .weight(1f)
@@ -613,6 +617,28 @@ fun Cover(
     error = painterResource(id = CommonR.drawable.album_art),
     contentDescription = stringResource(id = StringsR.string.cover),
   )
+}
+
+/** The video in the mini player's cover, cropped to a square like a cover. */
+@Composable
+private fun VideoCover(video: BookVideo) {
+  val size = 52.dp
+  Box(
+    modifier = Modifier
+      .size(size)
+      .clip(RoundedCornerShape(8.dp)),
+    contentAlignment = Alignment.Center,
+  ) {
+    Video(
+      video = video,
+      // the library may let the screen turn off
+      keepScreenOn = false,
+      modifier = Modifier.requiredSize(
+        width = size * maxOf(video.aspectRatio, 1F),
+        height = size / minOf(video.aspectRatio, 1F),
+      ),
+    )
+  }
 }
 
 @Suppress("ktlint:compose:preview-public-check")

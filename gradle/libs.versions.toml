@@ -1,6 +1,6 @@
 [versions]
-versionCode = "414"
-versionName = "1.1.0"
+versionCode = "415"
+versionName = "1.2.0"
 
 sdk-compile = "37.2"
 sdk-min = "26"

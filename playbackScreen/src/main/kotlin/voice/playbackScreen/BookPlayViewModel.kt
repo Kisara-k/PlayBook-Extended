@@ -155,7 +155,7 @@ class BookPlayViewModel
       bookmarkRepository.bookmarksFlow(book.content)
     }.collectAsState(initial = emptyList())
 
-    val video by remember { player.video(bookId) }.collectAsStateWithLifecycle(initialValue = null)
+    val video by remember { player.video(bookId, load = true) }.collectAsStateWithLifecycle(initialValue = null)
 
     val currentMark = book.currentChapter.markForPosition(book.content.positionInChapter)
     val hasMoreThanOneChapter = book.chapters.sumOf { it.chapterMarks.count() } > 1

@@ -28,6 +28,7 @@ import coil3.compose.AsyncImage
 import voice.common.R
 import voice.common.compose.ImmutableFile
 import voice.playback.player.BookVideo
+import voice.playback.view.Video
 import kotlin.math.abs
 import voice.strings.R as StringsR
 
@@ -51,8 +52,8 @@ internal fun Cover(
   val isRtl = layoutDirection == LayoutDirection.Rtl
   if (video != null) {
     Video(
-      player = video.player,
-      playing = playing,
+      video = video,
+      keepScreenOn = playing,
       modifier = Modifier
         .fillMaxSize()
         .clip(RoundedCornerShape(cornerRadius)),

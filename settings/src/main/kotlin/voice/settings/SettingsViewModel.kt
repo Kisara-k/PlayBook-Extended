@@ -6,6 +6,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.net.toUri
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.SupervisorJob
@@ -118,6 +119,8 @@ class SettingsViewModel
     val useMenuIconsPref by remember { useMenuIconsPref.flow }.collectAsState(initial = false)
     val useAnimatedMarquee by remember { useAnimatedMarqueePref.flow }.collectAsState(initial = true)
     val amoledBlack by remember { amoledBlackPref.flow }.collectAsState(initial = amoledBlackPref.value)
+    // useGridAsDefault depends on the screen width, so this has to run again when the screen turns
+    LocalConfiguration.current
     return SettingsViewState(
       useDarkTheme = useDarkTheme,
       showDarkThemePref = DARK_THEME_SETTABLE,

@@ -1,5 +1,6 @@
 plugins {
   id("voice.library")
+  id("voice.compose")
 }
 
 dependencies {

@@ -12,6 +12,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -21,6 +22,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import voice.common.AppScope
 import voice.common.BookId
 import voice.common.pref.CurrentBook
 import voice.data.Book
@@ -39,8 +41,15 @@ import voice.playback.session.PlaybackService
 import voice.playback.session.sendCustomCommand
 import voice.playback.session.toMediaIdOrNull
 import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
 
+/** How long video stays on after its last viewer left, so a screen change does not turn it off and on again. */
+private val VIDEO_OFF_DELAY = 2.seconds
+
+/** One for the whole app: with a controller per screen, a closing one would take the video from the next. */
+@SingleIn(AppScope::class)
 class PlayerController
 @Inject constructor(
   private val context: Context,
@@ -60,9 +69,9 @@ class PlayerController
   private val controller: Deferred<MediaController>
     get() {
       if (_controller.isCompleted) {
-        val completedController = _controller.getCompleted()
-        if (!completedController.isConnected) {
-          completedController.release()
+        val completedController = if (_controller.getCompletionExceptionOrNull() == null) _controller.getCompleted() else null
+        if (completedController?.isConnected != true) {
+          completedController?.release()
           _controller = newControllerAsync()
         }
       }
@@ -165,9 +174,13 @@ class PlayerController
 
   /**
    * The video of [bookId]'s current file, or null while it has none. Video is only decoded while this
-   * is collected, so collect it only while the video can be seen.
+   * is collected, so collect it only while the video can be seen. With [load], a video file that is not
+   * in the player yet is loaded, so its picture shows before the first play.
    */
-  fun video(bookId: BookId): Flow<BookVideo?> = callbackFlow {
+  fun video(
+    bookId: BookId,
+    load: Boolean,
+  ): Flow<BookVideo?> = callbackFlow {
     // loading a book writes to the current book, so it has to be this one by then
     currentBookId.data.first { it == bookId }
     val controller = awaitConnect()
@@ -189,19 +202,30 @@ class PlayerController
       override fun onEvents(player: Player, events: Player.Events) = update()
     }
     controller.addListener(listener)
-    controller.setVideoEnabled(true)
-    update()
-    if (controller.currentBookId() != bookId && isVideoFile(bookId)) {
-      // shows the picture before the first play; audio books are loaded by their first action
-      // the other book must not play on into this one, but a play already asked for this one stays
-      if (controller.currentBookId().let { it != null && it != bookId }) controller.pause()
-      maybePrepare(controller)
-    }
-    awaitClose {
+    videoViewers++
+    try {
+      controller.setVideoEnabled(true)
+      update()
+      if (load && controller.currentBookId() != bookId && isVideoFile(bookId)) {
+        // audio books are loaded by their first action
+        // the other book must not play on into this one, but a play already asked for this one stays
+        if (controller.currentBookId().let { it != null && it != bookId }) controller.pause()
+        maybePrepare(controller)
+      }
+      awaitClose()
+    } finally {
+      // also when cancelled while still loading
       controller.removeListener(listener)
-      controller.setVideoEnabled(false)
+      videoViewers--
+      scope.launch {
+        delay(VIDEO_OFF_DELAY)
+        if (videoViewers == 0) controller.setVideoEnabled(false)
+      }
     }
   }.distinctUntilChanged()
+
+  // only touched on the main thread
+  private var videoViewers = 0
 
   private suspend fun isVideoFile(bookId: BookId): Boolean {
     val book = bookRepository.get(bookId) ?: return false

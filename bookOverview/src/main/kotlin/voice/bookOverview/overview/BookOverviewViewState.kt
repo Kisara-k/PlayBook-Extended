@@ -10,6 +10,7 @@ import voice.common.constants.MINI_PLAYER_PLAYER
 import voice.common.constants.SORTING_CLASSIC
 import voice.common.constants.SORTING_LAST
 import voice.common.constants.SORTING_NAME
+import voice.playback.player.BookVideo
 
 @Immutable
 data class BookOverviewViewState(
@@ -28,6 +29,8 @@ data class BookOverviewViewState(
   val title: String,
   val chapterName: String,
   val cover: ImmutableFile?,
+  // shown instead of the cover in the mini player
+  val video: BookVideo? = null,
   val currentBook: BookId?,
   val miniPlayerStyle: Int,
   val useGestures: Boolean,

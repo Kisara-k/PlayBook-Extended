@@ -11,11 +11,14 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.net.toUri
 import androidx.datastore.core.DataStore
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.collections.immutable.ImmutableMap
 import kotlinx.collections.immutable.toImmutableMap
 import kotlinx.coroutines.MainScope
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import voice.app.scanner.DeviceHasStoragePermissionBug
 import voice.app.scanner.MediaScanTrigger
@@ -136,9 +139,19 @@ constructor(
       value = legacyBookDao.bookMetaDataCount() != 0
     }.value ?: return BookOverviewViewState.Loading
 
+    val video = remember(currentBookId, miniPlayerStyle) {
+      if (currentBookId != null && miniPlayerStyle == MINI_PLAYER_PLAYER) {
+        playerController.video(currentBookId, load = false)
+      } else {
+        flowOf(null)
+      }
+    }.collectAsStateWithLifecycle(initialValue = null).value
+
     val noBooks = !scannerActive && books.isEmpty()
     val showMigrateHint = hasLegacyBooks && !bookMigrationExplanationShown
 
+    // the grid depends on the screen width, so this has to run again when the screen turns
+    LocalConfiguration.current
     val layoutMode = when (gridMode) {
       GridMode.LIST -> BookOverviewLayoutMode.List
       GridMode.GRID -> BookOverviewLayoutMode.Grid
@@ -189,6 +202,7 @@ constructor(
       title = currentBook?.content?.name ?: "",
       chapterName = chapterName ?: currentBook?.content?.author ?: "",
       cover = if (useChapterCover && scanCoverChapter) currentBook?.currentChapter?.cover?.let(::ImmutableFile) else currentBook?.content?.cover?.let(::ImmutableFile),
+      video = video,
       currentBook = currentBookId,
       miniPlayerStyle = miniPlayerStyle,
       useGestures = useGestures,
